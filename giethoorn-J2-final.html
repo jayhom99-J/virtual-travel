@@ -50711,7 +50711,7 @@ function request(){try{let p=canvas.requestPointerLock?.();p?.catch(()=>{})}catc
 // Metres. +X east, +Z south. Junction = origin.
 // Deck geometry and collision use the same profile.
 const tide=-.6,props=[],half=5.5,spine=-6.96,bridges=[];
-const views=[null,[-6.69,1.12,1.7,2.802,.063,58],[5.39,45,1.7,-.81,.259,58],[-.41,45,1.7,2.963,-.09,58],[-6.04,73.81,1.7,-.803,.126,59],[-6.05,115.92,1.7,-.423,.011,60]];
+const views=[null,[-6.69,1.12,1.7,2.802,.056,58],[5.39,45,1.7,-.81,.220,58],[-.41,45,1.7,2.963,-.045,58],[-6.04,73.81,1.7,-.803,.099,59],[-6.05,115.92,1.7,-.423,.003,60]];
 const walkStart=views[1];
 function obstacle(x,z,rad){let [X,,Z,c,s]=origin;props.push([X+c*x+s*z,Z-s*x+c*z,rad])}
 function drift(z){return max(0,-z-9)*.127+max(0,z-113)*.092}
@@ -51890,8 +51890,12 @@ function start(){
  resetInput();first=false;playing=true;showHud();due=0;windowStart=performance.now();frames=0;
  canvas.focus({preventScroll:true});if(!mobile)request();ambience()
 }
+let mouseReady=0,awaitJumpLock=false;
 function jump(i){
  if(!views[i])return;
+ // Drop pre-jump touch capture and queued mouse deltas, including lock acquisition.
+ if(lookID!==null&&canvas.hasPointerCapture(lookID))canvas.releasePointerCapture(lookID);
+ tx=ty=0;mouseReady=performance.now()+85;awaitJumpLock=!playing&&!mobile;
  resetInput();setPose(views[i]);forceMirror=true;if(!playing)start();
  notify(chapters[i-1].getAttribute('aria-label'))
 }
@@ -51906,7 +51910,7 @@ function bind(){
  chapters.forEach(b=>b.onclick=()=>jump(+b.dataset.view));
  window.addEventListener('resize',resize);window.addEventListener('blur',resetInput);
  document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
- document.addEventListener('pointerlockchange',()=>{let old=locked;locked=document.pointerLockElement===canvas;if(old&&!locked)pause()});
+ document.addEventListener('pointerlockchange',()=>{let old=locked;locked=document.pointerLockElement===canvas;if(locked&&awaitJumpLock)mouseReady=performance.now()+85;awaitJumpLock=false;if(old&&!locked)pause()});
  document.addEventListener('pointerlockerror',()=>locked=false);
  document.addEventListener('keydown',e=>{
  if(e.ctrlKey||e.altKey||e.metaKey||/^F\d/.test(e.code))return;
@@ -51924,7 +51928,7 @@ function bind(){
  canvas.oncontextmenu=e=>e.preventDefault();
  canvas.onmousedown=e=>{if(!playing||mobile)return;if(e.button===2)zoom=true;if(e.button===0&&!locked){drag=true;request()}};
  document.addEventListener('mouseup',()=>{drag=zoom=false});
- document.addEventListener('mousemove',e=>{if(!playing||(!locked&&!drag))return;let f=.00211*camera.fov/62;look(e.movementX*f,e.movementY*f)});
+ document.addEventListener('mousemove',e=>{if(!playing||(!locked&&!drag)||performance.now()<mouseReady||(e.timeStamp>0&&e.timeStamp<mouseReady))return;let f=.00211*camera.fov/62;look(e.movementX*f,e.movementY*f)});
  let stick=$('stick');
  function updateStick(e){
  let rect=stick.getBoundingClientRect(),x=e.clientX-rect.x-rect.width/2,y=e.clientY-rect.y-rect.height/2,D=max(39,Math.hypot(x,y));
