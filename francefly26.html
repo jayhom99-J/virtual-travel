@@ -1,6 +1,6 @@
 <!doctype html><html lang="zh-Hant">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no"><meta name="theme-color" content="#081a39">
-<title>聖翼・法蘭西 1429 · FINAL 1.1 ｜ Les Ailes de France</title>
+<title>聖翼・法蘭西 1429 · FINAL 1.2 ｜ Les Ailes de France</title>
 <style>
 :root{--gold:#ffda81;--ink:#071630;--panel:#091d40;--hair:#e8c37977;--edge:max(18px,2vw);--left:max(var(--edge),env(safe-area-inset-left));--right:max(var(--edge),env(safe-area-inset-right));--bottom:max(14px,env(safe-area-inset-bottom));--top:max(14px,env(safe-area-inset-top));--serif:Georgia,'Times New Roman','Songti TC','Noto Serif CJK TC','PMingLiU',serif}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}
@@ -109,7 +109,7 @@ kbd{font:600 15px Arial,sans-serif;background:#233e69;border:1px solid #8297b5;p
  #launch button{height:44px;font-size:15px}
  #homeNav{margin-top:10px;display:grid;grid-template-columns:1fr 1fr;gap:0 8px}
  #homeNav button{font-size:14px;padding:0 3px;min-height:42px}#homeNav svg{margin-right:5px}
- #homeNav small{font-size:11px}#homeNav button:after{display:none}#homeNav button:last-child{grid-column:span 2}
+ #homeNav small{font-size:11px}#homeNav button:after{display:none}
  #caption{font-size:11px}#caption div{font-size:10px}
  #bar{gap:8px}#info{min-width:130px}#rail{font-size:12px;max-width:280px}
  #hud,#hud button,#guide,#bossinfo{font-size:13px}.plate{padding:5px 9px}
@@ -126,6 +126,26 @@ kbd{font:600 15px Arial,sans-serif;background:#233e69;border:1px solid #8297b5;p
  #turn.active{display:grid;z-index:16;text-align:center;background:#061630f5;place-content:center;gap:12px;font-size:18px}
  #turn span{font-size:50px;color:var(--gold)}
 }
+#home{margin-block:auto}
+#homeNav button[data-menu=free]{color:#ffde8b}
+#scheme{position:absolute;left:0;top:calc(var(--top) + 93px);font-size:13px;color:#ffdf94;background:#071730dd;padding:4px 10px;border-radius:0 4px 4px 0}
+#shields i{background:linear-gradient(90deg,#49dcff var(--pct),#364457 var(--pct))}
+.freeGrid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.freeGrid button{display:flex;align-items:center;text-align:left;gap:12px;padding:8px 15px;min-height:52px}
+.freeGrid b{font:600 21px Georgia;color:var(--gold)}
+.freeGrid button:last-child{justify-content:center;color:#c2cee7}
+.freeGrid button:hover,.freeGrid button:focus-visible{border-color:var(--gold)}
+.freeTop{display:flex;align-items:center;justify-content:space-between;margin:0 0 12px;color:#d0e2ff;font-size:14px}
+.freeTop button{min-width:96px;padding:4px 10px;color:var(--gold)}
+@media(max-height:540px){
+ #scheme{top:calc(var(--top) + 74px);font-size:11px}
+ .freeGrid{gap:6px}.freeGrid button{min-height:44px;padding:3px 10px;font-size:15px}
+ .freeTop{font-size:13px;margin-bottom:6px}.freeTop button{min-height:40px}
+ #home{padding-block:8px}#resumeGame{margin-top:4px}#homeNav{margin-top:6px}
+}
+@media(max-width:520px){
+ .freeGrid button{padding:5px 6px;gap:6px;font-size:14px}.freeTop{font-size:12px}
+}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute;overflow:hidden"><defs>
 <symbol id="lily" viewBox="-100 -100 200 200"><path d="M0 -99C-57 -37 -10 -42 -7 21H7C10 -42 57 -37 0 -99M-13 19C-30 -69 -106 -30 -75 10Q-50 -25 -27 19ZM13 19C30 -69 106 -30 75 10Q50 -25 27 19ZM-27 34Q-31 51 -56 58Q-32 79 -12 42L-15 71 0 92 15 71 12 42Q32 79 56 58Q31 51 27 34ZM-43 21H43V32H-43Z"/></symbol>
@@ -141,11 +161,12 @@ kbd{font:600 15px Arial,sans-serif;background:#233e69;border:1px solid #8297b5;p
 <div class="full" id="menu" hidden>
 <div id="border"><i></i><i></i><i></i><i></i></div>
 <main id="home">
-<div class="eyebrow"><svg><use href="#lily"/></svg>LES AILES DE FRANCE　1.1</div>
+<div class="eyebrow"><svg><use href="#lily"/></svg>LES AILES DE FRANCE　1.2</div>
 <h1>聖翼<b>法蘭西<span>1429</span></b></h1>
 <div id="launch"><button class="primary" id="start"><svg><use href="#sound"/></svg>有聲開始</button><button id="silent"><svg><use href="#mute"/></svg>無聲開始</button></div>
 <button hidden id="resumeGame"></button>
 <nav id="homeNav">
+<button data-menu="free"><svg><use href="#lily"/></svg>自由選關<small>01 – 07</small></button>
 <button data-menu="routes"><svg><use href="#flag"/></svg>關卡練習<small id="unlocks"></small></button>
 <button data-menu="mode"><svg><use href="#diamond"/></svg>難度<small id="modeName"></small></button>
 <button data-menu="quality"><svg><use href="#screen"/></svg>畫質<small id="qName"></small></button>
@@ -161,7 +182,7 @@ kbd{font:600 15px Arial,sans-serif;background:#233e69;border:1px solid #8297b5;p
 <div id="actions"><button id="qh"></button><button id="toggle" aria-label="切換聲音"></button><button id="pause" aria-label="暫停"><svg><use href="#pauseIcon"/></svg></button></div></div>
 <div id="points"><div class="plate"><strong class="gold" id="score"></strong>　<span id="combo"></span></div><div class="plate gold" id="loot"></div></div>
 <div class="plate" id="bossinfo" hidden><span id="bossName"></span><div id="hp"><b id="hpbar"></b></div></div>
-<div id="guide"></div><div id="msg" hidden></div><div id="tutorial"></div><div class="plate" id="speed"></div>
+<div id="scheme" role="status" hidden></div><div id="guide"></div><div id="msg" hidden></div><div id="tutorial"></div><div class="plate" id="speed"></div>
 <button id="recover" hidden>點一下恢復聲音</button>
 <div id="controls" hidden><button id="stick" data-key="stick" aria-label="飛行搖桿"><span id="thumb"></span></button><button id="brake" data-key="KeyX">減速</button><button id="boost" data-key="ShiftLeft">加速</button><button id="fire" data-key="Space">光彈</button></div></div>
 <div class="full" id="intro" hidden><div id="chapter"></div></div>
@@ -222,19 +243,37 @@ const levels=[null,
  [0,5],[-4,7],[4,4],[-3,3],[3,8],[5,4],[-4,7],[0,3],[5,7],[-4,4],[-2,8],[5,5],[-5,3],[3,7],[-4,8],[4,3],[0,6],[-5,4],[4,8],[-4,6],[4,3],[-3,8],[5,5],[-4,3],[4,7],[-5,5],[3,8],[-2,9],[0,10]]}
 ];
 const input={keys:new Set(),x:0,y:0,touches:new Map(),stick:null};
+let usingTouch=mobile;
+function switchInput(touch){
+ if(usingTouch===touch)return;
+ usingTouch=touch;
+ $('controls').hidden=!(mobile||touch);
+ if(F&&state==='play'){
+  F.scheme=touch?'觸控操作 · 左手飛行，右手按鍵':'鍵盤操作 · WASD 或方向鍵';
+  F.schemeUntil=F.t+1.6;
+ }
+}
 function clearInput(){
+ if(F)F.pending=-1;
  input.keys.clear();input.touches.clear();input.x=input.y=0;input.stick=null;
  $('thumb').style.transform='';document.querySelectorAll('.pressed').forEach(n=>n.classList.remove('pressed'))
 }
 function bind(){
  const K=input.keys;
+ window.addEventListener('pointerdown',e=>{
+  if(e.pointerType==='touch'&&state==='play')switchInput(true)
+ },true);
  window.addEventListener('keydown',e=>{
  if(e.target.type==='range'&&state!=='play')return;
  if(['ArrowUp','ArrowDown','ArrowRight','ArrowLeft','Space'].includes(e.code)&&state==='play')e.preventDefault();
  if(e.repeat)return;
  if(['KeyP','Escape'].includes(e.code)){if(state==='play')pause();else if(state==='pause')resume();else if(state==='sub')back();return}
  if(e.code==='KeyM'&&state!=='menu'){sound.toggle();return}
- if(state==='play')K.add(e.code)
+ if(state==='play'){
+  if(/^(Arrow|Key[WASDX]|Shift|Control|Space)/.test(e.code))switchInput(false);
+  if(e.code==='Space'&&!K.has('Space'))pressFire();
+  K.add(e.code)
+ }
  });
  window.addEventListener('keyup',e=>K.delete(e.code));
  for(let el of document.querySelectorAll('[data-key]')){
@@ -242,6 +281,7 @@ function bind(){
  el.onpointerdown=e=>{
  if(state!=='play'||(k==='stick'&&input.stick!==null))return;
  e.preventDefault();el.setPointerCapture(e.pointerId);
+ if(k==='Space')pressFire();
  if(k==='stick')input.stick=e.pointerId;
  input.touches.set(e.pointerId,k);el.classList.add('pressed');el.onpointermove(e)
  };
@@ -286,7 +326,7 @@ function makeFlight(n,hard,practice){
  gates.push({z:m.z,options:[m]})
  }
  }
- return {targets:encounters(n,hard,gates),focus:null,kills:0,bounty:0,crashes:0,precise:0,dodged:0,fired:0,trigger:false,boostRatio:0,n,L,hard,practice,speed,span,gates,index:0,x:0,y:5,z:0,vx:0,vy:0,t:0,shield:max,max,inv:0,slow:0,sp:speed,score:0,combo:0,best:0,hits:0,miss:0,pass:0,loot:0,possible:0,seal:false,flash:0,cool:0,shots:[],shotPool:[],bank:0,tilt:0,note:'',noteEnd:0,route:[],boss:null,finish:0,boost:false,brake:false,dead:false};
+ return {targets:encounters(n,hard,gates),focus:null,kills:0,bounty:0,crashes:0,precise:0,dodged:0,fired:0,pending:-1,boostRatio:0,n,L,hard,practice,speed,span,gates,index:0,x:0,y:5,z:0,vx:0,vy:0,t:0,shield:max,max,inv:0,slow:0,sp:speed,score:0,combo:0,best:0,hits:0,miss:0,pass:0,loot:0,possible:0,seal:false,flash:0,cool:0,shots:[],shotPool:[],bank:0,tilt:0,note:'',noteEnd:0,route:[],boss:null,finish:0,boost:false,brake:false,dead:false};
 }
 let F=null,state='loading',muted=true,frameTime=0;
 function nearest(row,x){let best=row.options[0];for(let g of row.options)if(abs(x-g.x)<abs(x-best.x))best=g;return best}
@@ -295,11 +335,11 @@ function note(msg,d=1.25){F.note=msg;F.noteEnd=F.t+d}
 function damage(msg){
  let f=F;f.combo=0;
  if(f.inv>0||f.finish||f.n===1&&f.t<15)return;
- f.shield--;f.hits++;f.flash=.42;f.slow=.66;f.inv=1.28;note(msg+'　護盾 −1');
+ f.shield=Math.max(0,Math.round(f.shield*100-118)/100);f.hits++;f.flash=.42;f.slow=.66;f.inv=1.28;note(msg+'　護盾 −1.18');
  sound.fx(msg==='觸水'?'water':'hit');if(f.shield<=0)f.dead=true
 }
 function heal(){
- if(F.shield<F.max){F.shield++;note('護盾補充 ＋1');sound.fx('heal')}
+ if(F.shield<F.max){F.shield=Math.min(F.max,Math.round(F.shield*100+100)/100);note('護盾補充');sound.fx('heal')}
  else{F.score+=150;note('滿盾獎勵 ＋150')}
 }
 function badge(){F.seal=true;F.score+=1000;note((F.n===5?'奧古斯都之印':F.n===6?'英靈印記':'聖印入手')+'　＋1,000',2);sound.fx('seal')}
@@ -338,6 +378,7 @@ function stepGates(f,last){
 function tick(){
  if(state!=='play')return;
  let f=F;
+ shoot(f);
  f.t+=dt;f.slow-=dt;f.inv-=dt;f.flash-=dt;f.cool-=dt;
  let ax=clamp(input.x+held('ArrowRight','KeyD')-held('ArrowLeft','KeyA'),-1,1),
  ay=clamp(input.y+held('ArrowUp','KeyW')-held('ArrowDown','KeyS'),-1,1);
@@ -364,30 +405,11 @@ function tick(){
  let last=f.z;
  if(!f.boss)f.z+=f.sp*dt;
  else f.z+=f.sp*dt*.037*Math.max(0,1-(f.z-f.span)/21);
+ if(f.n<=5)travelBolts(f);
  stepGates(f,last);
  if(f.n===6&&f.z>=f.span)bossStep(f);
  if(f.n<=5)approach(f,last);
- const fire=f.n!==7&&(held('Space')||pref.autoFire&&f.boss);
- if(fire&&f.cool<=0&&!f.finish){
-  f.cool=f.n===6?.19:.265;
-  sound.fx('shot');let shot=f.shotPool.pop()||{};
-  shot.x=f.x;shot.y=f.y;shot.z=f.z+.6;shot.age=0;shot.tap=!f.trigger;
-  f.shots.push(shot);f.fired++
- }
- f.trigger=!!fire;
- for(let i=f.shots.length-1;i>=0;i--){
-  let s=f.shots[i],from=s.z;s.z+=dt*103;s.age+=dt;
-  if(f.boss&&s.z-f.z>=f.boss.d)impact(f,s);
-  else if(f.n<=5){
-   // A bolt cannot score through an unopened stone wall.
-   for(let k=f.index;k<f.gates.length&&f.gates[k].z<=s.z;k++){
-    let row=f.gates[k],g=nearest(row,s.x);
-    if(row.z>=from&&g.physical&&!inside(g,s.x,s.y,f.n)){s.age=2;break}
-   }
-   if(s.age<2)hitTarget(f,s,from);
-  }
-  if(s.age>1.2){f.shotPool.push(s);f.shots.splice(i,1)}
- }
+ if(f.n===6)travelBolts(f);
  if(f.dead){complete(false);return}
  if(f.n===7&&f.index===f.gates.length){
  f.x=lerp(f.x,0,.045);f.y=lerp(f.y,10.9,.038);f.vx=f.vy=0;f.bank*=.95;f.tilt=lerp(f.tilt,.12,.2)
@@ -434,7 +456,7 @@ function impact(f,s){
 function evaluateFlight(f){
  let rate=f.pass/f.gates.length,take=Math.min(1,f.loot/Math.max(f.possible,1));
  let rank=rate>=.92&&take>=.74&&f.hits<=2&&f.seal?3:rate>=.7&&take>=.4?2:1;
- return {rank,rate,take,time:f.t-f.finish,score:f.score+rank*500+f.shield*100+Math.max(0,Math.round((f.L.span+(f.n===6?50:0)-f.t)*45)),seal:f.seal};
+ return {rank,rate,take,time:f.t-f.finish,score:f.score+rank*500+Math.round(f.shield*100)+Math.max(0,Math.round((f.L.span+(f.n===6?50:0)-f.t)*45)),seal:f.seal};
 }
 
 
@@ -446,6 +468,7 @@ const schedules=[null,
  [[1,4,7,10,12,14,16,19,22,25],[1,2,4,7,8,10,11,13,14,16,17,19,20,22,25]],
  [[2,5,18,21,24],[1,2,4,5,17,19,20,22,23,25]]];
 const enemyNames=['魔法封印','浮翼守衛','阻路光球'];
+const newShields=[null,[11,20],[7,17],[8,17],[5,23],[6]];
 function encounters(n,hard,gates){
  let all=[];if(n>5)return all;
  function add(g,type,x,y,amp,dir=1,prize=300,r=1.14,vertical=false){
@@ -460,6 +483,11 @@ function encounters(n,hard,gates){
    if(g.x<0&&(i%2===0||hard&&i===11))add(g,0,-6.8,g.y,0,1,420,1.04);
    if(g.x>0&&(i%2===1||i===10||hard&&[12,14,16].includes(i)))add(g,i%2?1:2,6.8,g.y,1.04,1,620,1.08,true);
    continue
+  }
+  if(newShields[n].includes(i)){
+   const flank=g.x>0?-1:1;
+   add(g,0,g.x+flank*1.82,g.y,0,1,340,1.08);
+   all[all.length-1].added=true;
   }
   if(!schedules[n][+hard].includes(i))continue;
   let dir=i%2?1:-1;
@@ -481,7 +509,7 @@ function attackPosition(o,t){
  o.x=o.x0+(o.vertical?0:d);o.y=o.y0+(o.vertical?d:0)
 }
 function approach(f,prev){
- let best=null,metric=1e4;
+
  for(let o of f.targets){
   let d=o.z-f.z;
   if(d>90)break;
@@ -495,19 +523,18 @@ function approach(f,prev){
    else if(Math.hypot(dx,dy)<o.r+1.05){f.dodged++;f.score+=80;note('擦身閃避　＋80',.57)}
    continue
   }
-  let v=Math.hypot(o.x-f.x,o.y-f.y);
-  if(d<42&&o.z<(f.gates[f.index]?.z??Infinity)&&v<(f.n===5?4.8:11.8)&&d+v*.9<metric){best=o;metric=d+v*.9}
  }
- f.focus=best
+ chooseFocus(f)
 }
 function hitTarget(f,s,from){
  for(let o of f.targets){
   if(o.z>s.z)break;
   if(o.dead||o.passed||o.z<from)continue;
   let a=(o.z-from)/(s.z-from||1),offset=drift(o,f.t-dt*(1-a));
-  let dx=s.x-o.x0-(o.vertical?0:offset),dy=s.y-o.y0-(o.vertical?offset:0);
+  let dx=s.x+s.vx*dt*a-o.x0-(o.vertical?0:offset),dy=s.y+s.vy*dt*a-o.y0-(o.vertical?offset:0);
   let distance=Math.hypot(dx,dy);
   if(distance>o.r+.14)continue;
+  o.x=o.x0+(o.vertical?0:offset);o.y=o.y0+(o.vertical?offset:0);
   o.dead=true;o.burst=f.t;s.age=2;f.kills++;
   const precise=s.tap&&distance<.65;
   if(precise)f.precise++;
@@ -515,14 +542,84 @@ function hitTarget(f,s,from){
   f.score+=pts;f.bounty+=pts;
   sound.fx('mark');sound.fx('gate');
   note((precise?'精準破印':enemyNames[o.kind]+'擊破')+'　＋'+pts,.87);
+  f.pop=f.note;f.popUntil=f.t+.84;
   if(f.focus===o)f.focus=null;
   return
  }
 }
-function sight(f,o){
- const d=drift(o,f.t+(o.z-f.z-.6)/103);
- return Math.hypot(f.x-o.x0-(o.vertical?0:d),f.y-o.y0-(o.vertical?d:0))<=o.r+.14
+// Use one line from the wing's flight axis to the displayed shield plane.
+// Only compensate target motion when the crosshair already overlaps its face.
+const boltSpeed=103;
+function intercept(f,o){
+ const range=o.z-f.z,flight=range/boltSpeed;
+ let travel=drift(o,f.t+flight)-drift(o,f.t);
+ const x=f.x-o.x,y=f.y-o.y,limit=o.r+.14;
+ const now=Math.hypot(x,y),straight=Math.hypot(x-(o.vertical?0:travel),y-(o.vertical?travel:0));
+ if(now>limit||straight<now)travel=0;
+ const sx=o.vertical?0:travel,sy=o.vertical?travel:0;
+ const valid=range>0&&range<boltSpeed*1.2&&Math.min(now,straight)<=limit;
+ return {dx:sx,dy:sy,valid}
 }
+function sight(f,o){return intercept(f,o).valid}
+function pressFire(){
+ if(!F||F.n===7||F.finish)return;
+ F.pending=F.t+.115;
+}
+function shoot(f){
+ const down=!!held('Space'),tap=f.pending>=f.t;
+ if(f.n===7||f.finish||f.cool>1e-6||!(down||tap||pref.autoFire&&f.boss))return;
+ const s=f.shotPool.pop()||{};
+ s.x=f.x;s.y=f.y;s.z=f.z;s.age=0;s.tap=tap;s.vx=s.vy=0;
+ const o=f.focus;
+ if(o&&!o.dead&&!o.passed){
+  const a=intercept(f,o);
+  if(a.valid){
+   const scale=boltSpeed/(o.z-f.z);
+   s.vx=a.dx*scale;s.vy=a.dy*scale;
+  }
+ }
+ f.pending=-1;f.fired++;f.cool=f.n===6?.19:.265;
+ f.shots.push(s);sound.fx('shot')
+}
+function travelBolts(f){
+ for(let i=f.shots.length-1;i>=0;i--){
+  const s=f.shots[i],from=s.z;
+  s.age+=dt;s.z+=boltSpeed*dt;
+  if(f.boss&&s.z-f.z>=f.boss.d)impact(f,s);
+  else if(f.n<=5){
+   // Sample a wall or a moving shield at the exact instant the segment crosses it.
+   for(let k=f.index;k<f.gates.length&&f.gates[k].z<=s.z;k++){
+    let row=f.gates[k];if(row.z<from)continue;
+    let t=(row.z-from)/boltSpeed,x=s.x+s.vx*t,y=s.y+s.vy*t,g=nearest(row,x);
+    if(g.physical&&!inside(g,x,y,f.n)){s.age=2;break}
+   }
+   if(s.age<2)hitTarget(f,s,from);
+  }
+  s.x+=s.vx*dt;s.y+=s.vy*dt;
+  if(s.age>1.2){f.shotPool.push(s);f.shots.splice(i,1)}
+ }
+}
+function chooseFocus(f){
+ let best=null,metric=Infinity;
+ for(const o of f.targets){
+  const d=o.z-f.z;if(d>60)break;
+  if(d<=0||o.dead||o.passed)continue;
+  const dist=Math.hypot(o.x-f.x,o.y-f.y);
+  if(dist>(f.n===5?4.8:11.8))continue;
+  const line=intercept(f,o);
+  let blocked=false;
+  for(let k=f.index;k<f.gates.length&&f.gates[k].z<o.z;k++){
+   const row=f.gates[k],portion=(row.z-f.z)/d;
+   const x=f.x+line.dx*portion,y=f.y+line.dy*portion,g=nearest(row,x);
+   if(g.physical&&!inside(g,x,y,f.n)){blocked=true;break}
+  }
+  if(blocked)continue;
+  const rank=(line.valid?0:100)+(o.z>f.gates[f.index]?.z?30:0)+d+dist*.9;
+  if(rank<metric){best=o;metric=rank}
+ }
+ f.focus=best
+}
+
 function lionPath(b,time,hard){
  let v=hard?1.1:1;
  b.x=5.3*sin(time*.81*v)+.75*sin(time*1.61);
@@ -1356,22 +1453,26 @@ function draw(f,sec,menu=false){
  let z=menu?0:f.z,n=f.n,t=menu?sec:f.t,b=f.boss;
  maps.pave.offset.y=b?b.t*1.38%1:0;
  let x=menu?0:f.x,y=menu?6.4:f.y;
- ship.position.set(x,y+.041*sin(t*4),-z);
+ ship.scale.setScalar(menu?1:.83);
+ ship.position.set(x,menu?y+.041*sin(t*4):y,-z);
  ship.rotation.set(menu?.16+sin(t*.69)*.032:f.tilt,menu?-.4+.06*sin(t*.66):-f.vx*.012,menu?-.18+.063*sin(t*.86):f.bank,'ZXY');
  wingPair.forEach((w,j)=>w.rotation.z=(j?1:-1)*sin(t*3.7)*.017);
  shipRoot.visible=f.boostRatio>.21&&!menu;
  shipRoot.scale.z=1+.75*f.boostRatio;
  let lens=clamp(59/Math.min(1,camera.aspect/1.35),56,86)+(menu?0:f.boostRatio*6.4);
- if(abs(camera.fov-lens)>.06){camera.fov=lens;camera.updateProjectionMatrix()}
+ // Clip the blind zone behind the wing, keeping the near plane clear of the tail.
+ let near=menu?.14:4.65;
+ if(abs(camera.fov-lens)>.06||camera.near!==near){camera.near=near;camera.fov=lens;camera.updateProjectionMatrix()}
  drawCombat(f,menu);
  ship.visible=menu||f.inv<0||Math.floor(t*14)%4!==1;
  if(menu){
  let wide=camera.aspect>1.3;
  camera.position.set(wide?-2.15:0,wide?8.72:10.68,wide?6.5:8.3);camera.rotation.set(wide?-.138:-.34,wide?.012:0,0)
  }else{
- camX=f.x*.88;camY=4.03+f.y*.84;
+ const raw=f.x*.88,side=n===5?7.15:6.15;
+ camX=clamp(raw,-side,side);camY=4.03+f.y*.84;
  camera.position.set(camX,camY,9.35-z);
- camera.rotation.set(-.078,-f.vx*.0017,0,'YXZ')
+ camera.rotation.set(-.078,-f.vx*.0017-Math.atan((raw-camX)/11),0,'YXZ')
  }
  sky.position.copy(camera.position);ground.position.z=-z-115;waterMat.uniforms.clock.value=sec;
  endSun.visible=!menu&&n!==1&&n!==4;endSun.position.set(x+.6,.088,-z+.4);
@@ -1398,7 +1499,7 @@ function draw(f,sec,menu=false){
  let o=flareGroup.children[j],a=j*2.4,r=.56+burst*(2+j%6);
  o.visible=j<q*7;o.position.set(x+r*cos(a),y+r*sin(a),-z+2*burst);o.scale.setScalar(.13*(1-burst))
  }
- for(let j=0;j<bolts.length;j++){let s=f.shots[j];bolts[j].visible=!!s;if(s)bolts[j].position.set(s.x,s.y,-s.z)}
+ for(let j=0;j<bolts.length;j++){let s=f.shots[j];bolts[j].visible=!!s;if(s){bolts[j].position.set(s.x,s.y,-s.z);bolts[j].rotation.set(s.vy/103,-s.vx/103,0)}}
  if(jeanne){jeanne.userData.pole.rotation.z=-.22+.24*sin(t*4);jeanne.visible=z<36}
  if(guardian){
  guardian.visible=!!b;guardian.userData.aim.visible=!!b&&!f.finish;
@@ -1453,10 +1554,13 @@ function combatArt(){
   });
   material('rune'+kind,tex,true,true)
  }
+ M.crossReady=new T.MeshBasicMaterial({color:0x44ffab,depthTest:false,depthWrite:false,transparent:true});
+ M.crossOpen=new T.MeshBasicMaterial({color:0xfffaef,depthTest:false,depthWrite:false,transparent:true});
  reticle=group(world);
+ let pin=mesh(reticle,G.tile,M.crossOpen);pin.scale.setScalar(.15);pin.renderOrder=12;
  for(let j=0;j<4;j++){
   let a=j*pi/2,o=mesh(reticle,G.box,M.white,cos(a)*.8,sin(a)*.8,0);
-  o.rotation.z=a;o.scale.set(.41,.093,.095)
+  o.rotation.z=a;o.scale.set(.41,.105,.095);o.renderOrder=12
  }
  for(let j=0;j<9;j++){
   let p=group(world),face=mesh(p,G.tile,M.rune0);face.scale.setScalar(2.62);
@@ -1499,17 +1603,19 @@ function drawCombat(f,menu){
  }
  while(k<markers.length)markers[k++].p.visible=false;
  while(h<breaks.length)breaks[h++].visible=false;
- let o=f.focus;reticle.visible=!!o&&!menu&&!o.dead&&o.z-f.z>1.4;
+ let o=f.focus;reticle.visible=!!o&&!menu&&!o.dead&&o.z>f.z;
  if(reticle.visible){
-  reticle.position.set(f.x,f.y,-o.z+.27);
-  let color=sight(f,o)?M.green:M.white;
+  reticle.position.set(f.x,f.y,-o.z);
+  reticle.scale.setScalar(clamp((o.z-f.z+9.35)/27,.6,1.55));
+  let color=f.cool<=1e-6&&sight(f,o)?M.crossReady:M.crossOpen;
   for(let part of reticle.children)part.material=color
  }
 }
 
 const icon=name=>'<svg><use href="#'+name+'"/></svg>', two=n=>String(n).padStart(2,'0'),num=n=>Math.round(n).toLocaleString('en-US'),pc=v=>Math.round(v*100)+'%',timeText=t=>two(Math.floor(t/60))+':'+two(Math.floor(t%60)),difficulty=['一般','挑戰'],medals=['','銅牌','銀牌','金牌'];
 let chosen=1,menuFlight,prevState='menu',page='',loadingId=0,acc=0,lastT=0,chapterTime=0,ended=false,loss=false,roundStart=0,sequence=[],snap=0,menuStamp=0;
-const titles={routes:'關卡練習',mode:'難度',audio:'聲音設定',quality:'畫質設定',help:'飛行手冊',pause:'暫停飛行'};
+let freeMuted=false;
+const titles={free:'自由選關',routes:'關卡練習',mode:'難度',audio:'聲音設定',quality:'畫質設定',help:'飛行手冊',pause:'暫停飛行'};
 function changeState(s){
  state=s;clearInput();acc=0;
  $('menu').hidden=s!=='menu'&&!(s==='sub'&&prevState==='menu');
@@ -1531,7 +1637,7 @@ function updateLabels(){
  $('unlocks').textContent=two(pref.level)+' / 07';
  let c=pref.campaign[pref.mode];$('resumeGame').hidden=!c;
  if(c)$('resumeGame').textContent='繼續航程　'+two(c.next)+'　'+levels[c.next].name+'　›';
- $('controls').hidden=!mobile;
+ $('controls').hidden=!(mobile||usingTouch);
  $('fire').hidden=F?.n===7;$('fire').textContent=pref.autoFire&&F?.n===6?'自動':'光彈'
 }
 function loading(txt,work){
@@ -1541,9 +1647,9 @@ function loading(txt,work){
  try{work();$('meter').value=100}catch(e){console.error(e);errorScreen('場景載入失敗，請重新載入。')}
  }))
 }
-function menu(){
+function menu(after){
  sound.hush();sound.cut();page='';F=null;updateLabels();
- const work=()=>{menuFlight=makeFlight(1,false,false);stage(menuFlight);draw(menuFlight,performance.now()*.001,true);changeState('menu');menuStamp=0};
+ const work=()=>{menuFlight=makeFlight(1,false,false);stage(menuFlight);draw(menuFlight,performance.now()*.001,true);changeState('menu');menuStamp=0;if(after==='free')openPage('free')};
  loading('準備希農河谷…',work)
 }
 function launchStage(n,practice=false,quiet=muted){
@@ -1552,8 +1658,8 @@ function launchStage(n,practice=false,quiet=muted){
  sound.hush();sound.cut();clearInput();updateLabels();
  loading('第 '+two(n)+' 關　'+levels[n].name+'　載入中…',()=>{
  F=makeFlight(n,!!pref.mode,practice);stage(F);draw(F,0);updateLabels();
- $('chapter').innerHTML='<div class="fr">'+two(n)+'　'+F.L.fr+'</div><h2>'+F.L.name+'</h2><div class="gold">'+F.L.year+'　 · 　'+difficulty[pref.mode]+(practice?' 練習':'')+'</div><p>'+F.L.story+'</p><div class="micro">點一下或按空白鍵起飛</div>';
- $('levelName').innerHTML='<b class="gold">'+two(n)+'</b>　'+F.L.name+' <small> · '+difficulty[pref.mode]+'</small>';
+ $('chapter').innerHTML='<div class="fr">'+two(n)+'　'+F.L.fr+'</div><h2>'+F.L.name+'</h2><div class="gold">'+F.L.year+'　 · 　'+difficulty[pref.mode]+(practice==='free'?' · 自由選關':practice?' 練習':'')+'</div><p>'+F.L.story+'</p><div class="micro">點一下或按空白鍵起飛</div>';
+ $('levelName').innerHTML='<b class="gold">'+two(n)+'</b>　'+F.L.name+' <small> · '+(practice==='free'?'自由':difficulty[pref.mode])+'</small>';
  chapterTime=performance.now();changeState('intro');hud()
  })
 }
@@ -1599,6 +1705,12 @@ function panel(key){
  h='<div class="fr">'+levels[chosen].fr+'</div><h2>'+levels[chosen].name+'</h2><p>'+levels[chosen].story+'</p>';
  h+=row(button('有聲開始','optin',true),button('無聲開始','optout'));
  }
+ if(key==='free'){
+  h+='<div class="freeTop"><span>'+difficulty[pref.mode]+' · 點選起飛，不寫入主線紀錄</span>'+button(icon(freeMuted?'mute':'sound')+' '+(freeMuted?'無聲':'有聲'),'freeSound')+'</div>';
+  h+='<div class="freeGrid">';
+  for(let i=1;i<=7;i++)h+=button('<b>'+two(i)+'</b>'+levels[i].name,'fly'+i);
+  h+=button('返回主選單','back')+'</div>'
+ }
  if(key==='routes'){
  h+='<div class="micro">'+difficulty[pref.mode]+'模式 · 本機最佳紀錄　'+(canSave?'':'目前僅能保留本次紀錄')+'</div>';
  for(let i=1;i<=7;i++){
@@ -1618,9 +1730,9 @@ function panel(key){
  else h+='<p class="micro">由有聲開始或無聲開始選擇本次音訊。</p>'
  }
  if(key==='help'){
- h+='<div class="item">上下左右<kbd>方向鍵 / WASD</kbd></div><div class="item">加速 / 減速<kbd>Shift / X</kbd></div><div class="item">魔法光彈<kbd>Space</kbd></div><div class="item">暫停 / 靜音<kbd>Esc、P / M</kbd></div><p>手機橫放，左手滑動搖桿，右手按住加速、減速或光彈。放開即可巡航。以機身中央穿過金門，收集百合與聖印，綠十字補盾。</p><p>連續穿門可累加分數。漏門或碰撞會中斷連擊。</p><p>前五關可以射破紅色封印、守衛與光球，也可繞開。準星轉綠代表光彈有機會命中。單次按下的首發打中核心，另加 220 分。連射也能清路。加速時轉彎半徑變大，入彎前先收油。</p><p>對付英靈殿守護者時，依箭頭提前瞄準金徽，離開預警帶。閃避成功後趁綠環亮起，命中可造成雙倍傷害。星穹聖堂全程禁用光彈。</p><p class="micro">金牌需穿門 92%、收集 74%、受傷不超過 2 次並取得聖印。銀牌需穿門 70%、收集 40%。建築與年代跨越均為歷史幻想。</p>'
+ h+='<div class="item">上下左右<kbd>方向鍵 / WASD</kbd></div><div class="item">加速 / 減速<kbd>Shift / X</kbd></div><div class="item">魔法光彈<kbd>Space</kbd></div><div class="item">暫停 / 靜音<kbd>Esc、P / M</kbd></div><p>手機橫放，左手滑動搖桿，右手按住加速、減速或光彈。放開即可巡航。以機身中央穿過金門，收集百合與聖印，綠十字補盾。</p><p>連續穿門可累加分數。漏門或碰撞會中斷連擊。受傷扣 1.18 格護盾。</p><p>前五關可以射破紅色封印、守衛與光球，也可繞開。準星轉綠時按下光彈，會補償盾面移動。單次按下的首發打中核心，另加 220 分。連射也能清路。加速時轉彎半徑變大，入彎前先收油。</p><p>對付英靈殿守護者時，依箭頭提前瞄準金徽，離開預警帶。閃避成功後趁綠環亮起，命中可造成雙倍傷害。星穹聖堂全程禁用光彈。</p><p class="micro">金牌需穿門 92%、收集 74%、受傷不超過 2 次並取得聖印。銀牌需穿門 70%、收集 40%。建築與年代跨越均為歷史幻想。</p>'
  }
- if(key!=='pause')h+=row(button('返回','back'));
+ if(key!=='pause'&&key!=='free')h+=row(button('返回','back'));
  $('box').innerHTML=h;$('box').scrollTop=0;resolution()
 }
 function resolution(){
@@ -1631,7 +1743,8 @@ function complete(ok){
  if(state!=='play')return;
  const f=F,r=evaluateFlight(f),k=pref.mode+'-'+f.n,old=pref.stats[k],final=ok&&f.n===7&&!f.practice;
  changeState('result');sound.cut();let h='';ended=ok;
- if(ok){
+ const free=f.practice==='free';
+ if(ok&&!free){
  if(!old||r.score>old.score)pref.stats[k]={...r};
  pref.stats[k].rank=Math.max(old?.rank||0,r.rank);pref.stats[k].seal=r.seal||old?.seal||false;
  if(!f.practice){
@@ -1641,7 +1754,7 @@ function complete(ok){
  save()
  }
  let total=sequence.reduce((a,b)=>a+(b?.score||0),0);
- h+='<div class="fr">'+two(f.n)+'　'+f.L.fr+'</div><h2>'+(final?'法蘭西重拾榮耀':ok?f.L.name+'・'+(f.practice?'練習完成':'通過'):'護盾耗盡')+'</h2>';
+ h+='<div class="fr">'+two(f.n)+'　'+f.L.fr+'</div><h2>'+(final?'法蘭西重拾榮耀':ok?f.L.name+'・'+(free?'自由飛行完成':f.practice?'練習完成':'通過'):'護盾耗盡')+'</h2>';
  if(ok)h+='<div id="medal" style="color:'+['','#ffc58d','#d5e8ff','#ffda72'][r.rank]+'">'+icon('lily')+' '+medals[r.rank]+'　'+num(r.score)+'</div>';
  h+='<section class="results">';
  for(let [v,a] of [['穿門',f.pass+'/'+f.gates.length+' · '+pc(r.rate)],['收集',f.loot+'/'+f.possible+' · '+pc(r.take)],['失誤',f.hits+' 傷 / '+f.miss+' 漏'],['最長連擊',f.best],['飛行時間',timeText(r.time)],['聖印',r.seal?'已取得':'未取得']])h+='<div>'+v+'<b>'+a+'</b></div>';
@@ -1649,9 +1762,10 @@ function complete(ok){
  if(f.n<=5)h+='<div class="gold">擊破 '+f.kills+'　精準 '+f.precise+'　閃避 '+f.dodged+'　擊破加分 ＋'+num(f.bounty)+'</div>';
  if(final)h+='<p>七關全破　總分 '+num(total)+'　聖印 '+sequence.filter(a=>a.seal).length+' / 7</p>';
  else if(!ok)h+='<p>放開加速，短按減速，對準下一道光門再修正方向。</p>';
+ else if(free)h+='<p class="gold">自由選關 · 主線進度與最佳紀錄維持不變</p>';
  else h+='<p class="gold">'+(!old||r.score>old.score?'刷新個人最佳':'最佳 '+num(old.score))+(f.n===5?'　側道 '+f.route.filter(a=>a).length+' / '+f.route.length:'')+'</p>';
  if(!canSave)h+='<div class="micro">儲存空間不可用，紀錄僅在本次開啟時保留。</div>';
- h+=row(ok&&!f.practice?button(final?'再玩一次':'飛往 '+levels[f.n+1].name,final?'again':'next',true):'',button(ok?'重玩本關':'立即重試','retry',!ok||f.practice),button('主選單','menu'));
+ h+=row(free?button('自由選關','pickAgain',true):ok&&!f.practice?button(final?'再玩一次':'飛往 '+levels[f.n+1].name,final?'again':'next',true):'',button(ok?'重玩本關':'立即重試','retry',!free&&(!ok||f.practice)),button('主選單','menu'));
  if(!f.practice&&ok)h+=row(button('練習本關','route'+f.n));
  $('box').innerHTML=h;$('box').scrollTop=0
 }
@@ -1661,6 +1775,9 @@ $('box').oninput=e=>{
 $('box').onclick=e=>{
  let k=e.target.closest('button')?.dataset.act;if(!k)return;
  if(k==='rOn'||k==='rOff'){muted=k==='rOff';resumeCampaign()}else if(k==='back')back();else if(k==='go')resume();else if(k==='menu')menu();else if(k==='retry')launchStage(F.n,F.practice);
+ else if(k==='pickAgain')menu('free');
+ else if(k==='freeSound'){freeMuted=!freeMuted;panel('free')}
+ else if(/^fly[1-7]$/.test(k)&&page==='free')launchStage(Number(k.slice(3)),'free',freeMuted);
  else if(k==='next')launchStage(F.n+1);else if(k==='again')begin(muted);
  else if(k.startsWith('route')&&+k.slice(5)<=pref.level){
  chosen=+k.slice(5);if(state==='result')launchStage(chosen,true,muted);else panel('choose')
@@ -1686,7 +1803,8 @@ function hud(){
  let guide=$('guide'),notice='',prompt='',warn=false;
  if($('shields').dataset.state!==f.shield+'/'+f.max){
  $('shields').dataset.state=f.shield+'/'+f.max;
- $('shields').innerHTML=Array.from({length:f.max},(_,i)=>'<i class="'+(i<f.shield?'ok':'')+'"></i>').join('')
+ $('shields').innerHTML=Array.from({length:f.max},(_,i)=>'<i style="--pct:'+pc(clamp(f.shield-i,0,1))+'"></i>').join('');
+ $('shields').setAttribute('aria-label','護盾 '+f.shield+' / '+f.max)
  }
  $('progress').style.width=pc(pct);set('percent',timeText(f.t)+'　　 '+pc(pct));
  set('score',String(f.score).padStart(6,'0'));set('combo','×'+f.combo);
@@ -1700,21 +1818,23 @@ function hud(){
  else if(b.hp>0)prompt=(pref.autoFire?'自動發射':'按住光彈')+'　'+(Math.hypot(b.lead.x-f.x,b.lead.y-f.y)<(f.hard?2.15:2.7)?(b.open>0?'綠環雙倍命中':'瞄準金徽'):'提前瞄準 '+arrow(b.lead.x-f.x,b.lead.y-f.y))
  }
  if(f.t<f.noteEnd&&!notice)notice=f.note;
+ if(f.t<f.popUntil&&f.flash<=0)notice=f.pop;
+ $('scheme').hidden=!(f.t<f.schemeUntil);if(!$('scheme').hidden)set('scheme',f.scheme);
  if(f.boss&&notice)prompt='';
  if(f.n===6&&f.boss){if(!$('levelName').textContent.includes('英靈殿'))$('levelName').innerHTML='<b class="gold">06</b>　英靈殿';$('msg').style.top='calc(100% - var(--bottom) - 80px)'}else $('msg').style.top='32%';
  if(f.n===1&&f.t<15&&!f.finish){
- prompt=f.z<74?(mobile?'左手推搖桿，對準金門':'方向鍵或 WASD 飛行，對準金門'):f.z<146?'對準百合收集，連續穿門加分':(mobile?'稍後按光彈破除紅印':'稍後按空白鍵破除紅印')
+ prompt=f.z<74?(usingTouch?'左手推搖桿，對準金門':'方向鍵或 WASD 飛行，對準金門'):f.z<146?'對準百合收集，連續穿門加分':(usingTouch?'稍後按光彈破除紅印':'稍後按空白鍵破除紅印')
  }
  if(f.n===5&&targetGate&&targetGate.i>=6&&targetGate.i<=8)prompt='左右窄門三枚　中間寬門一枚';
  if(f.n===2&&f.z<35)prompt='跟隨貞德的白旗';
  if(f.n===4&&targetGate&&targetGate.physical)prompt=targetGate.y>6?'爬升越橋':'俯衝穿橋';
- if(f.n===1&&f.t>=15&&f.t<19&&!f.kills)prompt=mobile?'對準紅印，按光彈或繞過':'對準紅印，按空白鍵或繞過';
+ if(f.n===1&&f.t>=15&&f.t<19&&!f.kills)prompt=usingTouch?'對準紅印，按光彈或繞過':'對準紅印，按空白鍵或繞過';
  if(f.n===5&&targetGate&&targetGate.i===6)prompt='左封印　中安全　右高賞';
  let o=f.focus;
- if(o&&!o.dead&&o.z-f.z<37){
+ if(o&&!o.dead&&o.z-f.z<37&&o.z<targetGate?.z){
   let ok=sight(f,o);
-  prompt=(ok?(mobile?'按光彈':'空白鍵')+' · 可命中':arrow(o.x-f.x,o.y-f.y)+' '+enemyNames[o.kind]+' · 射擊或繞開')+'　'+Math.ceil(o.z-f.z)+' m'
- }else if(targetGate&&f.boostRatio>.5&&targetGate.z-f.z<35&&(abs(targetGate.x-f.x)>5||abs(targetGate.y-f.y)>3.8))prompt=mobile?'急彎　鬆開加速或短按減速':'急彎　鬆開 Shift 或短按 X';
+  prompt=(ok?(f.cool>1e-6?'光彈回充中':(usingTouch?'按光彈':'空白鍵')+' · 可命中'):arrow(o.x-f.x,o.y-f.y)+' '+enemyNames[o.kind]+' · 射擊或繞開')+'　'+Math.ceil(o.z-f.z)+' m'
+ }else if(targetGate&&f.boostRatio>.5&&targetGate.z-f.z<35&&(abs(targetGate.x-f.x)>5||abs(targetGate.y-f.y)>3.8))prompt=usingTouch?'急彎　鬆開加速或短按減速':'急彎　鬆開 Shift 或短按 X';
  if(f.n===7&&f.index>25&&!f.finish)prompt='爬升至星穹主堂';
  $('msg').hidden=!notice;set('msg',notice);$('msg').style.backgroundColor=warn?'#a52c1cec':'#041634bf';
  $('tutorial').hidden=!prompt;set('tutorial',prompt);
