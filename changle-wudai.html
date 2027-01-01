@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="theme-color" content="#191520"><title>長樂老・五代風雲｜亂世繪卷</title><style>
+<!doctype html><html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="theme-color" content="#191520"><title>長樂老・五代風雲｜亂世繪卷 FINAL 1.1</title><style>
 *{box-sizing:border-box;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;background:#14141a;color:#fbe9be;width:100%;height:100%;overflow:hidden;overscroll-behavior:none}
 body{display:grid;place-items:center;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);background:radial-gradient(ellipse,#493329,#10101a);font-family:serif}
@@ -12,9 +12,9 @@ function card(id,name,k,cost,hp,power,range,delay,move,desc,extra={}){
  cards[id]={id,name,k,cost,hp,power,range,delay,move,desc,...extra}
 }
 card(0,'步兵',0,20,155,24,0.85,1.1,5,'低耗補位，適合攔住近身敵軍。')
-card(1,'長兵',1,30,164,31,1.36,1.34,6,'克制騎兵與騎射，留意來箭。')
-card(2,'弓兵',2,30,80,21,4.05,1.44,6,'後排射擊，克制步兵與長兵。')
-card(3,'騎兵',3,50,205,33,1.05,1.04,2.5,'調動快，克制步兵與弓兵。')
+card(1,'長兵',1,30,164,31,1.36,1.34,6,'剋制騎兵與騎射，留意來箭。')
+card(2,'弓兵',2,30,80,21,4.05,1.44,6,'請用近戰兵掩護，貼身弓傷減半。')
+card(3,'騎兵',3,50,205,33,1.05,1.04,2.5,'調動快，剋制步兵與弓兵。')
 card(4,'重裝護衛',4,55,398,23,0.86,1.45,13,'耐久出眾，移位慢，怕器械。')
 card(5,'文臣',5,40,96,0,0,30,8,'鄰格士氣升一星，持續 15 秒，冷卻 30 秒。')
 card(6,'契丹騎射',6,55,113,23,3.6,1.1,2.4,'機動快射，耐久低，怕長兵。')
@@ -39,7 +39,7 @@ function variant(k,name,fee,desc,delta){
 }
 variant(0,'刀盾步兵',5,'持盾耐久提高，刀勢較弱。',{hp:204,power:20})
 variant(1,'拒馬長兵',5,'長槍觸及更遠，轉移較慢。',{range:1.73,move:9})
-variant(2,'強弓兵',5,'射程更遠，拉弓耗時較長。',{range:4.95,delay:1.65})
+variant(2,'強弓兵',5,'射程較遠，拉弓較慢，近身傷害減半。',{range:4.95,delay:1.65})
 variant(3,'輕騎兵',-5,'移位更快，輕裝耐久較低。',{move:1.3,hp:168})
 variant(4,'鐵甲護衛',10,'耐久更高，移位更慢。',{hp:488,move:17})
 variant(5,'糧秣官',5,'每 30 秒為鄰軍籌糧，取代士氣。',{supply:true})
@@ -116,10 +116,12 @@ class Battle {
    if(!this.swap||swap>=this.hand.length)return this.fail('本波已換過牌')
    this.swap=false;this.bin.push(this.hand.splice(swap,1)[0])
   }else{
-   if(![1,3,5].includes(q)||this.hand.length+q>5)return this.fail('須空出 '+q+' 張手牌')
+   if(![1,3,5].includes(q))return false
+   let fee=q===1?0:q===3?45:65,room=5-this.hand.length
+   if(q>1&&(room<q||this.food<fee))return this.fail((q===3?'募兵':'整備')+'需 '+q+' 格空位、'+fee+' 軍糧｜現有 '+room+' 格、'+Math.floor(this.food)+' 糧')
+   if(room<q)return this.fail('急徵需 1 格手牌空位')
    if(q==1&&this.quick>this.t)return this.fail('急徵尚須 '+Math.ceil(this.quick-this.t)+' 秒')
-   let fee=q==1?0:q==3?45:65
-   if(this.food<fee)return this.fail('軍糧不足，還差 '+Math.ceil(fee-this.food))
+
    this.food-=fee;if(q==1)this.quick=this.t+this.m.cool
   }
   for(let j=0;j<q;j++){
@@ -213,12 +215,32 @@ class Battle {
   else for(let a of group)if(a.buff<=this.t)a.buff=this.t+15
   u.cd=u.card.delay-(u.star-1)*1.5;this.emit('support',u)
  }
+ // 射程依格心距離判定。相鄰時可回身作戰，遠方只看同路前方。
+ close(a,b){return a.r===b.r&&Math.abs(b.x-a.x)<=1+1e-7}
+ reach(a,b){
+  if(a.hp<=0||b.hp<=0||a.r!==b.r||a.structure||a.k===5)return false
+  if(this.close(a,b))return true
+  const ahead=(b.x-a.x)*(a.enemy?-1:1)
+  const range=a.enemy?(a.boss?.72:Math.min(a.card.range*.74,2.75)):a.card.range
+  return ahead>0&&ahead<=range+1e-7
+ }
+ target(a,group){
+  let best=null,dist=Infinity
+  for(let u of group){
+   if(!this.reach(a,u))continue
+   const d=Math.abs(u.x-a.x)
+   if(d<dist||d===dist&&(a.enemy?u.x<a.x:u.x>a.x)){best=u;dist=d}
+  }
+  return best
+ }
  attack(a,b){
+  if(!this.reach(a,b))return false
   let c=a.card,hit=a.enemy?a.power:c.power*coeff[this.star(a)]
   hit*=counter(a.k,b.k)
+  if(a.k===2&&this.close(a,b))hit*=.5
   if(b.boss&&b.guard)hit*=.38
   if(b.structure&&a.k===7)hit*=1.55
-  b.hp-=hit;a.cd=a.boss?1.05:c.delay;a.strike=this.t;b.hurt=this.t;this.emit('hit',{a,b,hit})
+  b.hp-=hit;a.cd=a.boss?1.05:c.delay;a.strike=this.t;a.facing=Math.sign(b.x-a.x);b.hurt=this.t;this.emit('hit',{a,b,hit})
   if(b.hp<=0){
    if(b.enemy){this.kills++;if(b.structure)this.towers++}
    else this.lost++
@@ -248,21 +270,21 @@ class Battle {
    if(a.expire<=this.t){a.hp=0;this.emit('fall',a);continue}
    a.cd-=dt;if(a.k===5){this.support(a);continue}
    if(a.cd>0)continue
-   let b=null
-   for(let e of this.enemies)if(e.hp>0&&e.r==a.r&&e.x>=a.x-.48&&e.x-a.x<=a.card.range&&(!b||e.x<b.x))b=e
+   let b=this.target(a,this.enemies)
    if(b)this.attack(a,b)
   }
   for(let a of this.enemies){
    if(a.hp<=0)continue
    a.cd-=dt
    if(a.structure)continue
-   let b=null
-   for(let u of this.friends)if(u.hp>0&&u.r==a.r&&u.x<=a.x+.45&&(!b||u.x>b.x))b=u
-   if(b&&a.x-b.x<=(a.boss?.72:Math.min(a.card.range*.74,2.75))){
+   let b=this.target(a,this.friends)
+   if(b){
     if(a.cd<=0)this.attack(a,b)
    }else{
     let v=dt*a.speed
-    if(this.enemies.some(o=>o!==a&&o.hp>0&&o.r==a.r&&o.x<a.x&&a.x-o.x<.48))v=0;if(this.final&&this.t-this.begin>75&&!a.structure)v+=dt*.09
+    if(this.final&&this.t-this.begin>75)v+=dt*.09
+    for(let o of this.enemies)if(o!==a&&o.hp>0&&o.r===a.r&&o.x<a.x)v=Math.min(v,Math.max(0,a.x-o.x-.48))
+    for(let u of this.friends)if(u.hp>0&&u.r===a.r&&u.x<a.x)v=Math.min(v,Math.max(0,a.x-u.x-1))
     a.x-=v;if(a.x<-.58)this.leak(a)
    }
   }
@@ -416,7 +438,7 @@ function ellipse(x,y,w,h,f,s,l=1){c.beginPath();c.ellipse(x,y,w,h,0,0,2*Math.PI)
 function grad(y,h,...colors){let g=c.createLinearGradient(0,y,0,y+h);colors.forEach((q,i)=>g.addColorStop(i/(colors.length-1),q));return g}
 function txt(t,x,y,size=28,col=ivory,align='center',width=1420,outline='',family='serif'){
  c.font=(family=='ui'?'bold '+size+'px "Microsoft JhengHei","PingFang TC",sans-serif':'bold '+size+'px DFKai-SB,BiauKai,"Kaiti TC","Noto Serif TC","Songti TC",serif')
- c.textAlign=align;c.textBaseline='middle';if(outline){c.lineWidth=size*.155;c.lineJoin='round';c.strokeStyle=outline;c.strokeText(t,x,y,width)}
+ c.lang='zh-Hant-TW';c.textAlign=align;c.textBaseline='middle';if(outline){c.lineWidth=size*.155;c.lineJoin='round';c.strokeStyle=outline;c.strokeText(t,x,y,width)}
  c.fillStyle=col;c.fillText(t,x,y,width)
 }
 function ui(t,x,y,s=23,col=ivory,w=1400,align='center',edge=''){txt(t,x,y,s,col,align,w,edge,'ui')}
@@ -490,6 +512,7 @@ function menu(){
  let j=0;if(cont)menuButton(j++,'continue','繼續故事',()=>openLevel(Math.min(save.cleared+1,18),false))
  menuButton(j++,'new','開始故事',()=>openLevel(1,false));menuButton(j++,'free','自由選關',()=>list(true));menuButton(j++,'book','卡牌圖鑑',book)
  button('cfg','設 定',1224,722,196,70,settings,red,36)
+ if(cont)button('replay','已通關重玩',718,722,265,70,()=>list(false,true),jade,31)
  if(cont)button('history','故事章回',1000,722,208,70,()=>list(false),navy)
 }
 function opening(){
@@ -556,6 +579,7 @@ function drawUnit(a){
  if(a.moved!=null&&t-a.moved<.21){let k=1-(t-a.moved)/.21;x+=(xx(a.from[1])-x)*k;y+=(yy(a.from[0])-y)*k}
  let slash=t-(a.strike??-10),hitTime=t-(a.hurt??-10),swing=slash<.32?Math.sin(slash*9.8):0
  let w=boss?132:[3,6].includes(a.k)?104:89,h=boss?123:84
+ let turn=slash<.5&&a.facing&&a.facing!==right;if(turn)right*=-1
  let walking=enemy&&slash>1.38
  ellipse(x,y-1,w*.39,8,'#40221152')
  if(moveId==a.id)ellipse(x,y-2,48,11,'#fcde6f86','#fff0c9',3)
@@ -565,6 +589,7 @@ function drawUnit(a){
  c.translate(x+right*(swing*15-(hitTime<.16?6:0)),y-Math.abs(Math.sin(t*(walking?7:2)+a.id))*(walking?5:2))
  c.rotate(right*(swing*.16-(hitTime<.15?.095:0)))
  c.globalAlpha=clamp(age*5+.25,0,1)
+ if(turn)c.scale(-1,1)
  if(a.card.alt||a.card.hero)c.scale(1.07,1.07)
  unitPic(a.k,0,0,w,h,enemy,boss)
  c.restore()
@@ -616,7 +641,7 @@ function hand(){
   let lock=g.hand.length+q>5||g.food<fee||(i===0&&cd>0)
   wood(x,y,183,127,lock?'#4a4140':clr)
   txt(label,x+91,y+40,39,lock?'#e0cfaf':ivory,'center',135,'#1d1721')
-  ui(!i&&cd>0?cd+' 秒':(fee?fee+' 糧':'免費')+' · '+q+' 張',x+91,y+88,22,lock?'#e8d8bf':gold,156)
+  ui(!i&&cd>0?cd+' 秒':(fee?fee+' 糧 · 空 '+q+' 格':'免費 · 1 張'),x+91,y+88,22,lock?'#e8d8bf':gold,156)
   hit('draw'+q,x,y,183,127,()=>drawCards(q))
  }
 }
@@ -630,7 +655,7 @@ function hud(){
  ui('第 '+g.wave+' / '+l.waves+' 波',939,40,27,ivory,166)
  ui(g.final?clock(g.t):'下波 '+Math.ceil(g.until-g.t)+' 秒',1107,40,24,gold,151)
  button('volume',prefs.mute?'無聲':'音量',1201,8,113,65,pauseSettings,navy,25)
- button('pause','Ⅱ',1327,8,101,65,pauseGame,red,33)
+ button('pause','Ⅱ',1337,8,93,68,pauseGame,red,33)
  if(g.final||g.warned){
   let b=g.boss,val=l.kind?progress():b?b.hp/b.max:1
   wood(611,87,817,78,'#5f1a1d')
@@ -698,9 +723,10 @@ function resize(){
 function info(s,error=false,dur=2500){toast=s;toastUntil=performance.now()+dur;alertMsg=error}
 function screen(p){page=p;down=null;hover='';buttons=[];toastUntil=0;lag=0;lastTime=performance.now();render()}
 function home(){paused=false;g=null;fromList=false;Sound.song(0);Sound.pause(false);screen('menu')}
-function openLevel(n,f,from=false){chosen=n;trial=null;free=f;fromList=from;Sound.song(0);screen('open')}
-function returnToList(){if(fromList)list(free);else home()}
-function list(f){free=f;screen('list')}
+function openLevel(n,f,from=false){chosen=n;trial=null;free=f;fromList=from;if(!from||f)replay=false;Sound.song(0);screen('open')}
+function returnToList(){if(fromList)list(free,replay);else home()}
+let replay=false,confirmAction='',confirmSince=0
+function list(f,clearedOnly=false){free=f;replay=!f&&clearedOnly;screen('list')}
 function cycleDiff(){prefs.diff=(prefs.diff+1)%3;persist()}
 function settings(){backPage=page;screen('settings')}
 function pauseSettings(){pauseGame();settings()}
@@ -737,7 +763,7 @@ function begin(){
 }
 function savedDeck(l){return validDeck(save.decks[l.n],l.n)?save.decks[l.n].slice():preset(l)}
 function event(type,z){
- if(type==='error')return info(z,true,1600)
+ if(type==='error')return info(z,true,z.includes('空位')?3100:1800)
  if(type==='wave'){if(z>1&&z!==levels[chosen].waves)info('第 '+z+' 波  ·  補給抵達，換牌已恢復',false,1700);return}
  if(type==='aid'){info(z,false,3500);return}
  if(type==='warn'||type==='boss'){toastUntil=0;if(type==='boss')Sound.accent()}
@@ -763,7 +789,7 @@ function hint(){
  if(g.d===0&&!g.final&&g.n>1&&g.friends.every(a=>a.r!==g.queue[0]?.r)&&g.queue[0])return '注意第'+lanes[g.queue[0].r]+'路，先派步兵攔截，再補弓兵。'
  if(g.warned||g.final)return g.n==1?(g.phase===2?'第三路告急！調動二路殘部支援。':'長兵在前，弓兵在後。半血後轉守三路。'):g.l.goal
  if(g.n==1){
-  if(g.wave==1)return g.friends.length===0?'點「步兵」，再點第二路靠右的亮格，守住馮家。':g.friends.length==1?'點弓兵，放在同一路的步兵左邊掩護。':'點下方「急徵」免費抽牌。相同的牌可疊到守軍上升星。'
+  if(g.wave==1)return g.friends.length===0?'點「步兵」，再點第二路靠右的亮格，守住馮家。':g.friends.length==1?'把弓兵放在步兵左側掩護，弓兵近身傷害減半。':'點下方「急徵」免費抽牌。相同的牌可疊到守軍上升星。'
   if(g.wave==2)return '四路分兵！用軍糧部署，點部隊再點空格就能移位。'
   if(g.wave==3)return '長兵剋騎兵。看右方預告，提前調動守軍。'
   return '第五波黃巢親臨第二路。集中弓兵，留牌補防。'
@@ -795,11 +821,40 @@ function options(){
  ui(cv.width+' × '+cv.height+'  ·  '+(paused?'戰鬥暫停':'畫布解析度'),703,699,25,ink)
  button('return','完成',1040,662,258,74,()=>screen(backPage),navy)
 }
+function confirmLeave(action){
+ if(!paused||page!=='pause')return
+ confirmAction=action;confirmSince=performance.now();screen('confirm')
+}
+function cancelLeave(){
+ if(page!=='confirm')return
+ confirmAction='';screen('pause')
+}
+function commitLeave(){
+ if(page!=='confirm'||!paused||performance.now()-confirmSince<350)return
+ const action=confirmAction;confirmAction=''
+ if(action==='retry')begin()
+ else if(action==='home')home()
+}
+function leavePanel(){
+ const retry=confirmAction==='retry'
+ rect(0,0,W,H,'#120f19cf');paper(251,152,938,506)
+ txt(retry?'重新挑戰本關？':'返回主選單？',720,233,47,red)
+ ui(fmt(chosen)+'  '+g.l.title+'  ·  第 '+g.wave+' 波  ·  '+clock(g.t),720,303,26,ink)
+ ui('本關尚未結算，確認後會失去本次戰鬥進度。',720,371,31,red,844)
+ ui('已通關的紀錄與收藏會保留。',720,422,26,ink)
+ button('cancel','取消',314,492,395,105,cancelLeave,jade,39)
+ button('confirm',retry?'確認重新挑戰':'確認返回主選單',776,492,347,105,commitLeave,red,31)
+}
 function pausePanel(){
- rect(0,0,W,H,'#15121dc4');paper(423,91,594,621)
- txt('暫 停',720,158,54,red)
- ui(fmt(chosen)+'  '+g.l.title+'   ·   '+diff[g.d]+'   ·   '+clock(g.t),720,215,26,ink)
- for(let [i,[s,fn]]of [['返回戰場',resume],['設定與音量',settings],['重新挑戰',begin],['返回主選單',home]].entries())button('pause'+i,s,507,261+i*103,426,85,fn,i?navy:red,36)
+ rect(0,0,W,H,'#15121dc4');paper(308,49,824,712)
+ txt('暫 停',720,118,51,red)
+ ui(fmt(chosen)+'  '+g.l.title+'   ·   '+diff[g.d]+'   ·   '+clock(g.t),720,180,27,ink)
+ button('pause0','返回戰場',438,222,564,102,resume,jade,39)
+ button('pause1','設定與音量',438,346,564,97,settings,navy,35)
+ rect(371,494,698,2,tan)
+ ui('下列操作會結束本次戰鬥',720,546,26,red)
+ button('pause2','重新挑戰',362,601,327,98,()=>confirmLeave('retry'),'#83441e',34)
+ button('pause3','返回主選單',751,601,327,98,()=>confirmLeave('home'),red,33)
 }
 function result(){
  frameTitle(g.state==='win'?'任務達成':'防線失守')
@@ -813,7 +868,7 @@ function result(){
  button('home','主選單',104,643,261,84,home,navy)
  button('deck','更換牌組',401,643,264,84,deckPage,navy)
  button('retry','再戰一次',698,643,261,84,begin,navy)
- button('next',ok?(chosen===18?'尾聲收卷':free?'自由選關':'下一卷'):'戰前整備',995,643,329,84,()=>ok?nextLevel():openLevel(chosen,free))
+ button('next',ok?(replay?'已通關重玩':chosen===18?'尾聲收卷':free?'自由選關':'下一卷'):'戰前整備',995,643,329,84,()=>ok?nextLevel():openLevel(chosen,free,fromList))
 }
 function paragraph(title,s,x,y,w,size){
  txt(title,x,y,size+3,red,'left')
@@ -831,12 +886,13 @@ function render(){
  case 'open':opening();break
  case 'fight':fight();break
  case 'pause':fight();buttons=[];pausePanel();break
+ case 'confirm':fight();buttons=[];leavePanel();break
  case 'settings':options();break
  case 'result':result();break
  }
  if(page!=='fight'&&toastUntil>performance.now()){wood(269,522,902,63,red);txt(toast,720,554,26)}
  if(storageWarning)ui(storageWarning,720,15,21,ivory,600,'center',red)
- if(Sound.blocked&&!prefs.mute)button('retryAudio','點此重新啟音',560,90,320,70,Sound.retry)
+ if(page!=='confirm'&&Sound.blocked&&!prefs.mute)button('retryAudio','點此重新啟音',560,90,320,70,Sound.retry)
  if(prefs.fps)ui(fps+' FPS  ·  '+cv.width+'×'+cv.height,1430,578,20,'white',270,'right',ink)
 }
 function loop(t){
@@ -855,7 +911,7 @@ let dirty=true
 function point(e){let b=cv.getBoundingClientRect();return [(e.clientX-b.left)*W/b.width,(e.clientY-b.top)*H/b.height]}
 function find(x,y){return buttons.slice().reverse().find(b=>x>=b.x&&y>=b.y&&x<b.x+b.w&&y<b.y+b.h)}
 cv.onpointerdown=e=>{
- e.preventDefault();if(down||e.button>0)return
+ e.preventDefault();if(down||e.button>0||e.isPrimary===false)return
  let [x,y]=point(e),b=find(x,y);if(!b)return
  if(!paused)Sound.pause(false)
  cv.setPointerCapture(e.pointerId);down={b,id:e.pointerId,x,y,ox:x,oy:y,cell:getCell(x,y),card:b.id.startsWith('card')?Number(b.id.slice(4)):null};dirty=true
@@ -864,6 +920,7 @@ cv.onpointermove=e=>{
  let [x,y]=point(e),b=find(x,y);hover=b?.id||'';cv.style.cursor=b?'pointer':'default'
  if(down?.id===e.pointerId){
   down.x=x;down.y=y;down.cell=getCell(x,y)
+  if(down.card==null&&e.pointerType==='touch'&&!down.b.id.startsWith('cell')&&Math.hypot(x-down.ox,y-down.oy)*cssScale>13)down.slipped=true
   if(down.card!=null&&Math.hypot(x-down.ox,y-down.oy)>21){down.drag=true;sel=down.card;moveId=0;swapMode=false}
  }
  dirty=true
@@ -872,7 +929,7 @@ cv.onpointerup=e=>{
  if(!down||down.id!==e.pointerId)return
  let a=down;down=null;let [x,y]=point(e),b=find(x,y),pos=getCell(x,y)
  if(a.drag&&page==='fight'){if(pos)cell(...pos);else clearChoice()}
- else if(b?.id===a.b.id)b.fn()
+ else if(!a.slipped&&b?.id===a.b.id)b.fn()
  hover='';dirty=true;render()
 }
 cv.onpointercancel=cv.onlostpointercapture=e=>{if(down?.id===e.pointerId){down=null;clearChoice();dirty=true}}
@@ -886,7 +943,8 @@ window.addEventListener('keydown',e=>{
   if(k>='1'&&k<='5')selectCard(+k-1)
   if('qwe'.includes(k))drawCards([1,3,5]['qwe'.indexOf(k)])
   if(k==='r')swap()
- }else if(page==='pause'&&['escape',' '].includes(k))resume()
+ }else if(page==='confirm'){if(['escape','enter',' '].includes(k)){e.preventDefault();cancelLeave()}}
+ else if(page==='pause'&&['escape',' '].includes(k))resume()
  else if(k==='enter')buttons.find(b=>['continue','new','go','next'].includes(b.id))?.fn()
  else if(k==='escape')buttons.find(b=>['back','return','home'].includes(b.id))?.fn()
  dirty=true
@@ -1065,12 +1123,15 @@ function record(){
  save.cleared=Math.max(n,prev)
  let r=save.records[n]??={}
  if(!r[g.d]||r[g.d].score<g.score)r[g.d]={score:g.score,rank:g.rank,time:Math.floor(g.t),hp:g.hp}
- if(!save.bosses.includes(n))save.bosses.push(n)
- for(let id of gains[n])if(!save.unlocked.includes(id))save.unlocked.push(id)
- reward=first?'首通收錄  ·  '+[g.l.person+'繪卷',...gains[n].map(i=>cards[i].name)].join('、'):'本關已收錄  ·  '+diff[g.d]+'最高分 '+r[g.d].score
+ if(first){
+  if(!save.bosses.includes(n))save.bosses.push(n)
+  for(let id of gains[n])if(!save.unlocked.includes(id))save.unlocked.push(id)
+ }
+ reward=first?'首通收錄  ·  '+[g.l.person+'繪卷',...gains[n].map(i=>cards[i].name)].join('、'):'重玩紀錄  ·  '+diff[g.d]+'最高分 '+r[g.d].score
  persist()
 }
 function nextLevel(){
+ if(replay){list(false,true);return}
  if(chosen===18){Sound.song(3);screen('end');return}
  if(free){list(true);return}
  openLevel(chosen+1,false,true)
@@ -1086,20 +1147,20 @@ function ending(){
  button('home','收卷 · 返回主選單',486,631,468,82,home)
 }
 function selection(){
- background();wood(481,12,478,80,red);txt(free?'自由選關':'故事章回',720,54,43)
+ background();wood(481,12,478,80,red);txt(free?'自由選關':replay?'已通關重玩':'故事章回',720,54,43)
  button('back','‹ 主選單',32,18,218,64,home,navy)
  button('diff',diff[prefs.diff]+' ▸',1190,18,216,64,cycleDiff,navy)
  for(let i=1;i<=18;i++){
   let l=levels[i],x=30+((i-1)%3)*462,y=105+Math.floor((i-1)/3)*103
-  let ok=free||i<=save.cleared+1
+  let ok=free||i<=save.cleared+(replay?0:1)
   wood(x,y,452,97,ok?(hover==='level'+i?'#a84926':dynColors[l.scene]):'#4a403a')
   c.save();if(!ok)c.globalAlpha=.47;portrait(l.face,x+12,y+10,85,77)
   txt(fmt(i)+'  '+l.title,x+114,y+30,29,ivory,'left',314)
   let rec=save.records[i]?.[prefs.diff]
-  ui(ok?l.person+'  ·  '+objectives[l.kind]+(rec&&!free?'  '+rec.rank+' '+rec.score:''):'尚未解鎖',x+114,y+66,20,gold,312,'left');c.restore()
+  ui(ok?l.person+'  ·  '+objectives[l.kind]+(rec&&!free?'  '+rec.rank+' '+rec.score:''):(replay?'尚未通關':'尚未解鎖'),x+114,y+66,20,gold,312,'left');c.restore()
   if(ok)hit('level'+i,x,y,452,97,()=>openLevel(i,free,true))
  }
- ui(free?'全十八關皆可試玩  ·  使用當關預設牌組，不寫入故事進度或獎勵':'主線 '+save.cleared+' / 18   ·   可重溫已完成章回，保留各難度最佳成績',720,763,25,ivory,1200,'center',ink)
+ ui(free?'全十八關皆可試玩  ·  使用當關預設牌組，不寫入故事進度或獎勵':replay?'點右上角切換難度 · 重玩保留主線與收藏，僅更新各難度最佳成績':'主線 '+save.cleared+' / 18   ·   可重溫已完成章回，保留各難度最佳成績',720,763,25,ivory,1200,'center',ink)
 }
 function mapView(l,x,y,w,h){
  clip(x,y,w,h)
