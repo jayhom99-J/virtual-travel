@@ -82,11 +82,11 @@ kbd{font:600 13px Georgia;border:1px solid #fff9e978;padding:3px 6px;border-radi
 <button id="browse">漫遊地圖　↗</button><div class="tools"><select id="quality" aria-label="畫質"><option value="-1">自動畫質</option><option value="0">低畫質</option><option value="1">中畫質</option><option value="2">高畫質</option><option value="3">極致畫質</option></select>
 <button id="sound" aria-label="環境音">聲音 開</button><input aria-label="音量" id="volume" type="range" min="0" max="100" value="45">
 <button id="meter" aria-pressed="false">FPS</button></div></div></main>
-<footer><div id="keyboard"><span><kbd>WASD</kbd>或方向鍵移動</span><span>滑鼠轉向</span><span><kbd>Shift</kbd>快走</span><span><kbd>Z</kbd>放大</span><span><kbd>1–9、0</kbd>觀景點</span><span><kbd>R</kbd>重置</span><span><kbd>H</kbd>隱藏</span><span><kbd>Tab</kbd>地圖</span><span><kbd>Esc</kbd>選單</span></div>
+<footer><div id="keyboard"><span><kbd>WASD</kbd>或方向鍵移動</span><span>滑鼠轉向</span><span><kbd>Shift</kbd>快走</span><span><kbd>Z</kbd>放大</span><span><kbd>1–9</kbd>觀景點</span><span><kbd>0</kbd>第10景 洗禮堂</span><span><kbd>P</kbd>小豬市場</span><span><kbd>M</kbd>靜音／取消靜音</span><span>支援數字鍵盤</span><span><kbd>R</kbd>重置</span><span><kbd>H</kbd>隱藏</span><span><kbd>Tab</kbd>地圖</span><span><kbd>Esc</kbd>選單</span></div>
 <div id="mobileHint">左側搖桿移動　右側滑動轉向　點左上方切換景點</div></footer>
 </section>
 <aside id="hud" hidden><button id="pin" class="pin" aria-label="漫遊地圖"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="11"/><path id="arrow" d="M12 3l-3 12 3-2 3 2Z" fill="currentColor"/></svg><span id="place"></span> ⌄</button><button id="mini" aria-label="地圖"><canvas id="smallPlan" width="220" height="220"></canvas><span>Tab　地圖</span></button>
-<div class="chapter"><button data-view="1" aria-label="領主廣場">1</button><button data-view="2" aria-label="舊宮與傭兵涼廊">2</button><button data-view="3" aria-label="烏菲茲庭院">3</button><button data-view="4" aria-label="北岸拱廊與老橋">4</button><button data-view="5" aria-label="老橋珠寶街">5</button><button data-view="6" aria-label="聖三一橋畔">6</button><button data-view="7" aria-label="聖母百花大教堂">7</button><button data-view="8" aria-label="Edoardo冰淇淋店">8</button><button data-view="9" aria-label="布魯內萊斯基紅瓦穹頂">9</button><button data-view="10" title="聖若翰洗禮堂 · 0" aria-label="聖若翰洗禮堂">10</button></div>
+<div class="chapter"><button data-view="1" aria-label="領主廣場">1</button><button data-view="2" aria-label="舊宮與傭兵涼廊">2</button><button data-view="3" aria-label="烏菲茲庭院">3</button><button data-view="4" aria-label="北岸拱廊與老橋">4</button><button data-view="5" aria-label="老橋珠寶街">5</button><button data-view="6" aria-label="聖三一橋畔">6</button><button data-view="7" aria-label="聖母百花大教堂">7</button><button data-view="8" aria-label="Edoardo冰淇淋店">8</button><button data-view="9" aria-label="布魯內萊斯基紅瓦穹頂">9</button><button data-view="10" title="聖若翰洗禮堂 · 0" aria-label="聖若翰洗禮堂">10</button><button data-view="11" title="小豬市場 · P" aria-label="小豬市場" aria-keyshortcuts="P">P</button></div>
 <div class="bar"><span id="fps" hidden></span><button id="soundLive" aria-label="環境音開關"></button><button id="pause" aria-label="選單">Ⅱ</button></div>
 <div id="stick"><div id="thumb"></div></div></aside>
 <style>
@@ -119,6 +119,34 @@ kbd{font:600 13px Georgia;border:1px solid #fff9e978;padding:3px 6px;border-radi
 }
 @media(max-width:550px){#browse{font-size:13px;padding:9px 13px}#start{padding:10px 16px;gap:22px}#pin{font-size:12px;gap:7px}#mini{display:none}}
 @media(max-height:530px){#browse{font-size:13px;padding:6px 12px}}
+
+#menu .chapter{position:static;transform:none;margin:12px auto 0}
+#menu{overflow-y:auto}
+.chapter button{padding:0;flex-shrink:0}
+.chapter [data-view="11"]:not(.active){color:#ffe2a3;box-shadow:inset 0 0 0 1px #e7be7d80}
+#keyboard{row-gap:10px}
+@media(max-width:845px){#hud .chapter button{width:clamp(23px,calc((100vw - 337px)/11),39px);font-size:15px}}
+@media(max-width:620px){#mini{display:none}#hud .chapter button,#menu .chapter button{width:calc((90vw - 30px)/11)}}
+.touch #guide article{max-height:100%;min-height:0}
+.touch #indexList{grid-template-columns:repeat(2,minmax(0,1fr))}
+.touch #indexList button{min-width:0;padding:0;letter-spacing:0}
+.touch #legend{width:100%;min-width:0}
+.touch #legend p{overflow-wrap:anywhere}
+@media(orientation:portrait){
+.touch #guide article{display:flex;flex-direction:column;width:min(445px,100%)}
+.touch #carto{width:min(100%,43dvh);flex:none}
+.touch #legend{padding:8px 12px;flex:none}
+.touch #indexList button{height:clamp(30px,4.8dvh,44px);font-size:clamp(11px,3.2vw,14px)}
+.touch #indexList i{width:21px;margin-right:2px}
+}
+@media(orientation:landscape){
+.touch #guide article{display:grid;grid-template-columns:min(43%,74dvh) minmax(0,1fr)}
+.touch #legend{padding:6px 10px}
+.touch #indexList button{height:clamp(28px,9dvh,44px);font-size:clamp(11px,1.55vw,15px)}
+.touch #indexList i{width:22px;margin-right:2px}
+.touch #legend strong{font-size:22px}
+.touch #legend p{font-size:10px}
+}
 </style>
 <section id="guide" hidden role="dialog" aria-label="漫遊地圖">
 <article><div id="carto"><div id="here"></div></div>
@@ -52381,7 +52409,7 @@ function mapStart(){
  trace([[-257,55],[-257,65],[-157,65],[-157,55]],'#24473f',null,3);g.fillText('100 m',-207,49)
  $('carto').prepend(plan)
  for(let i=1;i<views.length;i++){
- let [x,z]=views[i],code=i===11?'M':String(i).padStart(2,'0')
+ let [x,z]=views[i],code=i===11?'P':String(i).padStart(2,'0')
  let a=document.createElement('button'),b=document.createElement('button')
  a.textContent=code;a.style.left=(x+320)/7.68+'%';a.style.top=(z+656)/7.68+'%';a.title=panelNames[i];a.dataset.marker=i;a.setAttribute("aria-label",panelNames[i])
  b.innerHTML='<i>'+code+'</i>'+panelNames[i];b.dataset.stop=i
@@ -52411,7 +52439,7 @@ function updateMini(){
  let [x,z]=views[i];x=(x-px)*1.68+110;z=(z-pz)*1.68+110
  if(Math.hypot(x-110,z-110)<20)continue;
  a.beginPath();a.arc(x,z,16,0,tau);a.fillStyle='#143830';a.fill()
- a.textAlign='center';a.font='bold 20px Georgia';a.fillStyle='#fff3d5';a.fillText(i===11?'M':i,x,z+7)
+ a.textAlign='center';a.font='bold 20px Georgia';a.fillStyle='#fff3d5';a.fillText(i===11?'P':i,x,z+7)
  }
  a.save();a.translate(110,110);a.rotate(yaw);a.beginPath();a.moveTo(0,-24);a.lineTo(-15,14);a.lineTo(0,9);a.lineTo(15,14);a.closePath()
  a.strokeStyle='white';a.lineWidth=6;a.stroke();a.fillStyle='#b43c1e';a.fill();a.restore()
@@ -52449,7 +52477,21 @@ function meter(now){
 }
 function clearStick(){stickID=null;dx=dz=0;$('thumb').style.transform='none'}
 function resetInput(){key={};drag=zoom=false;lookID=null;clearStick()}
+const chapterBar=document.querySelector('.chapter')
+function selectStop(){
+ chapters.forEach((b,i)=>{
+  const active=Math.hypot(views[i+1][0]-px,views[i+1][1]-pz)<3;
+  if(b.classList.contains('active')!==active||!b.hasAttribute('aria-pressed')){
+   b.classList.toggle('active',active);b.setAttribute('aria-pressed',String(active))
+  }
+ })
+}
 function showHud(){
+ // Pointer lock hides the cursor. Keep the same controls available on desktop pause.
+ if(!mobile){
+  const host=playing||first?$('hud'):$('menu')
+  if(chapterBar.parentNode!==host)host.append(chapterBar)
+ }
  $('hud').hidden=!playing||hidden;$('menu').hidden=playing;$('notice').hidden=true;$('action').textContent=first?'開始漫步':'繼續漫步'
 }
 function pause(){
@@ -52463,8 +52505,8 @@ function start(){
 function jump(i){
  if(!views[i])return;
  mapOpen=false;$('guide').hidden=true;hidden=false;showHud();
- resetInput();setPose(views[i]);forceMirror=true;if(!playing)start();
- notify(i===11?"小豬市場":chapters[i-1].getAttribute('aria-label'))
+ resetInput();setPose(views[i]);selectStop();forceMirror=true;if(!playing)start();
+ notify(chapters[i-1].getAttribute('aria-label'))
 }
 function look(a,b){yaw+=a;pitch=clamp(pitch-b,-1.366,1.392)}
 function bind(){
@@ -52483,11 +52525,13 @@ function bind(){
  if(e.ctrlKey||e.altKey||e.metaKey||/^F\d/.test(e.code))return;
  let k=e.code;
  if((k==='Tab'&&(playing||mapOpen))||(k==='Escape'&&mapOpen)){e.preventDefault();if(!e.repeat)toggleMap();return}
- if(mapOpen){if(/^Digit[0-9]$/.test(k))jump(+k.slice(-1)||10);return}
- if(!playing){if(!first&&/^Digit[0-9]$/.test(k))jump(+k.slice(-1)||10);else if(!first&&k==='KeyR')jump(4);return}
+ const stop=k==='KeyP'?11:/^(Digit|Numpad)[0-9]$/.test(k)?(+k.slice(-1)||10):0;
+ if(stop&&(mapOpen||playing||!first)){e.preventDefault();if(!e.repeat)jump(stop);return}
+ if(mapOpen)return
+ if(!playing){if(!first&&k==='KeyR')jump(4);return}
  e.preventDefault();key[k]=true;if(e.repeat)return;
  if(k==='Escape')pause();if(k==='KeyR')jump(4);
- if(/^Digit[0-9]$/.test(k))jump(+k.slice(-1)||10);
+
  if(k==='KeyM'){setSound();notify(audible?'環境聲已開啟':'已靜音')}
  if(k==='KeyQ')quality(auto?0:level===3?-1:level+1);
  if(k==='KeyH'){hidden=!hidden;showHud()}
@@ -52532,7 +52576,7 @@ function tick(dt){
  soundField();if(hidden)return;
  $('arrow').setAttribute('transform','rotate('+(yaw*180/pi)+' 12 12)');
  if(!mobile)updateMini();let name=locationName();if($('place').textContent!==name)$('place').textContent=name;
- chapters.forEach((b,i)=>b.classList.toggle('active',Math.hypot(views[i+1][0]-px,views[i+1][1]-pz)<3))
+ selectStop()
 }
 function draw(){
 
