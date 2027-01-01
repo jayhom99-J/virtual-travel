@@ -409,6 +409,25 @@ header{position:sticky;top:0;height:var(--bar);z-index:8}
  #plate h1{min-height:clamp(43px,13.3vw,68px);align-items:center}
  #caption{min-height:3.4em;text-wrap:pretty}
 }
+
+/* V3.2.1 · Pincio */
+.hero[data-city=pincio] #caption{display:none}
+.hero[data-city=pincio] #city{font-size:clamp(35px,4vw,86px)}
+@media(min-width:651px){
+ .hero[data-city=pincio] .heroText{top:23%;bottom:auto}
+ .hero[data-city=pincio] #zh{font-size:clamp(16px,1.25vw,23px)}
+ .hero[data-city=pincio] .enter{margin-top:15px}
+ .hero[data-city=pincio] #art:after{background:radial-gradient(ellipse 42% 24% at 10% 30%,#09233ed6 0%,#09233eb5 45%,transparent 100%),radial-gradient(ellipse 31% 25% at 96% 97%,#082644df 10%,#082644ac 53%,transparent 100%)}
+}
+@media(max-width:950px) and (min-width:651px){
+ .hero[data-city=pincio] .heroText{top:14%}
+ .hero[data-city=pincio] #art:after{background:radial-gradient(ellipse 58% 24% at 9% 22%,#09233ed9 0%,#09233ea8 48%,transparent 100%),radial-gradient(ellipse 42% 35% at 96% 98%,#082644e8 10%,#082644ae 54%,transparent 100%)}
+}
+@media(max-width:650px){
+ .hero[data-city=pincio] #city{font-size:8.3vw}
+ .hero[data-city=pincio] #plate{padding-top:58px;padding-bottom:calc(3.4em + 30px - 35px)}
+ 
+}
 </style>
 </head>
 <body id="top">
