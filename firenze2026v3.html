@@ -50,9 +50,29 @@ kbd{font:600 13px Georgia;border:1px solid #fff9e978;padding:3px 6px;border-radi
  h1{font-size:58px}h2{font-size:20px;margin:.2em 0 .6em}main{padding-bottom:2.3vh}#start{padding:8px 17px;gap:23px;font-size:14px}footer{font-size:12px;padding-top:1.6vh}.brand svg{width:43px}.tools{font-size:12px}.bar{gap:9px}.touch .chapter{top:auto;bottom:var(--bt)}
 }
 @media(max-width:570px) and (max-height:540px){header,footer{display:none}h1{font-size:44px}}
+
+#load{background:radial-gradient(ellipse at 50% 36%,#264d46,#112f29 74%);color:#fff5dc;transition:opacity .32s ease;z-index:6;pointer-events:auto}
+#load.leaving{opacity:0;pointer-events:none}
+#load em{font-size:clamp(50px,9vw,88px);margin:0}
+#load>span{font:11px Georgia;letter-spacing:.34em;color:#dcbf88}
+#load>div{display:flex;justify-content:space-between;align-items:center;font-size:13px;letter-spacing:.085em}
+#pct{font:italic 16px Georgia;color:#ebce9e}
+#done{width:min(74vw,320px);height:2px;margin:29px auto 16px;appearance:none;-webkit-appearance:none;border:0;background:#ffffff26;color:#e6c18a}
+#done::-webkit-progress-bar{background:#ffffff26}#done::-webkit-progress-value{background:#e6c18a}#done::-moz-progress-bar{background:#e6c18a}
+@media(prefers-reduced-motion:reduce){#load{transition:none}}
+#guide article{max-height:100%;overflow-y:auto;overscroll-behavior:contain}
+#carto button{width:min(6.7%,clamp(22px,4vh,35px))}
+@media(max-width:750px){#carto{flex-shrink:0}#legend{flex-shrink:0}}
+@media(max-width:600px) and (orientation:portrait){#carto{width:min(100%,43dvh)}#indexList button{height:clamp(34px,4.9dvh,44px)}}
+@media(max-height:600px) and (orientation:landscape){#guide article{grid-template-columns:min(42%,76dvh) auto}#legend{padding:6px 12px}#indexList button{height:clamp(30px,9dvh,42px)}}
+@media(max-width:900px){.chapter button{width:min(8vw,39px)}}
+
+#guide #carto button{width:min(7.25%,clamp(21px,4vh,35px));font-size:clamp(11px,1.73vh,16px)}
+#guide article{touch-action:pan-y}
+#load:not(.leaving){transition:none}
 </style></head><body>
 <canvas id="world" tabindex="-1" aria-label="佛羅倫斯第一人稱漫步"></canvas>
-<div id="load"><em>Firenze</em>正在鋪設佛羅倫斯的石板路…</div>
+<div id="load" role="status"><em>Firenze</em><span>ITINERARIO　/　2024</span><progress id="done" max="100" value="3"></progress><div><span id="task">準備漫步</span><b id="pct">3%</b></div></div>
 <section id="menu">
 <header><div class="brand"><svg viewBox="0 0 70 46" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.6"><path d="M2 39H68M5 36V28H63V36M2 28H68M8 27Q11 14 32 8Q55 13 61 28M18 28Q20 14 32 8Q44 14 47 28M32 8V28M30 9V4H34V9M32 4V0M11 32H15M24 32H28M37 32H41M51 32H55"/></svg>TOSCANA　/　ITALIA</div>
 <div class="right"><i>Settembre 2024</i>　 ·　初秋午後</div></header>
@@ -62,11 +82,11 @@ kbd{font:600 13px Georgia;border:1px solid #fff9e978;padding:3px 6px;border-radi
 <button id="browse">漫遊地圖　↗</button><div class="tools"><select id="quality" aria-label="畫質"><option value="-1">自動畫質</option><option value="0">低畫質</option><option value="1">中畫質</option><option value="2">高畫質</option><option value="3">極致畫質</option></select>
 <button id="sound" aria-label="環境音">聲音 開</button><input aria-label="音量" id="volume" type="range" min="0" max="100" value="45">
 <button id="meter" aria-pressed="false">FPS</button></div></div></main>
-<footer><div id="keyboard"><span><kbd>WASD</kbd>或方向鍵移動</span><span>滑鼠轉向</span><span><kbd>Shift</kbd>快走</span><span><kbd>Z</kbd>放大</span><span><kbd>1–9</kbd>觀景點</span><span><kbd>R</kbd>重置</span><span><kbd>H</kbd>隱藏</span><span><kbd>Tab</kbd>地圖</span><span><kbd>Esc</kbd>選單</span></div>
+<footer><div id="keyboard"><span><kbd>WASD</kbd>或方向鍵移動</span><span>滑鼠轉向</span><span><kbd>Shift</kbd>快走</span><span><kbd>Z</kbd>放大</span><span><kbd>1–9、0</kbd>觀景點</span><span><kbd>R</kbd>重置</span><span><kbd>H</kbd>隱藏</span><span><kbd>Tab</kbd>地圖</span><span><kbd>Esc</kbd>選單</span></div>
 <div id="mobileHint">左側搖桿移動　右側滑動轉向　點左上方切換景點</div></footer>
 </section>
 <aside id="hud" hidden><button id="pin" class="pin" aria-label="漫遊地圖"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="11"/><path id="arrow" d="M12 3l-3 12 3-2 3 2Z" fill="currentColor"/></svg><span id="place"></span> ⌄</button><button id="mini" aria-label="地圖"><canvas id="smallPlan" width="220" height="220"></canvas><span>Tab　地圖</span></button>
-<div class="chapter"><button data-view="1" aria-label="領主廣場">1</button><button data-view="2" aria-label="舊宮與傭兵涼廊">2</button><button data-view="3" aria-label="烏菲茲庭院">3</button><button data-view="4" aria-label="北岸拱廊與老橋">4</button><button data-view="5" aria-label="老橋珠寶街">5</button><button data-view="6" aria-label="聖三一橋畔">6</button><button data-view="7" aria-label="聖母百花大教堂">7</button><button data-view="8" aria-label="Edoardo冰淇淋店">8</button><button data-view="9" aria-label="布魯內萊斯基紅瓦穹頂">9</button></div>
+<div class="chapter"><button data-view="1" aria-label="領主廣場">1</button><button data-view="2" aria-label="舊宮與傭兵涼廊">2</button><button data-view="3" aria-label="烏菲茲庭院">3</button><button data-view="4" aria-label="北岸拱廊與老橋">4</button><button data-view="5" aria-label="老橋珠寶街">5</button><button data-view="6" aria-label="聖三一橋畔">6</button><button data-view="7" aria-label="聖母百花大教堂">7</button><button data-view="8" aria-label="Edoardo冰淇淋店">8</button><button data-view="9" aria-label="布魯內萊斯基紅瓦穹頂">9</button><button data-view="10" title="聖若翰洗禮堂 · 0" aria-label="聖若翰洗禮堂">10</button></div>
 <div class="bar"><span id="fps" hidden></span><button id="soundLive" aria-label="環境音開關"></button><button id="pause" aria-label="選單">Ⅱ</button></div>
 <div id="stick"><div id="thumb"></div></div></aside>
 <style>
@@ -106,7 +126,7 @@ kbd{font:600 13px Georgia;border:1px solid #fff9e978;padding:3px 6px;border-radi
 <p>© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a> · ODbL 1.0<br>Tratti stradali · <a href="https://opendata.comune.fi.it/page_dataset_show?id=73025d49-66ce-4906-93b8-1c4bc8d64234" target="_blank" rel="noopener">Comune di Firenze</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></p></div>
 <button id="closeMap" aria-label="返回">×</button></article></section>
 <div id="notice" hidden></div><div id="fail" hidden></div>
-<script>window.onerror=function(m,src,l){let e=document.getElementById('fail');e.hidden=false;e.textContent='請確認瀏覽器支援 WebGL 2 且已開啟硬體加速。 '+m+' ('+l+')'}</script>
+<script>window.onerror=function(m,src,l){document.getElementById('load').hidden=true;let e=document.getElementById('fail');e.hidden=false;e.textContent='請確認瀏覽器支援 WebGL 2 且已開啟硬體加速。 '+m+' ('+l+')'}</script>
 <script>
 const THREE=(()=>{
 /*
@@ -50735,14 +50755,17 @@ function inside(x,z,ring){
  let b=false;for(let i=0,j=ring.length-1;i<ring.length;j=i++){
  let [X,Z]=ring[i],[u,v]=ring[j];if(Z>z!==v>z&&x<(u-X)*(z-Z)/(v-Z)+X)b=!b}return b
 }
+// Small plaza extension joining the south path. Keep the octagon and scarsella solid.
+const giovanniRing=geo.city.find(([id])=>id==='166821303')[1][0];
+const giovanniPlaza=[[85,-555],[85,-599],[106,-602],[150,-602],[169,-598],[169,-555]];
 function allowed(x,z){
- if(!geo.nav.some(([a,...holes])=>inside(x,z,a)&&!holes.some(h=>inside(x,z,h))))return false;
+ if(!(z<-555&&x>84&&x<170&&inside(x,z,giovanniPlaza)&&!inside(x,z,giovanniRing))&&!geo.nav.some(([a,...holes])=>inside(x,z,a)&&!holes.some(h=>inside(x,z,h))))return false;
  for(let [X,Z,w,d,c,s] of obstacles)if(abs((x-X)*c-(z-Z)*s)<w&&abs((x-X)*s+(z-Z)*c)<d)return false;
  return true
 }
-const names=['Firenze','領主廣場','舊宮與傭兵涼廊','烏菲茲庭院','瓦薩里拱廊','老橋','聖三一橋畔','百花大教堂','Edoardo','紅瓦穹頂','小豬市場'];
+const names=['Firenze','領主廣場','舊宮與傭兵涼廊','烏菲茲庭院','瓦薩里拱廊','老橋','聖三一橋畔','百花大教堂','Edoardo','紅瓦穹頂','聖若翰洗禮堂','小豬市場'];
 // yaw from grid north, clockwise
-let views=[null,...[[121,.466,81],[127,.454,90],[197,.17,70],[264,-.011,25],[230,.015,77],[127,-.013,23],[73,.375,60],[180,.077,86],[61,.43,70],[0,.19,75]].map(([a,p,f],i)=>[...(i===8?[202,-531.78]:geo.stops[i===9?'M':'V0'+(i+1)]),1.7,a*pi/180,p,f])],walkStart=views[4];
+let views=[null,...[[121,.466,81],[127,.454,90],[197,.17,70],[264,-.011,25],[230,.015,77],[127,-.013,23],[73,.375,60],[180,.077,86],[61,.43,70],[-88.9,.409,70],[0,.19,75]].map(([a,p,f],i)=>[...(i===8?[202,-531.78]:i===9?[165.3,-578.54]:geo.stops[i===10?'M':'V0'+(i+1)]),1.7,a*pi/180,p,f])],walkStart=views[4];
 function locationName(){
  let d=1e9,j;views.slice(1).forEach(([x,z],k)=>{let h=Math.hypot(x-px,z-pz);if(h<d){d=h;j=k+1}})
  if(d<24)return names[j];if(pz<-228&&pz>-528)return 'Via dei Calzaiuoli';
@@ -51623,35 +51646,210 @@ function campanile(){
  flush()
  })
 }
-function baptistery(){
- const R=18.59
- tf(0,0,0,pi/8,()=>{cyl(0,0,0,R,22,bianco,8,R,4)
- cyl(0,22,0,R+.5,5,0xbeaf98,8,2.3,4)})
- cyl(0,27,0,2.28,3.56,bianco,8,2.08,4)
- cyl(0,30.5,0,2.45,2.41,stone,8,.28,4)
- ball(0,33.1,0,.53,.54,.53,0xd8ad4b,16)
- for(let i=0;i<8;i++)tf(0,0,0,i*pi/4,()=>tf(0,0,17.24,0,()=>{
- for(let y of [.55,1.29,6.3,7.02,7.7,13.18,16.34,16.93,17.44,21.42,21.94])box(0,y,0,14.8,.26,.48,verde,4)
- for(let y of [7.35,17.22,22.21])box(0,y,.09,14.93,.23,.91,bianco,4)
- for(let j of [-1,0,1]){
- let x=j*4.35
- marbleFrame(x,3.86,.08,4.03,4.55,verde,bianco,.24)
- marbleFrame(x,3.86,.126,3.08,4,verde,bianco,.105)
- if(j==0&&i%2===0){
- panel(0,3.11,.23,4,6.22,0x412818)
- for(let k of [-1,1])for(let row=0;row<5;row++)marbleFrame(k*.94,.75+row*1.119,.29,1.75,1.07,0xba872f,0x8e631f,.127)
+// San Giovanni. Use projected building 166821303, including its western scarsella.
+function baptistery(ring){
+ const oct=ring.slice(1,9),cx=126.15,cz=-577.85;
+ const white=0xf2ecdd,dark=0x214339,edge=0x456052,porphyry=0x824f42;
+ const at=(p,k,y)=>[cx+(p[0]-cx)*k,y,cz+(p[1]-cz)*k];
+ function inlay(x,y,z,w,h){
+  marbleFrame(x,y,z,w,h,dark,white,.165);
+  marbleFrame(x,y,z+.032,w-.65,h-.72,edge,bianco,.074)
  }
- arch(x,13.49,.32,1.86,2.21,.29,verde,17,1.23,4)
- marbleFrame(x,10.68,.1,3.9,5.67,verde,bianco,.19)
- windowPane(x,11,.2,1.46,2.61,2)
- ped(x,12.51,.31,2.48,verde)
- column(x-2.16,.27,7.55,5.93,.42,verde)
- for(let u of [-1,1])marbleFrame(x+u*1.05,19.38,.083,1.92,3.19,verde,bianco,.19)
+ function diamond(x,y,z,w,c){face([[x-w,y,z],[x,y-w,z],[x+w,y,z],[x,y+w,z]],c,4)}
+ function jambs(x,y,z,w,h,t,c){
+  for(let j of [-1,1]){
+   box(x+j*w/2,y,z,t,h+t,.09,c,4);box(x,y+j*h/2,z,w,t,.09,c,4)
+  }
  }
- edgeTower(-6.93,21.95,-.16,1.13)
- }))
+ function bronzePortal(east){
+  block(0,.37,4.85,.8);
+  box(0,.09,.34,5.17,.18,1.12,stone,4)
+  box(0,.20,.34,4.89,.11,.91,pale,4)
+  box(0,2.99,.176,4.08,5.6,.337,0x413129,4)
+  for(let j of [-1,1]){
+   box(j*1.84,3.09,.4,.37,5.76,.42,0x97795f,4);
+   column(2.22*j,.59,.235,5.67,.536,white);
+   for(let k=0;k<24;k++)box(j*1.84,.49+k*.218,.623,.118,.124,.05,0x403227,4)
+  }
+  for(let [y,w,h,d,c] of [[5.68,3.32,.175,.78,0x634535],[5.94,4.91,.27,1.05,0x9d7d66],[6.16,5.45,.16,1.24,white],[6.32,5.71,.16,1.45,bianco]])box(0,y,.32,w,h,d,c,4);
+  if(!east){
+   for(let j of [-1,1])for(let k=0;k<7;k++)for(let u=0;u<2;u++){
+    let x=j*(.427+u*.745),y=.697+k*.734;
+    marbleFrame(x,y,.362,.693,.675,0x72523a,0x372d25,.058);diamond(x,y,.405,.239,0x976c34)
+   }
+  }
+ }
+ for(let i=0;i<8;i++){
+  let a=oct[i],b=oct[(i+1)%8],east=i===3,door=east||i===1||i===5;
+  face([at(a,1.037,22.23),at(b,1.037,22.23),at(b,.124,27.86),at(a,.124,27.86)],0xe1d7bf,4);
+  rod(at(a,1.04,22.25),at(a,.12,27.89),.131,white,7)
+  for(let j=1;j<=10;j++){
+   let p=a.map((x,k)=>mix(x,b[k],j/11));rod(at(p,1.03,22.3),at(p,.124,27.9),.027,0x9d988f,4)
+  }
+  span2(a,b,L=>{
+   const w=L/3,r=w*.5;
+   wall(L+.01,22.17,bianco,4);
+   block(0,-.14,L,.98)
+   for(let [y,h,d,c] of [[.27,.54,.78,stone],[.66,.19,.45,dark],[1.01,.13,.38,edge],[6.04,.15,.24,dark],[6.63,.21,.29,dark],[6.96,.27,.59,white],[7.18,.14,.48,dark],[7.48,.32,.64,white],[12.91,.16,.33,dark],[15.77,.2,.29,dark],[16.18,.13,.44,dark],[16.52,.29,.61,white],[16.86,.18,.56,dark],[17.12,.21,.72,white],[21.28,.25,.41,dark],[21.67,.22,.56,white],[21.93,.17,.66,dark],[22.16,.26,.98,bianco]])box(0,y,0,L+d*.41,h,d,c,4)
+   for(let j of [-1,0,1]){
+    let x=j*w;
+    if(!door||j){
+     inlay(x,3.143,.022,w-.42,3.92)
+     for(let k=-2;k<=2;k++){
+      let u=x+k*.57;diamond(u,5.53,.046,.232,dark);diamond(u,5.53,.051,.094,white)
+     }
+    }
+    // The raised central window of the east elevation leaves space for the Baptism group.
+    let front=door&&j===0;
+    arch(x,12.99,.235,r-.39,r-.05,.207,dark,28,1.09,4);
+    arch(x,12.99,.273,r-.49,r-.395,.132,white,28,1.09,4);
+    arch(x,12.99,.175,r-.595,r-.49,.127,dark,24,1.09,4)
+    if(!front)for(let u=-1;u<=1;u++){
+     let X=x+u*w*.237;
+     marbleFrame(X,8.62,.07,w*.204,1.49,edge,white,.082);
+     arch(X,9.359,.135,w*.102-.081,w*.102,.078,edge,12,1,4)
+    }
+    let y=front?11.75:11.35;
+    marbleFrame(x,y,.114,2.176,2.74,dark,stone,.171)
+    marbleFrame(x,y,.167,1.579,2.41,0x977861,0x342e28,.134)
+    for(let k=-2;k<=2;k++)trim(x+k*.24,y,.233,.02,2.11,.032,0x976d46)
+    for(let k of [-1,0,1])trim(x,y+.55*k,.235,1.34,.036,.038,0xb38855)
+    for(let k of [-1,1])column(x+k*.93,.281,y-1.284,2.64,.182,bianco);
+    box(x,y-1.382,.236,2.42,.147,.464,bianco,4)
+    box(x,y+1.374,.25,2.605,.156,.531,stone,4)
+    if(!j)arch(x,y+1.44,.406,1.06,1.26,.247,dark,19,.526,4)
+    else ped(x,y+1.49,.377,2.56,dark)
+    for(let k of [-1,1])inlay(x+k*w*.226,19.24,.085,w*.401,3.717)
+   }
+   for(let k=0;k<=3;k++){
+    let x=(k-1.5)*w;
+    box(x,3.47,.108,.233,6.5,.196,dark,4)
+    if(door&&k!==0&&k!==3)column(x*1.278,.27,.48,6.348,.64,porphyry)
+    column(x,.25,7.43,5.553,.573,dark);
+    box(x,19.21,.136,.42,4.02,.374,white,4)
+    box(x,19.21,.343,.138,3.96,.052,dark,4)
+   }
+   for(let k=0;k<20;k++)trim((k-9.5)*L/20,21.53,.311,.206,.216,.243,dark);
+   if(door)bronzePortal(east)
+  })
+  tf(a[0],0,a[1],pi*(i-1.5)/4,()=>{
+   box(0,10.95,0,1.19,21.94,.889,white,4);
+   for(let k=0;k<28;k++)box(0,.685+k*.768,0,1.221,.321,.927,dark,4)
+  })
+  flush()
+ }
+ // West apse follows the three remaining sides of the source polygon.
+ for(let i of [8,9,0])span2(ring[i],ring[i+1],L=>{
+  wall(L,15.8,bianco,4);block(0,0,L,.7)
+  let n=i===9?3:1;
+  for(let k=0;k<n;k++)for(let y of [3.62,11.52])inlay(((k+.5)/n-.5)*L,y,.03,L/n-.53,5.56)
+  for(let y of [.65,6.79,7.32,14.84,15.51])box(0,y,0,L+.16,.235,.47,dark,4)
+ })
+ flat([[ring[0],oct[0],oct[7],ring[9],ring[0]]],15.8,stone,4)
+ tf(cx,0,cz,pi/8,()=>{
+  for(let [y,r,h,t,c] of [[27.76,2.52,.39,2.52,white],[28.13,1.97,3.17,1.97,0x615545],[31.25,2.48,.331,2.48,white],[31.58,2.482,2.07,.215,stone]])cyl(0,y,0,r,h,c,8,t,4);
+  for(let i=0;i<8;i++)tf(0,0,0,i*pi/4,()=>{column(0,2.103,28,3.3,.442,white);rod([0,31.63,2.45],[0,33.68,.22],.086,white)})
+  ball(0,33.82,0,.31,.32,.31,0xdca549,16);
+  cyl(0,34,0,.056,1.212,iron);box(0,34.825,0,.728,.092,.092,iron)
+ })
  flush()
+ span2(oct[3],oct[4],()=>{
+  for(let i=-1;i<=1;i++){
+   box(i*1.168,6.506,.51,.912,.241,.952,stone,4)
+   statue(i*1.168,6.627,.53,i?2.19:2.46,white,i===-1)
+  }
+  flush()
+  paradise()
+ })
+ // The 24 V1.2 window panes each consumed one palette sample.
+ for(let i=0;i<24;i++)random()
 }
+
+// East portal, exterior replica. The ten narrative reliefs use shallow geometry in two leaves.
+function paradise(){
+ const gilt=0xf0ac3b,hi=0xffdf85,ochre=0xb5681e,deep=0x673910;
+ const rail=(x,y,z,w,h,c=gilt)=>box(x,y,z,w,h,.024,c,17)
+ function bead(x,y,z,r,c=hi){ball(x,y,z,r,r,r*.68,c,17,6)}
+ function line(x,y,u,v,z,d,c){rod([x,y,z],[u,v,z],d,c,5,d,17)}
+ function frame(x,y,w,h,z,d,c){
+  for(let k of [-1,1]){rail(x+k*w*.5,y,z,d,h+d,c);rail(x,y+k*h*.5,z,w,d,c)}
+ }
+ box(0,2.962,.374,3.22,5.41,.054,deep,17)
+ frame(0,2.973,3.211,5.348,.429,.069,gilt)
+ for(let s of [-1,1]){
+  let x=s*.709;
+  for(let r=0;r<5;r++){
+   let y=4.99-r*1.011;
+   rail(x,y,.422,.932,.904,ochre)
+   frame(x,y,.975,.961,.444,.043,gilt);frame(x,y,.897,.883,.454,.036,deep)
+   frame(x,y,.855,.843,.471,.021,hi)
+  }
+  for(let k of [-1,1])rail(x+k*.593,2.966,.442,.052,5.243,gilt)
+ }
+ flush()
+ function figure(x,y,h,z,dir){
+  let k=h/10
+  let pt=(a,b,d=0)=>[x+a*k*dir,y+b*k,z+d*k]
+  face([pt(-2.07,.5),pt(.54,.1,1),pt(.98,7.42,1),pt(-1.41,7)],gilt,17)
+  face([pt(.54,.1,1),pt(2.43,0),pt(.98,7.42,1)],ochre,17)
+  rod(pt(-1.25,.66,.45),pt(-.66,6.12,1),k*.226,hi,5,k*.47,17)
+  rod(pt(-1,6.7,.7),pt(.21,4.63,1.4),k*.613,gilt,6,k*.44,17)
+  rod(pt(.21,4.63,1.4),pt(2.64,6.22,1.25),k*.447,hi,6,k*.28,17)
+  ball(...pt(0,8.46,.53),1.14*k,1.38*k,1.29*k,hi,17,7)
+  bead(...pt(-.545,9.13,.489),k*.985,gilt)
+ }
+ for(let n=0;n<10;n++){
+  let x=n%2?.709:-.709,y=4.99-floor(n/2)*1.011;
+  tf(x,y,.439,0,()=>{
+   let L=(x,y,a,b,d=.012,c=gilt)=>line(x,y,a,b,.023,d,c)
+   for(let i=-1;i<2;i++){
+    let m=.21+.105*sin(n+i),X=i*.267;
+    face([[X-.155,-.161,.006],[X+.155,-.161,.006],[X+.102,m-.107,.006],[X-.09,m,.006]],i?0xae6315:0xc68629,17)
+    L(X-.129,m-.03,X-.035,m,.009,hi);L(X-.035,m,X+.123,m-.118,.009)
+   }
+   for(let i=0;i<3;i++)L(-.393,-.33+i*.073,.39,-.34+i*.09,.009,i===1?hi:ochre)
+   if([0,1,3,7].includes(n)){
+    let X=[-.116,.184,0,-.211][n]||.267;
+    L(X,-.158,X+.057,.239,.027,deep);L(X+.02,-.158,X+.055,.223,.013,hi);
+    for(let i=0;i<12;i++){let a=i*2.4;bead(X+.042+.091*cos(a),.223+.089*sin(a),.039,.058-i*.002,i%2?gilt:hi)}
+   }
+   if(n===2){
+    for(let j=0;j<7;j++)rail(0,.03+j*.04,.041,.61-j*.073,.035,j%2?hi:gilt)
+    L(0,.32,0,.411)
+   }
+   if([4,5,8,9].includes(n)){
+    let w=n===5?.083:.116
+    for(let i=-1;i<=1;i++){
+     let X=i*2*w;
+     arch(X,.164,.052,w*.75,w,.019,hi,9,1,17)
+     for(let s of [-1,1])rail(X+s*w*.864,.046,.057,.019,.243,gilt)
+    }
+    rail(0,.29,.037,6.25*w,.031,hi);L(-3*w,.3,0,.39);L(0,.39,3*w,.3)
+   }
+   if(n===6)for(let k of [-1,1]){rail(k*.09,.257,.052,.151,.204,hi);arch(k*.09,.352,.058,0,.075,.012,hi,12,1,17)}
+   if(n===7||n===8)for(let i=0;i<5;i++)L(-.32+i*.103,-.222,-.218+i*.111,.292,.009,hi)
+   for(let j=0;j<3+n%3;j++)figure(-.307+j*.594/(2+n%3),-.129+.037*sin(j+n),.173+.057*cos(j+n),.073,j%2?1:-1)
+   figure(-.178+.054*sin(n),-.381,.457-.128*(n%3===0),.101,1)
+   figure(.128+.057*cos(n),-.386,.373+.104*cos(n*1.75),.113,-1)
+   if(n%2)figure(-.306,-.287,.321,.092,1)
+  })
+ }
+ for(let j of [-1,1]){
+  for(let x of [.116*j,1.337*j]){
+   for(let i=0;i<6;i++){
+    let y=.438+i*1.012;
+    bead(x,y,.482,.086,gilt);bead(x,y+.01,.534,.047,hi)
+    if(i<5)figure(x,y+.215,.566,.471,-j)
+   }
+  }
+  for(let i=0;i<46;i++){
+   let y=.414+i*.112,x=j*(1.494+.035*sin(i*1.713))
+   bead(x,y,.462,.042,i%2?hi:ochre);line(1.49*j,y-.042,x,y+.049,.471,.012,gilt)
+  }
+ }
+ flush(scene,49)
+}
+
 function fiore(){
  // Nave, south wall and west face
  box(218.1,13.9,-579,92.6,27.8,44.1,bianco,4)
@@ -51731,7 +51929,7 @@ function fiore(){
 }
 function duomo(id,g){
  if(id==='43768260')fiore()
- if(id==='166821303')tf(126.15,0,-577.85,0,baptistery)
+ if(id==='166821303')baptistery(g[0])
  if(id==='251650632')tf(179.8,0,-546.09,0,campanile)
 }
 
@@ -51984,6 +52182,10 @@ void main(){
  if(k==8||k==11)lit=mix(lit,base*.84,.77);
  if(k==12)lit=base*1.56;
  if(k==13)lit+=base*.72;
+ if(k==17){
+  float gleam=pow(sat(dot(N,normalize(vec3(-.9,.78,.24)+V*2.))),8.);
+  lit=lit*.68+base*(.53+.23*sat(N.y)+.56*gleam)+vec3(.26,.15,.05)*gleam;
+ }
  if(k==16)lit+=vec3(.68,.49,.32)*pow(sat(dot(reflect(-V,N),SUN)),14.)*s+.09*pow(1.-sat(dot(N,V)),3.);
  lit+=vec3(.98,.88,.65)*spec*s*pow(sat(dot(reflect(-V,N),SUN)),43.);
  gl_FragColor=vec4(haze(display(lit),dist,V),1.);
@@ -52153,7 +52355,7 @@ function soundField(force=false){
 
 // Plan drawn from the same projected vectors as the scene. North = -Z.
 let mapOpen=false,wasWalking=false,plan,miniTimer=-10;
-const panelNames=['','領主廣場','舊宮與傭兵涼廊','烏菲茲庭院','北岸拱廊望老橋','老橋珠寶街','聖三一橋畔','百花大教堂','Edoardo · 45/R','紅瓦穹頂','小豬市場'];
+const panelNames=['','領主廣場','舊宮與傭兵涼廊','烏菲茲庭院','北岸拱廊望老橋','老橋珠寶街','聖三一橋畔','百花大教堂','Edoardo · 45/R','紅瓦穹頂','聖若翰洗禮堂','小豬市場'];
 function mapStart(){
  const sheet=$('guide'),draw=document.createElement('canvas');plan=draw;draw.width=draw.height=1536
  let g=draw.getContext('2d')
@@ -52169,7 +52371,7 @@ function mapStart(){
  g.lineJoin=g.lineCap='round';
  for(let r of geo.routes)trace(r,'#fff9e5',null,10)
  geo.routes.forEach((r,i)=>trace(r,i===10?'#906a25':i>7?'#307268':'#b34d31',null,5))
- g.textAlign='center';g.fillStyle='#24473f';g.font='italic 21px Georgia'
+ g.textAlign='center';g.fillStyle='#24473f';g.font='italic 21px Georgia';trace([[87,-549],[151,-551],[157,-567],[165.3,-578.54]],'#307268',null,4)
  g.save();g.translate(-125,-58);g.rotate(ga);g.fillText('Arno',0,0);g.restore()
  g.font='17px Georgia';g.save();g.translate(125,-369);g.rotate(-pi/2);g.fillText('Via dei Calzaiuoli',0,0);g.restore()
  for(let [key,text]of [['N','北端'],['S','南端']]){
@@ -52178,10 +52380,10 @@ function mapStart(){
  g.fillText('N',-262,-549);trace([[-262,-619],[-277,-564],[-262,-573],[-247,-564],[-262,-619]],null,'#24473f')
  trace([[-257,55],[-257,65],[-157,65],[-157,55]],'#24473f',null,3);g.fillText('100 m',-207,49)
  $('carto').prepend(plan)
- for(let i=1;i<=10;i++){
- let [x,z]=views[i],code=i===10?'M':'0'+i
+ for(let i=1;i<views.length;i++){
+ let [x,z]=views[i],code=i===11?'M':String(i).padStart(2,'0')
  let a=document.createElement('button'),b=document.createElement('button')
- a.textContent=code;a.style.left=(x+320)/7.68+'%';a.style.top=(z+656)/7.68+'%';a.title=panelNames[i]
+ a.textContent=code;a.style.left=(x+320)/7.68+'%';a.style.top=(z+656)/7.68+'%';a.title=panelNames[i];a.dataset.marker=i;a.setAttribute("aria-label",panelNames[i])
  b.innerHTML='<i>'+code+'</i>'+panelNames[i];b.dataset.stop=i
  a.onclick=b.onclick=()=>jump(i)
  $('carto').append(a);$('indexList').append(b)
@@ -52205,11 +52407,11 @@ function updateMini(){
  let a=$('smallPlan').getContext('2d')
  a.fillStyle='#f1ead8';a.fillRect(0,0,220,220)
  a.drawImage(plan,(px+320)*2-131,(pz+656)*2-131,262,262,0,0,220,220)
- for(let i=1;i<=10;i++){
+ for(let i=1;i<views.length;i++){
  let [x,z]=views[i];x=(x-px)*1.68+110;z=(z-pz)*1.68+110
  if(Math.hypot(x-110,z-110)<20)continue;
  a.beginPath();a.arc(x,z,16,0,tau);a.fillStyle='#143830';a.fill()
- a.textAlign='center';a.font='bold 20px Georgia';a.fillStyle='#fff3d5';a.fillText(i===10?'M':i,x,z+7)
+ a.textAlign='center';a.font='bold 20px Georgia';a.fillStyle='#fff3d5';a.fillText(i===11?'M':i,x,z+7)
  }
  a.save();a.translate(110,110);a.rotate(yaw);a.beginPath();a.moveTo(0,-24);a.lineTo(-15,14);a.lineTo(0,9);a.lineTo(15,14);a.closePath()
  a.strokeStyle='white';a.lineWidth=6;a.stroke();a.fillStyle='#b43c1e';a.fill();a.restore()
@@ -52254,6 +52456,7 @@ function pause(){
  if(!playing)return;playing=false;locked=false;resetInput();if(document.pointerLockElement)document.exitPointerLock?.();showHud();ambience()
 }
 function start(){
+ if(first){entering=true;progress(90,'準備漫步視角')}
  resetInput();first=false;playing=true;showHud();due=0;windowStart=performance.now();frames=0;
  canvas.focus({preventScroll:true});if(!mobile)request();ambience()
 }
@@ -52261,7 +52464,7 @@ function jump(i){
  if(!views[i])return;
  mapOpen=false;$('guide').hidden=true;hidden=false;showHud();
  resetInput();setPose(views[i]);forceMirror=true;if(!playing)start();
- notify(i===10?"小豬市場":chapters[i-1].getAttribute('aria-label'))
+ notify(i===11?"小豬市場":chapters[i-1].getAttribute('aria-label'))
 }
 function look(a,b){yaw+=a;pitch=clamp(pitch-b,-1.366,1.392)}
 function bind(){
@@ -52280,11 +52483,11 @@ function bind(){
  if(e.ctrlKey||e.altKey||e.metaKey||/^F\d/.test(e.code))return;
  let k=e.code;
  if((k==='Tab'&&(playing||mapOpen))||(k==='Escape'&&mapOpen)){e.preventDefault();if(!e.repeat)toggleMap();return}
- if(mapOpen){if(/^Digit[1-9]$/.test(k))jump(+k.slice(-1));return}
- if(!playing){if(!first&&/^Digit[1-9]$/.test(k))jump(+k.slice(-1));else if(!first&&k==='KeyR')jump(4);return}
+ if(mapOpen){if(/^Digit[0-9]$/.test(k))jump(+k.slice(-1)||10);return}
+ if(!playing){if(!first&&/^Digit[0-9]$/.test(k))jump(+k.slice(-1)||10);else if(!first&&k==='KeyR')jump(4);return}
  e.preventDefault();key[k]=true;if(e.repeat)return;
  if(k==='Escape')pause();if(k==='KeyR')jump(4);
- if(/^Digit[1-9]$/.test(k))jump(+k.slice(-1));
+ if(/^Digit[0-9]$/.test(k))jump(+k.slice(-1)||10);
  if(k==='KeyM'){setSound();notify(audible?'環境聲已開啟':'已靜音')}
  if(k==='KeyQ')quality(auto?0:level===3?-1:level+1);
  if(k==='KeyH'){hidden=!hidden;showHud()}
@@ -52340,17 +52543,53 @@ function frame(now){
  let interval=1000/(playing?(mobile?(level>=2&&!auto?45:30):60):12);
  if(!document.hidden&&!mapOpen&&now+.85>=due){
  let dt=clamp((now-prev)/1000,0,.107);due=now-clamp(now-due,0,interval*.71)+interval;
- prev=now;time+=dt;if(playing)tick(dt);draw();meter(now)
+ prev=now;time+=dt;if(playing)tick(dt);draw();if(entering){entering=false;reveal().catch(loadFailure)}meter(now)
  }
  requestAnimationFrame(frame)
 }
-function boot(){
- high=level>1;
- ground();village();flush();assemble();setupLight();
- mapStart();bind();syncSound();noticeQuality();resize();setPose(walkStart);draw();showHud();
- document.body.dataset.ready='1';$('load').hidden=true;requestAnimationFrame(frame)
+let entering=false,loadSerial=0;
+function progress(n,label){
+ const el=$('load');el.hidden=false;el.classList.remove('leaving');
+ $('done').value=n;$('task').textContent=label;$('pct').textContent=n+'%';
 }
-requestAnimationFrame(()=>requestAnimationFrame(boot))
+const paint=()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(()=>r())));
+async function reveal(){
+ const serial=++loadSerial;
+ progress(97,'繪製首幀');
+ const sync=gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE,0);
+ gl.flush();
+ if(sync){
+  let status;
+  do {
+   await new Promise(r=>requestAnimationFrame(r));
+   status=gl.clientWaitSync(sync,0,0)
+  }while(status===gl.TIMEOUT_EXPIRED&&!gl.isContextLost());
+  gl.deleteSync(sync);
+  if(status===gl.WAIT_FAILED)gl.finish()
+ }else gl.finish();
+ if(gl.isContextLost())throw Error('WebGL context lost');
+ if(serial!==loadSerial)return;
+ progress(100,'準備就緒');
+ await new Promise(r=>requestAnimationFrame(r));
+ if(serial!==loadSerial)return;
+ const el=$('load');el.classList.add('leaving');
+ document.body.dataset.ready='1';
+ const finish=()=>{if(serial===loadSerial&&el.classList.contains('leaving'))el.hidden=true};
+ if(el.getAnimations){await Promise.allSettled(el.getAnimations().map(a=>a.finished));finish()}
+ else el.addEventListener('transitionend',finish,{once:true});
+}
+function loadFailure(err){$('load').hidden=true;$('fail').hidden=false;$('fail').textContent='無法完成場景載入　'+err.message}
+async function boot(){
+ high=level>1;
+ progress(9,'鋪設街道與河岸');await paint();ground();
+ progress(27,'建立廣場與地標');await paint();village();flush();
+ progress(55,'組合街屋與店面');await paint();assemble();
+ progress(68,'準備日光與倒影');await paint();setupLight();
+ progress(84,'定位漫遊視角');await paint();
+ mapStart();bind();syncSound();noticeQuality();resize();setPose(walkStart);draw();showHud();
+ await reveal();requestAnimationFrame(frame)
+}
+requestAnimationFrame(()=>boot().catch(loadFailure))
 
 })();
 </script></body></html>
