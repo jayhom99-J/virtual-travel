@@ -1,0 +1,428 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>世界漫遊・創作誌｜JAYHOM ATLAS</title>
+<meta name="description" content="從佛羅倫斯的老橋出發，走訪世界建築。收藏虛擬旅行、互動博物館、原創遊戲、建築歷史影片與旅行圖像。">
+<meta name="theme-color" content="#fcfaf5">
+<style>
+:root{--ink:#102f4a;--paper:#fcfaf5;--rust:#a34a2a;--line:#d4cec1;--muted:#596775;--serif:"Times New Roman","Songti TC","Noto Serif TC","PMingLiU",serif;--pad:5vw}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body,h1,h2,h3,p{margin:0;font-weight:400}
+body{font:15px/1.7 Arial,"PingFang TC","Microsoft JhengHei",sans-serif;background:var(--paper);color:var(--ink);-webkit-font-smoothing:antialiased}
+a,button,input,select{color:inherit;text-decoration:none;font:inherit;letter-spacing:inherit}
+button,select,input{background:none;border:none;border-radius:0;padding:0}
+button,select{cursor:pointer}
+button{min-height:44px}
+svg{height:1em;width:1em;stroke:currentColor;stroke-width:1.4;fill:none;vertical-align:middle;flex:none}
+a,button{transition:color .22s,background .22s}
+:focus-visible{outline:2px solid #d47746;outline-offset:4px}
+.skip{position:absolute;top:-200px;background:white;z-index:10;padding:10px}
+.skip:focus{top:0}
+.wrap{width:min(86%,1410px);margin:auto}
+header{z-index:4;position:absolute;top:0;width:100%;display:flex;align-items:center;height:102px;color:white;padding:0 var(--pad);border-bottom:1px solid #ffffff63;font-size:14px;letter-spacing:.08em}
+.brand{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap;font:clamp(25px,2.18vw,40px)/1.1 var(--serif);letter-spacing:.085em;text-align:center}
+.brand span{display:block;font:12px/1.2 "Songti TC","PMingLiU",serif;letter-spacing:.44em;padding-left:.44em;margin-top:9px}
+header nav{display:flex;gap:2.3vw}
+header nav a{padding:10px 0;position:relative}
+header nav a:after{content:"";position:absolute;bottom:5px;height:1px;background:currentColor;left:0;right:100%;transition:right .25s}
+header nav a:hover:after{right:0}
+#right{margin-left:auto}
+#menu{display:none}
+.searchBtn{margin:0 -11px 0 2.3vw;font-size:21px;width:44px}
+.hero{height:clamp(640px,81svh,960px);position:relative;display:grid;place-items:center;text-align:center;background:var(--ink);color:white;isolation:isolate}
+#scene,.hero:before{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.hero:before{content:"";background:rgba(5,26,49,.44);z-index:-1}
+.heroText{margin-top:48px;text-shadow:0 1px 11px #12273761}
+.lily{height:44px;width:44px;color:#ffe1b9}
+h1 em{display:block;font:italic clamp(104px,9.8vw,184px)/.99 var(--serif);letter-spacing:-.05em;margin:6px .09em 19px 0}
+h1 span{display:block;font:clamp(22px,1.8vw,32px)/1.4 var(--serif);letter-spacing:.4em;padding-left:.4em}
+.enter{display:inline-flex;align-items:center;gap:25px;border:1px solid #fff;padding:13px 25px 13px 30px;font-size:14px;letter-spacing:.19em;margin-top:36px;background:#0c254427}
+.enter svg{width:15px;height:15px}
+.enter:hover{color:var(--ink);background:var(--paper);text-shadow:none}
+.folio{position:absolute;bottom:29px;left:var(--pad);right:var(--pad);display:flex;align-items:center;justify-content:space-between}
+#caption{display:flex;align-items:center;gap:17px;font-size:13px;letter-spacing:.16em}
+#caption em{font:italic 22px var(--serif);letter-spacing:.02em}
+#caption:before{content:"";height:1px;width:34px;background:#ffc486}
+.controls{display:flex;gap:14px;align-items:center;font:16px var(--serif);letter-spacing:.08em}
+.controls i{height:1px;width:60px;background:#ffffff96}
+.controls button{width:48px}
+.controls button:hover{color:#ffd199}
+.controls svg{width:30px;height:18px}
+#prev svg{transform:rotate(180deg)}
+#next{margin-right:-9px}
+main>section:not(.hero){padding-block:clamp(75px,7vw,116px)}
+.heading{display:flex;align-items:center;gap:28px;margin-bottom:clamp(42px,4.5vw,76px)}
+.heading:after{content:"";height:1px;background:var(--line);flex:1}
+h2{font:normal clamp(54px,5.6vw,92px)/1 var(--serif);letter-spacing:-.045em}
+.heading span{color:var(--rust);font:17px var(--serif);letter-spacing:.19em;margin-top:.65em}
+#series{display:grid;grid-template-columns:repeat(12,1fr);align-items:start;gap:6vw 2vw}
+.feature{min-width:0}
+.travel{grid-column:1/8}
+.museum{grid-column:9/-1;margin-top:7vw}
+.game{grid-column:2/6;margin-top:-6vw}
+.video{grid-column:7/-1;margin-top:2vw}
+.photo{display:block;overflow:hidden;position:relative;background:#eee8df;aspect-ratio:1.6}
+.photo img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .65s}
+a:hover .photo img{transform:scale(1.025)}
+.photo b{font:italic 1.8em var(--serif);color:#88644b;position:absolute;inset:0;display:grid;place-items:center}
+.travel .photo{aspect-ratio:1.42}
+.museum .photo{aspect-ratio:4/5}
+.game .photo{aspect-ratio:1.08}
+.game img{object-position:71% center}
+.video .photo{aspect-ratio:16/9}
+.video .photo:after{content:"▶";position:absolute;right:16px;bottom:16px;color:white;background:#0d263ec9;text-align:center;width:45px;line-height:44px;font-size:14px}
+.caption{display:flex;justify-content:space-between;align-items:baseline;gap:10px;color:var(--muted);font-size:13px;letter-spacing:.055em;padding-top:11px}
+.caption svg{align-self:center}
+.feature h3{font:clamp(23px,2.1vw,36px)/1.4 var(--serif);letter-spacing:.08em;margin:5px 0 12px}
+.kicker{display:block;color:var(--rust);font:italic 19px/1.35 var(--serif);margin-top:24px;letter-spacing:.012em}
+.line{display:inline-flex;align-items:center;gap:18px;font-size:14px;letter-spacing:.1em;border-bottom:1px solid currentColor;padding:4px 0 6px}
+.line svg{width:28px;height:16px}
+.line:hover,.feature>a:hover .caption,.item:hover h3,.row:hover strong,.row:hover>svg,#filters button:hover,.query button:hover{color:var(--rust)}
+.gallery{grid-column:1/-1;background:#f1ebe1;display:grid;grid-template-columns:30% 1fr;align-items:center;padding:4.5vw 4vw;margin-top:1vw}
+.gallery .kicker{margin:0}
+.plates{display:flex;align-items:center;gap:4%;justify-content:space-between}
+.plates a{width:28%;position:relative}
+.plates a:nth-child(2){width:35%}
+.plates .photo{aspect-ratio:2/3;box-shadow:0 6px 12px #50381b23}
+.plates a:nth-child(2) .photo{aspect-ratio:4/5}
+.plates .caption{justify-content:center}
+#new{background:#102d47;color:var(--paper)}
+#new .heading span{color:#ffc391}
+#new .heading:after{background:#ffffff42}
+#arrivals{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2.2vw}
+.item .photo{aspect-ratio:1.45}
+.item small{display:block;color:#ffc391;margin:20px 0 8px;letter-spacing:.09em;font-size:12px}
+.item h3{font:22px/1.5 var(--serif);letter-spacing:.04em}
+.item:hover h3{color:#ffc391}
+.item p{font-size:14px;line-height:1.9;color:#d5dde4;margin-top:11px}
+#archive:focus{outline:0}
+#archive .heading{margin-bottom:40px}
+.toolbar,.facet,#filters,.query,.end,.pager{display:flex;align-items:center;justify-content:space-between}
+.toolbar{gap:24px;border-bottom:1px solid var(--ink);padding:4px 0 10px}
+.query{flex:1;gap:15px;min-width:0}
+.query svg{font-size:22px}
+.query input{width:100%;min-width:0;height:46px;font-size:16px}
+.query button{font:26px var(--serif);min-width:36px}
+input::-webkit-search-cancel-button{display:none}
+select{font-size:15px;height:44px;padding-right:10px}
+.facet{padding:15px 0;gap:14px}
+#filters{gap:0 2vw;justify-content:flex-start;flex-wrap:wrap}
+#filters button{font-size:14px;letter-spacing:.045em;border-bottom:1px solid transparent}
+#filters button[aria-pressed=true]{color:var(--rust);border-color:currentColor}
+#count{white-space:nowrap;color:var(--muted);font-size:14px}
+.row{display:grid;grid-template-columns:106px 1fr 15% 16% 22px;gap:2vw;align-items:center;padding:18px 0;border-top:1px solid var(--line);font-size:14px}
+.row:last-child{border-bottom:1px solid var(--line)}
+.row .photo{aspect-ratio:1.6}
+.row strong{font:20px/1.4 var(--serif);letter-spacing:.025em}
+.row small{display:block;color:var(--muted);font-size:13px;margin-top:4px}
+.row>svg{font-size:18px}
+.row time{display:block;font-variant-numeric:tabular-nums;font-size:13px}
+.row time+time{color:var(--rust)}
+.pager{justify-content:center;gap:32px;margin-top:36px}
+#rows p{text-align:center;padding:35px}
+footer{background:#ede7dd}
+.note{display:grid;grid-template-columns:40% 1fr;gap:5%;padding:6vw 0;align-items:start}
+.note em{font:italic clamp(36px,3.6vw,64px) var(--serif);color:var(--rust)}
+.note h2{font:19px var(--serif);letter-spacing:.2em;margin-top:12px}
+.note p{font:17px/2.1 var(--serif);letter-spacing:.06em;max-width:38em}
+.note p+p{margin-top:1em}
+.end{border-top:1px solid #c8bcaa;padding:28px 0;font-size:13px;letter-spacing:.1em}
+.end a:first-child{font:21px var(--serif);letter-spacing:.07em}
+@media(max-width:1120px){
+:root{--pad:4vw}
+.wrap{width:90%}
+header{font-size:13px}
+header nav{gap:1.6vw}
+.searchBtn{margin-left:1vw}
+.brand{font-size:23px}
+#arrivals{grid-template-columns:1fr 1fr;gap:40px 4vw}
+.row{grid-template-columns:84px 1fr 16% 144px 18px}
+}
+@media(max-width:950px){
+header{position:relative;background:var(--paper);color:var(--ink);height:82px;justify-content:space-between;border-color:var(--line)}
+#left,#right{display:none}
+#menu{display:grid;align-content:center;gap:7px;justify-content:center;width:44px;margin-left:-10px}
+#menu i{width:24px;height:1px;background:currentColor}
+#menu[aria-expanded=true] i:first-child{transform:translateY(4px) rotate(45deg)}
+#menu[aria-expanded=true] i+i{transform:translateY(-4px) rotate(-45deg)}
+#drawer{position:absolute;left:0;top:100%;width:100%;padding:10px 6% 24px;display:grid;gap:0;background:var(--paper);max-height:calc(100svh - 82px);overflow:auto;box-shadow:0 18px 24px #0c1b311f}
+#drawer a{font-size:16px;border-top:1px solid var(--line);padding:11px 0}
+#drawer a:after{display:none}
+.hero{height:clamp(535px,69svh,780px)}
+.heroText{margin-top:-8px}
+.travel{grid-column:1/7}
+.museum{grid-column:8/-1}
+.game{grid-column:1/6;margin-top:-9vw}
+.video{grid-column:7/-1}
+.gallery{padding:4vw;grid-template-columns:32% 1fr}
+.row{grid-template-columns:78px 1fr 137px 18px}
+.row .type{display:none}
+.row small:before{content:attr(data-type) " · "}
+.facet{align-items:flex-start}
+#count{line-height:44px}
+#filters{gap:0 18px}
+.note{grid-template-columns:32% 1fr}
+}
+@media(max-width:650px){
+:root{--pad:6vw}
+.wrap{width:88%}
+header{height:76px}
+.brand{font-size:21px;letter-spacing:.065em}
+.brand span{font-size:11px;margin-top:6px;letter-spacing:.32em}
+.hero{height:clamp(490px,70svh,700px)}
+.lily{width:36px;height:36px}
+h1 em{font-size:clamp(78px,23vw,108px);margin-bottom:14px}
+h1 span{font-size:20px;letter-spacing:.32em;padding-left:.32em}
+.enter{margin-top:29px;padding:11px 20px 11px 23px;gap:20px}
+.folio{bottom:14px}
+#caption{display:block;text-align:left;font-size:12px}
+#caption:before{display:none}
+#caption em{display:block;font-size:18px}
+.controls{gap:7px;font-size:14px}
+.controls button{width:40px}
+.controls svg{width:24px}
+.controls i{width:22px}
+main>section:not(.hero){padding-block:56px}
+.heading{gap:16px;margin-bottom:34px;flex-wrap:wrap}
+h2{font-size:clamp(37px,11.2vw,56px)}
+.heading span{font-size:14px;letter-spacing:.08em}
+#series{display:block}
+.feature+.feature{margin-top:58px}
+.feature h3{font-size:24px;margin-bottom:8px}
+.feature .kicker{margin-top:18px;font-size:18px}
+.travel .photo{aspect-ratio:1.1}
+.museum{width:85%;margin-left:auto}
+.game{width:90%}
+.game .photo{aspect-ratio:1.3}
+.video .photo{aspect-ratio:1.6}
+.gallery{margin-inline:-6vw;display:flex;flex-direction:column-reverse;align-items:start;gap:5vw;padding:9vw 6vw}
+.gallery .kicker{margin:0}
+.plates{width:100%}
+.plates .caption{font-size:12px;gap:3px}
+#arrivals{display:flex;flex-direction:column;gap:22px}
+.item small{font-size:12px;margin:0 0 5px;letter-spacing:.025em}
+.item:first-child small{margin-top:17px}
+.item h3{font-size:19px}
+.item p{font-size:13px;line-height:1.7;margin-top:8px}
+.item+.item{padding-top:22px;border-top:1px solid #ffffff38;display:grid;grid-template-columns:32% 1fr;gap:0 16px}
+.item+.item .photo{grid-row:1/4;aspect-ratio:1}
+#archive .heading{margin-bottom:25px}
+.toolbar{gap:6px}
+.query{gap:7px}
+.query svg{font-size:18px}
+.query button{min-width:22px}
+.query input::placeholder{font-size:13px}
+select{font-size:13px;padding:0}
+.facet{display:block}
+#filters{gap:0 16px}
+#filters button{font-size:13px}
+#count{display:block;line-height:1.6;margin-top:18px;font-size:13px}
+.row{grid-template-columns:21% 1fr 14px;gap:9px 12px;padding:19px 0}
+.row .photo{aspect-ratio:1;grid-row:1/3}
+.row strong{font-size:17px}
+.row small{font-size:12px}
+.row>svg{font-size:14px;grid-area:1/3}
+.row .dates{grid-column:2/-1;display:flex;gap:0 8px;flex-wrap:wrap}
+.row time{font-size:11.5px}
+.note{display:block;padding:55px 0}
+.note p{font-size:16px}
+.note>div+div{margin-top:28px}
+.end a:first-child{font-size:17px}
+}
+@media(min-width:951px){header{background:rgba(5,26,49,.13);text-shadow:0 1px 5px #08223b77}}
+.folio{text-shadow:0 1px 4px #071c30}
+.item,.row,.caption{overflow-wrap:anywhere}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+</style>
+</head>
+<body id="top">
+<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="display:none">
+<symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7.6"/><path d="m16 16 6 6"/></symbol>
+<symbol id="arrow" viewBox="0 0 32 20"><path d="M1 10h29M21 1l9 9-9 9"/></symbol>
+<symbol id="leave" viewBox="0 0 20 20"><path d="M3 17 17 3M4 3h13v13"/></symbol>
+</svg>
+<a class="skip" href="#archive">跳至作品庫</a>
+<header>
+<button id="menu" aria-label="開啟選單" aria-expanded="false" aria-controls="drawer"><i></i><i></i></button>
+<nav id="left" aria-label="互動作品"></nav>
+<a class="brand" href="#top">JAYHOM ATLAS<span>世界漫遊・創作誌</span></a>
+<nav id="right" aria-label="影片與收藏"></nav>
+<button class="searchBtn" aria-label="搜尋全部作品"><svg><use href="#search"/></svg></button>
+<nav id="drawer" aria-label="主選單" hidden></nav>
+</header>
+<main>
+<section class="hero" aria-label="佛羅倫斯漫遊選景">
+<img id="scene" fetchpriority="high" alt="">
+<div class="heroText">
+<svg class="lily" viewBox="0 0 70 74" aria-hidden="true" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+<path d="M33 49C32 29 16 29 35 3c19 26 3 26 2 46M35 16v32M28 49C26 32 8 30 13 45 1 43 1 25 14 25c10 0 15 13 16 24m12 0c2-17 20-19 15-4 12-2 12-20-1-20-10 0-15 13-16 24M22 49h26v5H22zM29 54q-2 11-11 5 5 12 14-1l3 12 3-12q9 13 14 1-9 6-11-5"/>
+</svg>
+<h1><em lang="it">Firenze</em><span>重返佛羅倫斯</span></h1>
+<a class="enter" id="enter" target="_blank" rel="noopener">進入漫遊 <svg><use href="#leave"/></svg></a>
+</div>
+<div class="folio"><div id="caption" aria-live="polite"></div>
+<div class="controls"><button id="prev" aria-label="上一景"><svg><use href="#arrow"/></svg></button><span id="current">01</span><i></i>03<button id="next" aria-label="下一景"><svg><use href="#arrow"/></svg></button></div>
+</div>
+</section>
+<section class="wrap" id="collections">
+<div class="heading"><h2 lang="en">Collections</h2><span>五大收藏系列</span></div>
+<div id="series"></div>
+</section>
+<section id="new">
+<div class="wrap"><div class="heading"><h2 lang="en">New Arrivals</h2><span>最新作品</span></div>
+<div id="arrivals"></div>
+</div>
+</section>
+<section class="wrap" id="archive" tabindex="-1">
+<div class="heading"><h2 lang="en">Archive</h2><span>完整作品庫</span></div>
+<div class="toolbar"><div class="query"><svg><use href="#search"/></svg><input id="q" type="search" placeholder="搜尋作品、地點或關鍵字" aria-label="搜尋作品、地點或關鍵字"><button id="clear" aria-label="清空搜尋" hidden>×</button></div>
+<select aria-label="排序方式" id="order"><option value="recent">最近動態</option><option value="newest">上架由新到舊</option><option value="oldest">上架由舊到新</option></select></div>
+<div class="facet"><div id="filters" role="group" aria-label="作品分類"></div><span id="count" role="status"></span></div>
+<div id="rows"></div>
+<div class="pager"><button id="more" class="line">顯示更多</button><button class="line" id="reset" hidden>清除篩選</button></div>
+</section>
+</main>
+<footer id="about"><div class="wrap">
+<div class="note"><div><em lang="en">A personal atlas</em><h2>收藏理念</h2></div>
+<div><p>在佛羅倫斯買的那條皮帶，我到現在還在用。走過的城市，有時就這樣留在日常裡。</p><p>我喜歡沿著街道看建築，也喜歡追問一座城的歷史。回到台灣後，我用 AI 輔助創作，把旅途中的記憶做成可以走進去的街景、可以翻看的畫報，還有遊戲與短片。</p></div></div>
+<div class="end"><a href="#top">JAYHOM ATLAS</a><a href="#top">回到頁首 ↑</a></div>
+</div></footer>
+<script>
+const works=[{"title":"巴塞隆納・海岸疾走","category":"game","region":"西班牙 · 巴塞隆納","description":"復古街機風的沿海駕駛旅程，探索城市地標與分岔路線。","version":"1.2","date":"2026-12-29","updated":"2026-12-29","kind":"local","url":"bcn-racing-sim.html","cover":""},{"title":"重返布拉諾・彩虹島漫步","category":"travel","region":"義大利 · 布拉諾","description":"彩色漁民小屋、運河、小橋及斜鐘樓，重尋潟湖的旅行記憶。","version":"1.1","date":"2026-12-29","updated":"2026-12-29","kind":"local","url":"burano2026v.html","cover":""},{"title":"長樂老・五代風雲","category":"game","region":"中國 · 五代十國","description":"以馮道為歷史主軸，十八章卡牌布陣、六星首領與亂世繪卷。","version":"1.3","date":"2027-01-01","updated":"2027-01-01","kind":"local","url":"changle-wudai.html","cover":""},{"title":"重返佛羅倫斯・文藝復興之城","category":"travel","region":"義大利 · 佛羅倫斯","description":"從百花大教堂、洗禮堂到老橋，在紅瓦屋頂間走訪文藝復興之城。","version":"1.3.1","date":"2026-12-29","updated":"2027-01-01","kind":"local","url":"firenze2026v3.html","cover":""},{"title":"聖翼・法蘭西 1429","category":"game","region":"法國 · 中世紀","description":"七關藍金鳶尾飛行挑戰，穿越城堡、歷史場景與哥德星穹。","version":"1.2","date":"2026-12-31","updated":"2027-01-01","kind":"local","url":"francefly26.html","cover":""},{"title":"漫步羊角村・荷蘭水鄉","category":"travel","region":"荷蘭 · 羊角村","description":"茅草屋、拱形木橋與寧靜運河，探索荷蘭的水鄉風景。","version":"","date":"2026-12-29","updated":"2026-12-30","kind":"local","url":"giethoorn-J2-final.html","cover":""},{"title":"京都・二條城","category":"museum","region":"日本 · 京都","description":"EP02｜八個展區、夜鶯地板、春夜燈光，以及舊二條城的考古推測。","version":"","date":"2027-01-01","updated":"2027-01-01","kind":"local","url":"nijo-castle.html","cover":""},{"title":"巴黎聖禮拜堂","category":"museum","region":"法國 · 巴黎","description":"EP01｜七個展區，從雙層禮拜堂、彩窗到哥德式結構與皇家徽章。","version":"1.1","date":"2026-12-31","updated":"2027-01-01","kind":"local","url":"sainte-chapelle.html","cover":""},{"title":"威尼斯・水城漫步","category":"travel","region":"義大利 · 威尼斯","description":"沿朱代卡島的運河漫步，遠眺水城、教堂與貢多拉。","version":"1.2","date":"2026-12-29","updated":"2027-01-01","kind":"local","url":"venice2026-V2.html","cover":""},{"title":"巴黎奧斯曼公寓介紹原理","category":"video","date":"2027-01-01","updated":"","kind":"video","url":"https://youtu.be/wcxfQhHw1jQ","region":"法國 · 巴黎","description":"奧斯曼式住宅與城市街廓的建築原理。","version":"","cover":""},{"title":"馬賽公寓 一棟樓裡為什麼有一條街","category":"video","date":"2027-01-01","updated":"","kind":"video","url":"https://youtu.be/qYPUnSPJfyE","region":"法國 · 馬賽","description":"勒・柯比意的現代主義集合住宅。","version":"","cover":""},{"title":"哥多華 千年之城縮時影片","category":"video","date":"2027-01-01","updated":"","kind":"video","url":"https://youtu.be/p3QubOB9DnY","region":"西班牙 · 哥多華","description":"從哈里發時代至現代的千年變遷。","version":"","cover":""},{"title":"重返阿爾札哈拉・哈里發的宮城","category":"video","date":"2027-01-01","updated":"","kind":"video","url":"https://youtu.be/Y2iotkPbcyY","region":"西班牙 · 安達盧西亞","description":"依考古資料推測還原全盛時期的宮城。","version":"","cover":""},{"title":"京都銀閣寺","category":"video","date":"2027-01-01","updated":"","kind":"video","url":"https://youtu.be/FtU65Sp5P6o","region":"日本 · 京都","description":"東山文化、木造建築與庭園。","version":"","cover":""},{"title":"哲學之道-散行","category":"video","date":"2027-01-01","updated":"","kind":"video","url":"https://youtu.be/dDAn2gfJ_Ik","region":"日本 · 京都","description":"南禪寺、永觀堂至銀閣寺的散步旅程。","version":"","cover":""},{"title":"出雲大社","category":"video","date":"2027-01-01","updated":"","kind":"video","url":"https://youtu.be/BoDd7gHCcoY","region":"日本 · 島根","description":"大國主神話與古代本殿的推測復原。","version":"","cover":""},{"title":"宇治平等院","category":"video","date":"2027-01-01","updated":"","kind":"video","url":"https://youtu.be/HGiwUt1O9xc","region":"日本 · 宇治","description":"鳳凰堂、庭園與千年淨土建築。","version":"","cover":""},{"title":"什未林城堡","category":"video","date":"2027-01-01","updated":"","kind":"video","url":"https://youtu.be/KOi8eYJTkM0","region":"德國 · 什未林","description":"湖畔城堡的雄偉輪廓與建築細節。","version":"","cover":""},{"title":"白水公寓-1985","category":"video","date":"2027-01-01","updated":"","kind":"video","url":"https://youtu.be/c4NJMaRxUIM","region":"奧地利 · 維也納","description":"白水先生對住宅、色彩與自然的想像。","version":"","cover":""},{"title":"插畫","category":"gallery","date":"2027-01-01","updated":"","kind":"gallery","url":"https://drive.google.com/drive/folders/1rII1iLfugtViry3NNFRKc2ltTyp4yt7v?usp=sharing","region":"圖像創作","description":"世界風景與建築文化的插畫收藏。","version":"","cover":""},{"title":"復古海報","category":"gallery","date":"2027-01-01","updated":"","kind":"gallery","url":"https://drive.google.com/drive/folders/1CHEMh-22r-2I5EwkgeUpCFSYG9LKfWs3?usp=sharing","region":"旅行藝術","description":"以復古印刷語言收藏世界各地。","version":"","cover":""},{"title":"古代印刷品","category":"gallery","date":"2027-01-01","updated":"","kind":"gallery","url":"https://drive.google.com/drive/folders/11poNN39oQasPn8TQaAB1xXpqYXOoAMO8?usp=sharing","region":"歷史藝術","description":"古代印刷美學與文化創作。","version":"","cover":""},{"title":"19世紀畫報","category":"gallery","date":"2027-01-01","updated":"","kind":"gallery","url":"https://drive.google.com/drive/folders/1CpMicuSGCaZq_MuMK5qT-u8oT8wpRNrl?usp=sharing","region":"歷史藝術","description":"十九世紀彩色新聞版畫風格的收藏。","version":"","cover":""}];
+const base='', embedded={};
+const $=id=>document.getElementById(id);
+const categories={travel:'虛擬旅行',museum:'世界建築博物館',game:'原創遊戲',video:'建築歷史影片',gallery:'藝術圖庫',other:'其他作品'};
+const series=['Virtual Travel','Architecture Museum','Original Games','Architecture & History','Art Library'];
+const keys=Object.keys(categories).slice(0,5);
+const url='https://youtu.be/HGiwUt1O9xc';
+const covers={'firenze2026v3.html':'arno','burano2026v.html':'burano','sainte-chapelle.html':'paris','francefly26.html':'france','changle-wudai.html':'wudai','venice2026-V2.html':'venezia','nijo-castle.html':'nijo','giethoorn-J2-final.html':'giethoorn','bcn-racing-sim.html':'barcelona','1rII1iLfugtViry3NNFRKc2ltTyp4yt7v':'menton','1CHEMh-22r-2I5EwkgeUpCFSYG9LKfWs3':'monaco'};
+const src=key=>embedded[key]||'assets/atlas/'+key+'.webp';
+const dateLabel=w=>w.kind==='local'?'上架':'收錄';
+const fmt=s=>s?s.replaceAll('-','.'):'未註明';
+const pad=n=>String(n).padStart(2,'0');
+const update=w=>w.updated&&w.updated>w.date;
+const recent=w=>update(w)?w.updated:w.date;
+const ordered=(items,order)=>[...items].sort((a,b)=>{
+ const x=order==='recent'?recent(a):a.date,y=order==='recent'?recent(b):b.date;
+ if(!x||!y)return Number(!x)-Number(!y);
+ return x.localeCompare(y)*(order==='oldest'?1:-1)||Number(b.kind==='local')-Number(a.kind==='local')||b.date.localeCompare(a.date);
+});
+function el(tag,cl='',str=''){const e=document.createElement(tag);e.className=cl;e.textContent=str;return e}
+function icon(name){const e=document.createElementNS('http://www.w3.org/2000/svg','svg');e.setAttribute('aria-hidden','true');e.innerHTML='<use href="#'+name+'"/>';return e}
+function link(w,cl=''){
+ const a=el('a',cl);a.href=w.kind==='local'?base+w.url:w.url;a.target='_blank';a.rel='noopener noreferrer';a.setAttribute('aria-label',w.title+'（另開視窗）');return a
+}
+function photo(w,custom=''){
+ const frame=el('span','photo'),im=new Image(),choices=[];
+ im.alt='';im.loading='lazy';im.decoding='async';im.referrerPolicy='no-referrer';
+ if(w.cover)choices.push(w.cover);
+ if(w.kind==='video'){
+  const m=w.url.match(/(?:youtu\.be\/|[?&]v=|\/shorts\/|\/embed\/)([\w-]{11})(?:$|[?&/#])/);
+  if(m)for(const s of ['maxresdefault','mqdefault'])choices.push('https://i.ytimg.com/vi/'+m[1]+'/'+s+'.jpg');
+  if(w.url===url)choices.push(src('uji'));
+ }
+ const key=custom||covers[w.kind==='local'?w.url:w.url.split('?')[0].split('/').pop()];
+ if(key)choices.push(src(key));
+ function next(){
+  if(choices.length){im.src=choices.shift();frame.replaceChildren(im)}
+  else frame.replaceChildren(el('b','','Nº '+pad(works.indexOf(w)+1)))
+ }
+ im.onerror=next;im.onload=()=>{if(im.naturalWidth<=120&&im.src.includes('i.ytimg.com'))next()};next();return frame
+}
+const views=[['arno','Ponte Vecchio','老橋'],['duomo','Piazza del Duomo','百花大教堂'],['uffizi','Galleria degli Uffizi','烏菲茲庭院']];
+let view=0;
+function show(i){
+ view=(i+views.length)%views.length;const [key,it,zh]=views[view];
+ $('scene').src=src(key);$('scene').alt='佛羅倫斯漫遊實景截圖・'+zh;$('scene').style.objectPosition=['52% 50%','61% 19%','50% 50%'][view];
+ $('caption').replaceChildren(el('em','',it),el('span','',zh));$('current').textContent=pad(view+1)
+}
+show(0);$('enter').href=base+'firenze2026v3.html';
+$('next').onclick=()=>show(view+1);$('prev').onclick=()=>show(view-1);
+document.querySelector('.controls').onkeydown=e=>{if(e.key==='ArrowLeft')show(view-1);if(e.key==='ArrowRight')show(view+1)};
+let category='',limit=10;
+const menu=$('menu'),drawer=$('drawer'),q=$('q'),order=$('order');
+function toggle(open){drawer.hidden=!open;menu.setAttribute('aria-expanded',String(open));menu.setAttribute('aria-label',open?'關閉選單':'開啟選單')}
+menu.onclick=()=>toggle(drawer.hidden);
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!drawer.hidden){toggle(false);menu.focus()}});
+document.addEventListener('click',e=>{if(!e.target.closest('header'))toggle(false)});
+matchMedia('(max-width:950px)').addEventListener('change',()=>toggle(false));
+function browse(cat='',search=false){
+ toggle(false);category=cat;q.value='';order.value='recent';render();
+ $('archive').scrollIntoView();(search?q:$('archive')).focus({preventScroll:true})
+}
+document.querySelector('.searchBtn').onclick=()=>browse('',true);
+function jump(cat,title,cl=''){
+ const a=el('a',cl,title);a.href='#archive';a.onclick=e=>{e.preventDefault();browse(cat)};return a
+}
+keys.forEach((cat,i)=>{
+ $(i<3?'left':'right').append(jump(cat,categories[cat]));
+ drawer.append(jump(cat,categories[cat]))
+});
+for(const [id,title] of [['collections','收藏系列'],['new','最新作品'],['archive','完整作品庫'],['about','收藏理念']]){
+ const a=el('a','',title);a.href='#'+id;a.onclick=()=>toggle(false);drawer.append(a)
+}
+function feature(w,key='',label=w.title){
+ const a=link(w),cap=el('span','caption',label);cap.append(icon('leave'));a.append(photo(w,key),cap);return a
+}
+keys.forEach((cat,i)=>{
+ const list=works.filter(w=>w.category===cat);if(!list.length)return;
+ const art=el('article','feature '+cat),copy=el('div');
+ const all=jump(cat,'查看全部（'+list.length+'）','line');all.setAttribute('aria-label','查看全部'+categories[cat]);all.append(icon('arrow'));
+ copy.append(el('span','kicker',pad(i+1)+'　'+series[i]),el('h3','',categories[cat]),all);
+ if(cat==='gallery'){
+  const plates=el('div','plates'),poster=list.find(w=>w.url.includes('1CHEMh-22r-2I5EwkgeUpCFSYG9LKfWs3')),ill=list.find(w=>w.url.includes('1rII1iLfugtViry3NNFRKc2ltTyp4yt7v'));
+  if(poster)plates.append(feature(poster,'monaco','摩納哥'));
+  if(ill)plates.append(feature(ill,'menton','芒通'));
+  if(poster)plates.append(feature(poster,'seville','塞維亞'));
+  if(!plates.children.length)plates.append(feature(list[0]));art.append(copy,plates)
+ }else{
+  const chosen=list.find(w=>w.url===['burano2026v.html','sainte-chapelle.html','francefly26.html',url][i])||list[0];
+  art.append(feature(chosen),copy)
+ }
+ $('series').append(art)
+});
+ordered(works,'recent').slice(0,4).forEach(w=>{
+ const a=link(w,'item');a.append(photo(w),el('small','',fmt(recent(w))+'　'+(update(w)?'版更':dateLabel(w))+' · '+categories[w.category]),el('h3','',w.title),el('p','',w.description));$('arrivals').append(a)
+});
+for(const cat of ['',...keys,'other']){
+ if(cat&&!works.some(w=>w.category===cat))continue;
+ const b=el('button','',categories[cat]||'全部');b.dataset.cat=cat;b.onclick=()=>{category=cat;render()};$('filters').append(b)
+}
+function row(w){
+ const a=link(w,'row'),name=el('div'),info=el('small','',w.region+(w.version?'　v'+w.version:'')),dates=el('div','dates');
+ info.dataset.type=categories[w.category];name.append(el('strong','',w.title),info);
+ for(const [label,d] of [[dateLabel(w),w.date],['版更',w.updated]]){
+  if(label==='版更'&&!d)continue;
+  const t=el('time','',label+' '+fmt(d));if(d)t.dateTime=d;dates.append(t)
+ }
+ a.append(photo(w),name,el('span','type',categories[w.category]),dates,icon('leave'));return a
+}
+const norm=s=>s.normalize('NFKC').toLowerCase();
+function render(more=false){
+ const words=norm(q.value.trim()).split(/\s+/);
+ const list=ordered(works.filter(w=>{
+  if(category&&w.category!==category)return false;
+  const s=norm([w.title,w.region,w.description,w.version,categories[w.category],w.url,w.date,w.updated].join(' '));return words.every(x=>s.includes(x))
+ }),order.value);
+ for(const b of $('filters').children)b.setAttribute('aria-pressed',String(b.dataset.cat===category));
+ $('clear').hidden=!q.value;
+ if(!more){limit=10;$('rows').replaceChildren()}
+ const start=more?limit:0;if(more)limit+=10;
+ for(const w of list.slice(start,limit))$('rows').append(row(w));
+ if(!list.length)$('rows').append(el('p','','找不到符合條件的作品。請更換關鍵字或清除篩選。'));
+ $('count').textContent='顯示 '+Math.min(limit,list.length)+' / '+list.length+' 件';
+ $('more').hidden=limit>=list.length;$('more').textContent='再看 '+Math.min(10,Math.max(0,list.length-limit))+' 件 ↓';
+ $('reset').hidden=!category&&!q.value&&order.value==='recent';
+ if(more)$('rows').children[start]?.focus({preventScroll:true})
+}
+q.oninput=order.onchange=()=>render();$('more').onclick=()=>render(true);
+$('clear').onclick=()=>{q.value='';render();q.focus()};$('reset').onclick=()=>browse();
+render();
+
+</script>
+</body>
+</html>

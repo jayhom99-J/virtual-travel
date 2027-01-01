@@ -1,0 +1,60 @@
+{
+  "firenze2026v3.html": {
+    "title": "重返佛羅倫斯・文藝復興之城",
+    "category": "travel",
+    "region": "義大利 · 佛羅倫斯",
+    "description": "從百花大教堂、洗禮堂到老橋，在紅瓦屋頂間走訪文藝復興之城。",
+    "version": "1.3.1",
+    "version_commit": "140191bfd2d8a190064ba39902090d00de272343"
+  },
+  "venice2026-V2.html": {
+    "title": "威尼斯・水城漫步",
+    "category": "travel",
+    "region": "義大利 · 威尼斯",
+    "description": "沿朱代卡島的運河漫步，遠眺水城、教堂與貢多拉。"
+  },
+  "burano2026v.html": {
+    "title": "重返布拉諾・彩虹島漫步",
+    "category": "travel",
+    "region": "義大利 · 布拉諾",
+    "description": "彩色漁民小屋、運河、小橋及斜鐘樓，重尋潟湖的旅行記憶。"
+  },
+  "giethoorn-J2-final.html": {
+    "title": "漫步羊角村・荷蘭水鄉",
+    "category": "travel",
+    "region": "荷蘭 · 羊角村",
+    "description": "茅草屋、拱形木橋與寧靜運河，探索荷蘭的水鄉風景。"
+  },
+  "sainte-chapelle.html": {
+    "title": "巴黎聖禮拜堂",
+    "category": "museum",
+    "region": "法國 · 巴黎",
+    "description": "EP01｜七個展區，從雙層禮拜堂、彩窗到哥德式結構與皇家徽章。",
+    "version": "1.1",
+    "version_commit": "c0105b74bc40191b89c0cc142d3420ddf855f758"
+  },
+  "nijo-castle.html": {
+    "title": "京都・二條城",
+    "category": "museum",
+    "region": "日本 · 京都",
+    "description": "EP02｜八個展區、夜鶯地板、春夜燈光，以及舊二條城的考古推測。"
+  },
+  "bcn-racing-sim.html": {
+    "title": "巴塞隆納・海岸疾走",
+    "category": "game",
+    "region": "西班牙 · 巴塞隆納",
+    "description": "復古街機風的沿海駕駛旅程，探索城市地標與分岔路線。"
+  },
+  "francefly26.html": {
+    "title": "聖翼・法蘭西 1429",
+    "category": "game",
+    "region": "法國 · 中世紀",
+    "description": "七關藍金鳶尾飛行挑戰，穿越城堡、歷史場景與哥德星穹。"
+  },
+  "changle-wudai.html": {
+    "title": "長樂老・五代風雲",
+    "category": "game",
+    "region": "中國 · 五代十國",
+    "description": "以馮道為歷史主軸，十八章卡牌布陣、六星首領與亂世繪卷。"
+  }
+}
