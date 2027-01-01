@@ -372,6 +372,43 @@ footer{padding-bottom:env(safe-area-inset-bottom)}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 
+
+/* V3.2 */
+:root{--bar:calc(70px + env(safe-area-inset-top,0px))}
+html{scroll-padding-top:var(--bar)}
+header{position:sticky;top:0;height:var(--bar);z-index:8}
+@media(min-width:951px){
+ header{margin-bottom:calc(-1 * var(--bar))}
+ header.scrolled{background:#102f4af7}
+ header.scrolled:before{display:none}
+ header .brand{font-size:clamp(23px,1.85vw,30px)}
+ header .brand span{margin-top:5px}
+}
+@media(max-width:950px){
+ :root{--bar:calc(60px + env(safe-area-inset-top,0px))}
+ #drawer{max-height:calc(100dvh - var(--bar) - env(safe-area-inset-bottom))}
+}
+.painting.shown{transition:none}
+.pincio{object-position:26% 87%}
+.kanazawa{object-position:41% 64%}
+.wakura{object-position:45% 55%}
+#current{min-width:2ch;text-align:center}
+.hero[data-city] #city{white-space:nowrap}
+.hero:is([data-city=pincio],[data-city=wakura]) #city{font-size:6.2vw}
+@media(min-width:651px){
+ .hero[data-city=pincio] .heroText{bottom:24%}
+ .hero[data-city=pincio] #art:after{background:radial-gradient(ellipse 58% 52% at 12% 58%,#071e39de 12%,#07203ebf 49%,transparent 91%),radial-gradient(ellipse 31% 25% at 96% 97%,#082644df 10%,#082644ac 53%,transparent 100%)}
+ #caption{max-width:52vw}
+}
+@media(max-width:650px) and (orientation:portrait){
+ .pincio{object-position:16% 80%}
+ .kanazawa{object-position:36% 64%}
+ .wakura{object-position:31% 55%}
+ .hero:is([data-city=pincio],[data-city=wakura]) #city{font-size:10.3vw}
+ .hero[data-city] #zh{white-space:nowrap}
+ #plate h1{min-height:clamp(43px,13.3vw,68px);align-items:center}
+ #caption{min-height:3.4em;text-wrap:pretty}
+}
 </style>
 </head>
 <body id="top">
@@ -390,7 +427,7 @@ footer{padding-bottom:env(safe-area-inset-bottom)}
 <nav id="drawer" aria-label="主選單" hidden></nav>
 </header>
 <main>
-<section class="hero" aria-label="四座城市的旅行水彩" aria-roledescription="輪播">
+<section class="hero" aria-label="七景旅行水彩" aria-roledescription="輪播">
 <div id="art"><img class="painting firenze shown" width="2048" height="1152" fetchpriority="high" src="assets/atlas/atlas-firenze.webp" alt="佛羅倫斯的老橋、阿諾河與百花大教堂，AI 輔助旅行插畫"></div>
 <div class="heroText" id="plate">
 <h1><em id="city" lang="it">Firenze</em><span id="zh">佛羅倫斯</span></h1>
@@ -400,7 +437,7 @@ footer{padding-bottom:env(safe-area-inset-bottom)}
 <div class="folio"><span class="credit">AI 輔助旅行插畫</span>
 <div class="controls"><button id="play" aria-label="暫停輪播"><svg viewBox="0 0 20 20"><path id="playGlyph" d="M6 3v14M14 3v14"/></svg></button>
 <button id="prev" aria-label="上一景"><svg><use href="#arrow"/></svg></button>
-<span id="current">01</span><i></i>04
+<span id="current">01</span><i></i>07
 <button id="next" aria-label="下一景"><svg><use href="#arrow"/></svg></button>
 </div></div>
 </section>
@@ -468,7 +505,7 @@ const nearby=new IntersectionObserver(entries=>{
  for(const e of entries)if(e.isIntersecting){
   nearby.unobserve(e.target);pending.get(e.target)?.();pending.delete(e.target)
  }
-},{rootMargin:lean?'125px 0px':'390px 0px'});
+},{rootMargin:lean?'300px 0px':'850px 0px'});
 function photo(w,custom=''){
  const frame=el('span','photo'),im=new Image(),choices=[];
  im.alt='';im.decoding='async';im.referrerPolicy='no-referrer';
@@ -494,7 +531,10 @@ const views=[
  ['firenze','Firenze','it','佛羅倫斯','沿著阿諾河，從老橋望向百花大教堂。','進入漫遊','firenze2026v3.html'],
  ['barcelona','Barcelona','ca','巴塞隆納','聖家堂的尖塔、彩色碎瓷與海岸公路。','海岸疾走','bcn-racing-sim.html'],
  ['nice','Nice','fr','尼斯','沿著天使灣，走過一排排藍白陽傘。','看收藏系列','#collections'],
- ['menton','Menton','fr','芒通','檸檬枝下，橘色老城沿著山坡走向海邊。','看旅行插畫',works.find(w=>w.url.includes('1rII1iLfugtViry3NNFRKc2ltTyp4yt7v'))?.url||'#collections']
+ ['menton','Menton','fr','芒通','檸檬枝下，橘色老城沿著山坡走向海邊。','看旅行插畫',works.find(w=>w.url.includes('1rII1iLfugtViry3NNFRKc2ltTyp4yt7v'))?.url||'#collections'],
+ ['pincio','Roma · Pincio','it','羅馬蘋丘','黃昏的羅馬，街頭藝人唱著〈L-O-V-E〉，留下難忘的旅行記憶。','看收藏系列','#collections'],
+ ['kanazawa','Kanazawa','ja-Latn','金澤車站','鼓門與玻璃穹頂，傳統木構與現代建築的相遇。','看收藏系列','#collections'],
+ ['wakura','Wakura Onsen','ja-Latn','和倉溫泉','曾經造訪的七尾灣，溫泉水氣與海灣夕陽交織的寧靜。','看收藏系列','#collections']
 ];
 const hero=document.querySelector('.hero'),art=$('art'),paintings=[art.firstElementChild];
 const gentle=matchMedia('(prefers-reduced-motion: reduce)');
@@ -519,7 +559,12 @@ function pause(value){
 function prime(){
  if(!lean&&visible&&!document.hidden&&!paused)loadPainting((view+1)%views.length)
 }
+const mast=document.querySelector('header');
+function stick(){mast.classList.toggle('scrolled',scrollY>16)}
+stick();addEventListener('scroll',stick,{passive:true});
+let finishFade;
 async function show(i){
+ if(finishFade)finishFade();
  const id=++ticket;wanted=i;clearTimeout(timer);
  const im=loadPainting(i);
  try{await im.decode()}catch{
@@ -527,16 +572,37 @@ async function show(i){
  }
  if(id!==ticket)return;
  const [key,name,lang,zh,caption,label,href]=views[i];
- for(const el of paintings)if(el&&el!==im){
-  el.classList.toggle('under',el===paintings[view]);el.classList.remove('shown');el.setAttribute('aria-hidden','true')
- }
- im.classList.remove('under');im.classList.add('shown');im.removeAttribute('aria-hidden');
+ if(i===view){schedule();return}
+ const old=paintings[view],plate=$('plate'),number=$('current');
+ let changed=false;
+ function commit(){
+  if(changed)return;
+  changed=true;hero.dataset.city=key;
+  old.setAttribute('aria-hidden','true');im.removeAttribute('aria-hidden');
  view=i;$('city').lang=lang;$('city').textContent=name;$('zh').textContent=zh;
  $('caption').textContent=caption;$('action').textContent=label;$('current').textContent=pad(i+1);
  const local=href.startsWith('#'),a=$('enter');a.href=href;a.target=local?'_self':'_blank';
  a.querySelector('use').setAttribute('href',local?'#arrow':'#leave');
  $('landscape').hidden=key!=='barcelona';
- schedule();setTimeout(prime,1400)
+ }
+ old.className='painting '+views[view][0]+' under';
+ im.style.opacity='0';im.classList.add('shown');
+ let frame;
+ const start=performance.now();
+ function draw(now){
+  const t=gentle.matches?1:Math.min(1,Math.max(0,(now-start)/720));
+  const mix=(1-Math.cos(Math.PI*t))/2;
+  im.style.opacity=mix;
+  plate.style.opacity=number.style.opacity=Math.abs(1-2*mix);
+  if(t>=.5)commit();
+  if(t<1){frame=requestAnimationFrame(draw);return}
+  old.classList.remove('under');im.style.opacity=plate.style.opacity=number.style.opacity='';
+  finishFade=null;
+  schedule();setTimeout(prime,1400)
+ }
+ finishFade=()=>{cancelAnimationFrame(frame);draw(start+721)};
+ draw(start)
+
 }
 function step(dir){pause(true);show((wanted+dir+views.length)%views.length)}
 $('next').onclick=()=>step(1);$('prev').onclick=()=>step(-1);
