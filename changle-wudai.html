@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="theme-color" content="#191520"><title>長樂老・五代風雲｜亂世繪卷 FINAL 1.1</title><style>
+<!doctype html><html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="theme-color" content="#191520"><title>長樂老・五代風雲｜亂世繪卷 FINAL 1.2</title><style>
 *{box-sizing:border-box;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;background:#14141a;color:#fbe9be;width:100%;height:100%;overflow:hidden;overscroll-behavior:none}
 body{display:grid;place-items:center;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);background:radial-gradient(ellipse,#493329,#10101a);font-family:serif}
@@ -140,7 +140,13 @@ class Battle {
   if(u){
    if(u.card.id!==id||u.guest)return this.fail('須以完全相同的牌升星')
    if(u.star>=5)return this.fail('已達五星，六星為獨立首領')
-   u.star++;this.emit('star',u)
+   // 正式升星只提升既有攻擊倍率，生命上限仍依兵卡。士氣、移位不走這段。
+   const ratio=u.hp/u.max
+   u.star++
+   u.max=c.hp
+   const carried=u.max*ratio
+   u.hp=Math.min(u.max,carried+(u.max-carried)*.35)
+   this.emit('star',u,u.hp-carried)
   }else{
    let why=this.block(r,x);if(why)return this.fail(why)
    if(this.food<c.cost)return this.fail('軍糧不足，還差 '+Math.ceil(c.cost-this.food))
@@ -560,12 +566,20 @@ function ground(l){
    path([x+10,y+8,x+CW-9,y+8,x+CW-4,y+CH-10,x+5,y+CH-10],null,'#ffefb5',2)
   }
   // 本陣畫軸
-  paper(-14,234,174,307)
-  let [p,a,b,w,h]=l.n===1?['intro',121,415,321,365]:l.n<6?['cover',1080,204,308,391]:l.n<12?['cover',1098,196,308,432]:['lords',14,601,215,235]
-  if(l.n===18){blit('hills',120,1055,151,184,0,246,148,224);flag(38,292,red,'周',72,106)}
-  else blit(p,a,b,w,h,0,246,148,225)
-  wood(-15,462,173,67,navy);txt(l.n===1?'馮家':l.n==18?'後周':'馮道',72,496,33)
-  flag(13,159,navy,l.dyn.slice(0,2),68,107);flag(1357,149,dynColors[l.scene],l.flag||l.person[0],67,121)
+  // 旗、原畫、名牌各自分區，護送數量另置於左下方。
+  const top=g.mobileTarget()?181:210
+  paper(4,top,151,327)
+  path([10,top+6,149,top+6,149,top+54,80,top+60,10,top+54],navy,gold,2)
+  path([17,top+11,142,top+11,142,top+48,80,top+54,17,top+48],null,tan,1.5)
+  txt(l.dyn.slice(0,2),80,top+31,30,ivory,'center',104)
+  const [p,a,b,w,h]=l.n===1?['intro',185,402,290,433]:l.n<6?['cover',1083,178,289,432]:l.n<12?['cover',1087,171,283,423]:['lords',31,580,171,255]
+  const y=top+63
+  clip(13,y,133,198)
+  if(l.n===18){blit('hills',120,1055,151,184,13,y,133,198);flag(40,y+39,red,'周',72,106)}
+  else blit(p,a,b,w,h,13,y,133,198)
+  c.restore();rect(13,y,133,198,null,0,tan,2)
+  wood(6,top+264,147,59,navy);txt(l.n===1?'馮家':l.n==18?'後周':'馮道',80,top+294,32)
+  flag(1357,193,dynColors[l.scene],l.flag||l.person[0],67,85)
   for(let r=0;r<4;r++){wood(164,GY+r*CH+23,76,48,'#7a3725');txt(lanes[r]+'路',202,GY+r*CH+48,22)}
   rect(0,588,W,222,grad(588,222,'#283854','#142038','#222e48'));rect(0,589,W,220,grain)
   rect(0,588,W,5,gold);rect(0,596,W,1,tan)
@@ -615,6 +629,15 @@ function drawFx(){
     path([q,y-24*Math.sin(i*Math.PI),q+(a.s>a.x?41:-41),y-7-24*Math.sin(i*Math.PI)],null,ink,3,false)
     ellipse(q,y-24*Math.sin(i*Math.PI),6,4,gold,ink)
    }else for(let j=0;j<6;j++){let q=j*1.04;path([x+Math.cos(q)*14,y+Math.sin(q)*14,x+Math.cos(q)*(19+34*p),y+Math.sin(q)*(19+34*p)],null,'#fff3bf',4,false)}
+  }else if(a.type==='star'){
+   c.globalAlpha=clamp((1-p)*2,0,1)
+   const healed=a.healed>0
+   ellipse(x,y+34,40+23*p,10+8*p,null,healed?'#50ffaf':gold,4*(1-p))
+   const top=y-1-p*32
+   if(healed){
+    const value=a.healed<.1?'<0.1':String(+a.healed.toFixed(1))
+    ui('+'+value,x,top,34,'#86ff9b',135,'center','#10392c')
+   }else txt('升至 '+a.star+' 星',x,top,27,'#ffefa1','center',137,ink)
   }else if(a.type=='fall'){
    for(let i=0;i<6;i++)ellipse(x+Math.cos(i*4)*p*43,y+27-i*5,8+13*p,4+9*p,'#563a2880')
   }else{ellipse(x,y+35,60*p,18*p,null,gold,4);txt(a.label,x,y-14-46*p,27,'#ffefa1','center',160,ink)}
@@ -689,8 +712,8 @@ function fight(){
    let name=next.boss?g.l.person:cards[next.k].name
    let noteY=GY+r*CH+5
    if(g.enemies.some(e=>e.r===r&&e.x>5.53)){wood(165,noteY+11,72,63,red);ui('來敵',201,noteY+28,19,ivory,53);ui(Math.ceil(next.at-g.t)+'秒',201,noteY+55,19,gold,53)}
-   else {wood(1190,noteY,235,39,next.boss?red:'#764126')
-   txt('◀ '+name+'  '+Math.ceil(next.at-g.t)+'秒',1308,noteY+20,22,ivory,'center',202)}
+   else {const nx=r===0?1121:1190;wood(nx,noteY,222,39,next.boss?red:'#764126')
+   txt('◀ '+name+'  '+Math.ceil(next.at-g.t)+'秒',nx+111,noteY+20,22,ivory,'center',195)}
   }
   for(let a of g.friends)if(a.r==r)drawUnit(a)
   for(let a of g.enemies)if(a.r==r)drawUnit(a)
@@ -762,7 +785,7 @@ function begin(){
  Sound.song(l.north?2:1);Sound.pause(false);screen('fight')
 }
 function savedDeck(l){return validDeck(save.decks[l.n],l.n)?save.decks[l.n].slice():preset(l)}
-function event(type,z){
+function event(type,z,healed=0){
  if(type==='error')return info(z,true,z.includes('空位')?3100:1800)
  if(type==='wave'){if(z>1&&z!==levels[chosen].waves)info('第 '+z+' 波  ·  補給抵達，換牌已恢復',false,1700);return}
  if(type==='aid'){info(z,false,3500);return}
@@ -774,22 +797,27 @@ function event(type,z){
  Sound.effect(type)
  if(!g)return
  let a=type==='hit'?z.b:z
- if(['put','star','support','fall','break','hit'].includes(type)&&fx.length<(quality()==1?14:55)){
-  fx.push({type,r:a.r,x:a.x,t:g.t,life:type==='hit'?.33:.67,label:({star:'升至 '+a.star+' 星',put:'布陣',support:a.card.supply?'補給':'士氣 ↑',break:'本陣受損'})[type],far:z.a?.card.range>2,s:z.a?.x})
+ if(type==='star'){
+   // 同一格連續升星時合併浮字，避免被命中特效的數量上限截掉。
+   const prev=fx.find(e=>e.type==='star'&&e.id===a.id&&e.r===a.r&&e.x===a.x&&g.t-e.t<.42)
+   const item={type,id:a.id,r:a.r,x:a.x,t:g.t,life:1,healed:healed+(prev?.healed||0),star:a.star}
+   if(prev)Object.assign(prev,item);else fx.push(item)
+  }else if(['put','support','fall','break','hit'].includes(type)&&fx.length<(quality()==1?14:55)){
+  fx.push({type,r:a.r,x:a.x,t:g.t,life:type==='hit'?.33:.67,label:({put:'布陣',support:a.card.supply?'補給':'士氣 ↑',break:'本陣受損'})[type],far:z.a?.card.range>2,s:z.a?.x})
  }
 }
 function hint(){
  let f=g.friends.find(a=>a.id==moveId)
  if(moveId&&!f)moveId=0
  if(swapMode)return '選一張手牌交換，再按換牌可取消'
- if(sel>=0){let a=cards[g.hand[sel]],same=g.friends.some(f=>f.card.id===a.id&&f.star<5&&!f.guest);return a.name+' · '+(same?'點同卡升星，或選空格部署':a.desc)}
+ if(sel>=0){let a=cards[g.hand[sel]],same=g.friends.some(f=>f.card.id===a.id&&f.star<5&&!f.guest);return a.name+' · '+(same?'同卡升星回復已損生命的 35%':a.desc)}
  if(f)return f.card.name+'  '+Math.ceil(f.hp)+' / '+f.max+'  ·  '+(f.ready>g.t?'移位冷卻 '+Math.ceil(f.ready-g.t)+' 秒':'點空格移位')
  if(!prefs.tips)return ''
  if(g.d===0&&!g.final&&!g.warned&&g.wave>1&&g.food>=65&&g.hand.length===0)return '目前沒有手牌，點整備補滿五張。'
  if(g.d===0&&!g.final&&g.n>1&&g.friends.every(a=>a.r!==g.queue[0]?.r)&&g.queue[0])return '注意第'+lanes[g.queue[0].r]+'路，先派步兵攔截，再補弓兵。'
  if(g.warned||g.final)return g.n==1?(g.phase===2?'第三路告急！調動二路殘部支援。':'長兵在前，弓兵在後。半血後轉守三路。'):g.l.goal
  if(g.n==1){
-  if(g.wave==1)return g.friends.length===0?'點「步兵」，再點第二路靠右的亮格，守住馮家。':g.friends.length==1?'把弓兵放在步兵左側掩護，弓兵近身傷害減半。':'點下方「急徵」免費抽牌。相同的牌可疊到守軍上升星。'
+  if(g.wave==1)return g.friends.length===0?'點「步兵」，再點第二路靠右的亮格，守住馮家。':g.friends.length==1?'把弓兵放在步兵左側掩護，弓兵近身傷害減半。':'急徵免費抽牌。同卡升星可回復已損生命的 35%。'
   if(g.wave==2)return '四路分兵！用軍糧部署，點部隊再點空格就能移位。'
   if(g.wave==3)return '長兵剋騎兵。看右方預告，提前調動守軍。'
   return '第五波黃巢親臨第二路。集中弓兵，留牌補防。'
@@ -1100,18 +1128,28 @@ function objectivesUI(){
   if(r===g.escort){path([x-16,y-65,x+16,y-65,x,y-53],gold,red,2)}
  }
  if(g.mobileTarget()){
-  let x=75,y=yy(g.escort)-30
+  const left=g.targets[0],cap=g.mission[2]
+  wood(5,514,150,65,left<=1?red:jade)
+  ui(g.mission[1]+' '+left+'/'+cap,80,547,26,ivory,127,'center',ink)
   let ratio=g.final?clamp((g.march-g.l.period*(g.l.waves-1))/32,0,1):clamp((g.t-g.begin)/g.l.period,0,1)
-  let X=1102-835*ratio,Y=yy(g.escort)+7
+  let X=1102-835*ratio,Y=yy(g.escort)+10
   path([260,Y,1110,Y],null,'#fbe6a5',4,false)
   path([X,Y,X+14,Y-8,X+14,Y+8],jade,ivory,2)
   for(let i=0;i<3;i++){
-   let tx=X+24+i*15,ty=Y-6-Math.abs(Math.sin(g.t*5+i))*3
+   let tx=X+39+(i-1)*(g.n===2?22:15),ty=Y-10-Math.abs(Math.sin(g.t*5+i))*3
+   if(g.n===2&&i===1){
+    // 隨行文書，兩側保留護衛。
+    rect(tx-11,ty-30,22,31,ivory,2,ink,2)
+    for(let d of [-32,-3])rect(tx-14,ty+d,28,5,gold,2,ink,1.5)
+    for(let d of [-25,-20,-15])rect(tx-7,ty+d,14,2,ink)
+    rect(tx-12,ty-11,24,5,red);ellipse(tx,ty-9,4,4,red,gold)
+    continue
+   }
    path([tx-6,ty,tx,ty-18,tx+8,ty],i===1?red:jade,ink,1.2)
    ellipse(tx,ty-19,4,5,'#f0c090',ink,1)
    path([tx-7,ty-21,tx,ty-26,tx+7,ty-21],gold,ink,1)
   }
-  wood(2,y-27,148,55,jade);txt(g.mission[1]+' '+g.targets[0],x,y,25)
+
  }
 }
 
@@ -1263,7 +1301,7 @@ function catalog(){
   ui('耐久 '+a.hp+'    攻勢 '+a.power+'    移位 '+a.move+' 秒',x,525,22,jade,428)
   paragraph('用兵',a.desc,925,575,427,23)
   if(a.hero)ui('可出戰  '+a.years.map(fmt).join('、'),x,702,22,red)
-  else ui('升星只耗同卡  ·  五星為上限',x,707,22,red)
+  else ui('同卡升星補回已損生命的 35% · 上限五星',x,707,22,red,401)
  }
  ui('人物為原創想像，非史實肖像   ·   友軍 '+save.unlocked.length+'/24   ·   六星繪卷 '+save.bosses.length+'/18',720,788,20,ivory,1280,'center',ink)
 }
