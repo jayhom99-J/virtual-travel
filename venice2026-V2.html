@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="zh-Hant"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
-<meta name="color-scheme" content="dark"><title>威尼斯・水城漫步｜Fondamenta Zitelle</title><link rel="icon" href="data:,">
+<meta name="color-scheme" content="dark"><title>威尼斯・水城漫步｜Fondamenta Zitelle · FINAL V1.2</title><link rel="icon" href="data:,">
 <style>
 :root{--ink:#112f39;--paper:#fff9e9;--gold:#efd59f;--pad:6.25vw;--unit:clamp(13px,1.03vw,22px)}
 *{box-sizing:border-box}body{margin:0;overflow:hidden;background:#153740;color:var(--paper);font:var(--unit)/1.55 "Microsoft JhengHei","PingFang TC",sans-serif;user-select:none}button{border:0;cursor:pointer;color:inherit;font:inherit;background:none;letter-spacing:.09em;transition:background .2s, color .25s,box-shadow .25s}button:focus-visible{outline:2px solid var(--gold);outline-offset:4px}button:hover{background:#ffffff1c}
@@ -85,19 +85,58 @@ small{font:italic 1.26em Georgia,serif;text-shadow:1px 1px 7px #15232ce6;color:#
 .venTouch .paused #locations{display:grid;grid-template-columns:1fr 1fr;min-width:0;padding:4px}
 .venTouch #locations button{gap:4px;letter-spacing:0;font-size:12px}
 }
+
+#loading,#fail{position:fixed;inset:0;z-index:12;display:grid;place-content:center;justify-items:center;text-align:center;gap:18px;background:radial-gradient(ellipse at 48% 24%,#20505a,#092631 86%);padding:24px}
+#loading{transition:opacity .32s}#loading.done{opacity:0;pointer-events:none}
+#loading em{font:italic clamp(54px,8vw,115px)/1 Georgia,serif;color:var(--gold)}
+#loading section{width:min(75vw,360px)}#loading small{display:block;font:12px Georgia;letter-spacing:.36em}
+#track{height:2px;background:#fff3;margin:12px 0 15px}#track i{display:block;background:var(--gold);height:100%;width:4%}
+#status{display:flex;justify-content:space-between;font-size:14px;letter-spacing:.08em}
+#fail{z-index:13;overflow:auto}#fail strong{font-size:1.45em;color:var(--gold)}#fail span{max-width:34em;overflow-wrap:anywhere}#fail button{background:var(--gold);color:var(--ink);padding:12px 23px;border-radius:4px}
+#grade{position:fixed;top:4%;right:3%;pointer-events:none;padding:.4em .85em;background:#0d232ac9;color:#fff4d7;border-radius:4px;letter-spacing:.06em;font-variant-numeric:tabular-nums;font-size:13px}
+#fpsBtn{border:1px solid #fff6;border-radius:4px;padding:.4em .8em}
+#zoomV.on{color:#f4d7a7;border-color:#f4d7a7}
+.venTouch #grade{right:var(--right);top:calc(var(--top) + 52px);font-size:12px}
+.venTouch #notice{top:calc(var(--top) + 88px)}
+.venTouch .setting{flex-wrap:wrap;max-width:min(330px,88vw);gap:6px 10px}
+.venTouch .opt{width:100%}.venTouch .tools button{padding:0 9px}
+.venTouch #menu.paused .name{margin-bottom:7px}
+.venTouch #mobileNav button{padding:0 10px}
+@media(max-height:560px) and (orientation:landscape){
+.venTouch .setting{margin-top:8px}.venTouch .paused .rule,.venTouch .paused .name{display:none}
+.venTouch .rule{margin-bottom:5px}.venTouch #menu:not(.paused) .name{font-size:31px}
+.venTouch footer{bottom:5px}
+}
+@media(max-height:360px){.venTouch #menu .name,.venTouch #menu .rule,.venTouch footer{display:none}}
+@media(max-width:620px){.venTouch .opt,.venTouch .setting{justify-content:center}.venTouch #menu:not(.paused) .setting,.venTouch #menu:not(.paused) .opt{justify-content:flex-start}}
+@media(max-width:800px){.setting{gap:6px}.tools button{padding:4px 8px}}
 </style></head><body>
+<div id="loading" role="status"><small>FONDAMENTA ZITELLE</small><em>Venezia</em><section><div id="track"><i id="fill"></i></div><div id="status"><span id="stepText">啟動 WebGL 2</span><span id="pct">4%</span></div></section></div>
 <canvas id="world" aria-label="威尼斯朱代卡島，第一人稱漫遊" tabindex="-1"></canvas>
 <div id="menu">
 <header><div class="brand"><svg viewBox="0 0 78 52" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 33Q38-2 75 33M7 33Q38 8 71 33M4 36h16a20 16 0 0 1 38 0h16M9 41q7 4 15 0t15 0t15 0t15 0M18 48q5 2 10 0t10 0t10 0t10 0M28 16a11 11 0 0 1 22 0M12 26V14m54 12V14M10 14h4m50 0h4M7 31v5m64-5v5"/></svg>GIUDECCA<i></i>VENEZIA</div></header>
 <main><div class="name">Venezia</div><h1>威尼斯<span>·</span>水城漫步</h1><div class="rule">朱代卡島　齊泰萊河岸</div>
 <button id="start"><span id="action">開始漫步</span><svg viewBox="0 0 34 16" stroke="currentColor" fill="none" stroke-width="1.8"><path d="M0 8h32M24 1l8 7-8 7"/></svg></button>
-<div class="setting"><div class="opt">畫質<div class="tools"><button id="mid">中</button><button id="high" class="on">高</button></div></div>
-<button id="sound" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h4l5-4v14l-5-4H3Z"/><path class="cross" d="m16 9 6 6m0-6-6 6"/><path class="waves" d="M16 8q4 4 0 8m3-11q7 7 0 14"/></svg><span id="soundstate">環境聲　關</span></button></div></main>
+<div class="setting"><div class="opt">畫質<div class="tools"><button id="auto" class="on">自動</button><button id="low">低</button><button id="mid">中</button><button id="high">高</button></div></div>
+<button id="sound" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h4l5-4v14l-5-4H3Z"/><path class="cross" d="m16 9 6 6m0-6-6 6"/><path class="waves" d="M16 8q4 4 0 8m3-11q7 7 0 14"/></svg><span id="soundstate">環境聲　關</span></button><button id="fpsBtn" aria-pressed="false">FPS</button></div></main>
 <div id="locations" hidden><strong>前往觀景點</strong><button data-view="1"><kbd>1</kbd>朱代卡巷弄</button><button data-view="2"><kbd>2</kbd>石橋橋頂</button><button data-view="3"><kbd>3</kbd>貢多拉泊位</button><button data-view="4"><kbd>4</kbd>齊泰萊教堂</button><button data-view="5"><kbd>5</kbd>遠眺安康聖母聖殿</button></div>
 <footer><span id="touchTip">左下搖桿移動　右側滑動轉頭　暫停可切換景點</span><div class="controls"><div class="keys"><kbd>WASD</kbd>或方向鍵移動</div><div class="keys">滑鼠轉頭</div><div class="keys"><kbd>Shift</kbd>快走</div><div class="keys"><kbd>Z</kbd>按住放大</div><div class="keys"><kbd>R</kbd>回起點</div><div class="keys"><kbd>H</kbd>隱藏介面</div><div class="keys"><kbd>Esc</kbd>釋放滑鼠</div></div><small>Fondamenta Zitelle</small></footer></div>
-<div id="hud" hidden><div><svg viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="1.25"><circle cx="15" cy="15" r="13.3"/><path id="needle" d="m15 5-3.4 13 3.4-2 3.4 2Z" fill="currentColor"/><path id="tail" d="m15 25 1.5-5-1.5-1-1.5 1Z"/></svg><span id="place"></span></div><div><span id="hint"></span></div><nav id="mobileNav"><button id="liveV" aria-label="環境聲" aria-pressed="false"></button><button id="pauseV">Ⅱ 景點</button></nav><section id="padV" aria-label="移動搖桿"><span id="nubV"></span></section></div>
-<div id="notice" hidden></div><div id="fail" hidden></div>
-<script>window.onerror=function(msg,src,line){let e=document.getElementById("fail");e.hidden=false;e.textContent="請使用支援 WebGL 2 的瀏覽器開啟，並確認已啟用硬體加速。 "+msg+" ("+line+")"}</script>
+<div id="hud" hidden><div><svg viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="1.25"><circle cx="15" cy="15" r="13.3"/><path id="needle" d="m15 5-3.4 13 3.4-2 3.4 2Z" fill="currentColor"/><path id="tail" d="m15 25 1.5-5-1.5-1-1.5 1Z"/></svg><span id="place"></span></div><div><span id="hint"></span></div><nav id="mobileNav"><button id="zoomV" aria-pressed="false">放大</button><button id="liveV" aria-label="環境聲" aria-pressed="false"></button><button id="pauseV">Ⅱ 景點</button></nav><section id="padV" aria-label="移動搖桿"><span id="nubV"></span></section></div>
+<div id="grade" hidden></div><div id="notice" hidden></div><div id="fail" role="alert" hidden><strong>無法顯示威尼斯街景</strong><span id="why"></span><button onclick="location.reload()">重新載入</button></div>
+<script>
+function venFail(reason){
+ const box=document.getElementById('fail');if(!box.hidden)return;
+ box.hidden=false;document.exitPointerLock?.();
+ document.getElementById('why').textContent=String(reason)+'。請確認瀏覽器支援 WebGL 2 並啟用硬體加速，關閉其他耗用顯示記憶體的分頁後重試。';
+}
+window.addEventListener('error',e=>venFail(e.message||'載入失敗'));
+let idleSince=performance.now();
+const watch=setInterval(()=>{
+ if(document.hidden)idleSince=performance.now();
+ if(document.body.dataset.ready||!document.getElementById('fail').hidden)clearInterval(watch);
+ else if(performance.now()-idleSince>35000)venFail('等待繪圖回應逾時');
+},1000)
+</script>
 <script>
 const THREE=(()=>{
 /*
@@ -50643,8 +50682,10 @@ const stage=4;
 const T=THREE, $=id=>document.getElementById(id), pi=Math.PI, tau=2*pi, {sin,cos,sqrt,abs,min,max,floor,ceil,pow}=Math, clamp=(v,a,b)=>max(a,min(b,v)), mix=(a,b,t)=>a+(b-a)*t;
 let seed=69425;function random(){seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296}const r=(a,b)=>a+random()*(b-a),pick=a=>a[floor(random()*a.length)], V=(x=0,y=0,z=0)=>new T.Vector3(x,y,z);
 const canvas=$('world'),gl=canvas.getContext('webgl2',{alpha:false,antialias:true,powerPreference:"high-performance"});
-if(!gl)throw Error('WebGL 2');
+if(!gl){venFail('無法建立 WebGL 2 繪圖環境');return}
+canvas.addEventListener('webglcontextlost',()=>venFail('繪圖連線已中斷'));
 const renderer=new T.WebGLRenderer({canvas,context:gl,antialias:true,alpha:false});
+renderer.debug.onShaderError=()=>{throw Error('顯示卡無法編譯場景著色器')};
 const scene=new T.Scene(),camera=new T.PerspectiveCamera(60,1,.133,1580);
 scene.background=new T.Color(0x96cfee);scene.fog=new T.FogExp2(0xe2e2ce,.0013);
 const sun=V(-.94,.64,.36).normalize(),day=new T.DirectionalLight(0xffe1af,2.35);day.position.copy(sun);scene.add(day,new T.HemisphereLight(0xe3efff,0xffdac9,1.7));
@@ -50688,7 +50729,7 @@ let renderWorld=()=>renderer.render(scene,camera),updateSize=()=>{},ambience=()=
 const bounds=[],props=[],houses=[],bridgeZ=[12,49],reach=10.6,half=1.92,CHX=30,CHZ=21.4;
 function block(x1,x2,z1,z2,extra=0){bounds.push([x1-extra,x2+extra,z1-extra,z2+extra])}
 function obstacle(x,z,rad){props.push([x,z,rad])}
-const palette=[0xe7b67f,0xd99676,0xf5d8a4,0xc57959,0xe4c4a6,0xc48772,0xd5ac75,0xebb68e,0xc5bf9f,0xb57657,0xdd9f78,0xf0d4ac];
+const palette=[0xdfb68b,0xd79477,0xf2d9af,0xbd775d,0xe4c4a6,0xc48772,0xd5ac75,0xebb68e,0xc5bf9f,0xb57657,0xdd9f78,0xf0d4ac];
 function row(x1,x2,z1,z2,count,side=0,style=0){
  let x=x1;
  for(let i=0;i<count;i++){
@@ -50763,8 +50804,10 @@ function arch(x,y,z,ri,ro,d,col,segments=17,ratio=1,mat=4,blocks=false){
  }}}
 function roofCap(w,d,y,h){
  let x=w*.5+.29,z=d*.5+.28,k=max(.06,x-z*.63),a=[-x,y,z],b=[x,y,z],c=[x,y,-z],e=[-x,y,-z],l=[-k,y+h,0],u=[k,y+h,0];
- face([a,b,u,l],roof,5);face([c,e,l,u],brick,5);face([b,c,u],roof,5);face([e,a,l],roof,5);
- for(let [p,q] of [[a,l],[b,u],[c,u],[e,l],[l,u]])rod(p,q,.10,0xbd7252,8);
+ const variant=abs(Math.round(origin[0]*3+origin[2]*7))%9;
+ let clay=[0x938982,0xb56c50,0xad624a,0xbf7758,0x9e624f,roof,roof,roof,0xb57760][variant];
+ face([a,b,u,l],clay,5);face([c,e,l,u],tint(clay,.85),5);face([b,c,u],clay,5);face([e,a,l],clay,5);
+ for(let [p,q] of [[a,l],[b,u],[c,u],[e,l],[l,u]])rod(p,q,.10,tint(clay,1.12),8);
  box(0,y-.13,0,w+.47,.24,d+.46,0x80654e,6);box(0,y-.31,0,w+.28,.18,d+.27,stone,4);
 }
 function balcony(x,y,w,flat=false){
@@ -50894,7 +50937,7 @@ function tower(x,z,y,scale=1,fancy=false){
  arch(0,2.27*s,1.34*s,.6*s,.83*s,.34*s,pale,11,1.12);
  panel(0,3*s,1.16*s,1.4*s,.5*s,pale,4);
  box(0,.21*s,1.21*s,2.4*s,.21*s,.26*s,stone,4)});
- corn(0,3.45*s,0,w,w,s);cupola(0,3.71*s,0,1.46*s,1.94*s,12,0x9ba4a3,false);cyl(0,5.58*s,0,.155*s,.47*s,stone,8);
+ corn(0,3.45*s,0,w,w,s);cupola(0,3.71*s,0,1.46*s,1.94*s,12,fancy?0x73787e:0x858e96,false);cyl(0,5.58*s,0,.155*s,.47*s,stone,8);
  if(fancy){cyl(0,5.94*s,0,.415*s,.98*s,lead,8,.22*s);cyl(0,6.9*s,0,.22*s,.69*s,stone,8,.06*s)}
  else crucifix(0,6*s,0,.81*s)
  })}
@@ -50958,9 +51001,27 @@ function zitelle(){
  corn(0,11.04,.21,9.82,.696,.71);
  pediment(0,18.44,.935,16.94,3.91,2.31,0xe6dcc6);
  face([[-6.31,18.95,.968],[6.31,18.95,.968],[0,21.89,.968]],0xdaceb5,4);
- for(let x of [-6.27,6.27])tower(x,-3.86,18.32,1.06);
+ for(let x of [-6.27,6.27])tf(x,19.12,-2.08,0,()=>{
+ const w=3.38;
+ box(0,-1,0,w,2,w,pale,4);corn(0,0,0,w,w,.91);
+ box(0,1.56,0,2.72,3.05,2.72,0x3d403f,4);
+ for(let i=0;i<4;i++)tf(0,0,0,i*pi/2,()=>{
+ box(0,.27,1.55,w,.39,.32,stone,4);
+ for(let xx of [-1.44,0,1.44]){
+ box(xx,1.36,1.54,.48,1.94,.42,pale,4);
+ box(xx,2.23,1.58,.54,.16,.49,stone,4);
+ box(xx,.57,1.56,.54,.24,.5,stone,4)}
+ for(let sign of [-1,1]){
+ arch(sign*.72,2.22,1.76,.495,.764,.39,pale,14,1.16,4,true);
+ box(sign*1.5,2.62,1.5,.39,.8,.4,pale,4)}
+ box(0,3.05,1.53,w,.44,.4,pale,4)
+ });
+ corn(0,3.26,0,w,w,1);cyl(0,3.52,0,1.71,.23,stone,16);
+ cupola(0,3.74,0,1.68,1.52,24,0x91989d);
+ cyl(0,5.23,0,.17,.3,stone,8);crucifix(0,5.48,0,.82)
+ });
  cyl(0,15.88,-10.21,7.26,4.45,pale,48,7.26,4);cyl(0,20.13,-10.21,7.66,.48,stone,48);
- cupola(0,20.61,-10.21,7.53,7.62,56,0x99a8ab);lantern(0,28,-10.21,1.674,false);
+ cupola(0,20.61,-10.21,7.53,7.62,56,0xa3acb2);lantern(0,28,-10.21,1.674,false);
  for(let s of [-1,1])tf(s*8.06,0,-10.05,s*pi*.5,()=>{
  corn(0,15.88,0,18.4,.4,.8);
  for(let x of [-7,-3.6,0,3.6,7]){pilaster(x,0,.02,.68,15.7);
@@ -50970,7 +51031,7 @@ function zitelle(){
 function salute(){
  tf(-330,0,-423,.667,()=>{
  cyl(0,0,0,24.4,19.5,pale,8,23.7,4);cyl(0,18.7,0,24.2,1.5,stone,8);
- cyl(0,19.3,0,16.6,14.31,0xf8ecd5,32,16.6,4);
+ cyl(0,19.3,0,16.6,14.31,0xf5f1e7,32,16.6,4);
  for(let i=0;i<16;i++)tf(0,0,0,tau*i/16,()=>{
  panel(0,25.1,16.83,2.41,7.69,0x51524a);arch(0,28.94,16.86,0,1.205,0,0x51524a,12);
  arch(0,28.94,16.94,1.2,1.5,.31,stone,13);
@@ -50988,9 +51049,9 @@ function salute(){
  });
  for(let [y,R,h] of [[31.42,17.25,.53],[32.1,17.17,1.81],[33.82,17.94,.54],[34.38,17.23,1.18]])
  cyl(0,y,0,R,h,pale,48);
- cupola(0,35.6,0,17.1,16.81,64,0xbfc9c6);lantern(0,51.8,0,3.19,true);
+ cupola(0,35.6,0,17.1,16.81,64,0xd1d1cf);lantern(0,51.8,0,3.19,true);
  cyl(-24,0,-5,11,21,stone,12);cyl(-24,20.6,-5,11.78,1.13,pale,24);
- cupola(-24,21.68,-5,11.5,11.43,40,0x92a4a8);lantern(-24,32.72,-5,1.97,true);
+ cupola(-24,21.68,-5,11.5,11.43,40,0xb2b4b6);lantern(-24,32.72,-5,1.97,true);
  for(let i=0;i<8;i++)tf(0,0,0,tau*i/8,()=>{
  cyl(0,32.31,17.46,.32,1.78,stone,7,.23);
  cyl(0,34.06,17.46,.235,.5,stone,8,.042);});
@@ -51449,11 +51510,11 @@ function filmPass(shared){
  gl_FragColor=vec4(clamp(col+vec3((rand-.5)*.009),0.,1.),1.);
  }`});
  let plane=new T.Mesh(new T.PlaneGeometry(2,2),film);plane.frustumCulled=false;quad.add(plane);
- return ()=>{
+ const paint=()=>{
  if(!high){renderer.render(scene,camera);return}
  let wh=shared.resolution.value;target.setSize(wh.x,wh.y);
  renderer.setRenderTarget(target);renderer.render(scene,camera);renderer.setRenderTarget(null);renderer.render(quad,ortho)
- }
+ };paint.release=()=>target.setSize(1,1);return paint;
 }
 
 const commonGL=`
@@ -51473,6 +51534,7 @@ float keyLight(vec3 p,vec3 n){
  float span=float(textureSize(sunMap,0).x);vec2 st=s.xy*span-.5;vec2 grid=(floor(st)+.5)/span,f=fract(st);
  float bias=mix(.00036,.000115,sat(dot(n,SUN)));
  float v=s.z-bias,shadow=0.;
+ if(quality<-.5)return step(v,textureLod(sunMap,s.xy,0.).r);
  if(quality<.5){
  vec2 uv=1./vec2(span);
  vec4 b=vec4(textureLod(sunMap,grid,.0).r,textureLod(sunMap,grid+vec2(uv.x,0.),.0).r,textureLod(sunMap,grid+vec2(0.,uv.y),.0).r,textureLod(sunMap,grid+uv,.0).r);
@@ -51636,6 +51698,7 @@ void main(){
  gl_Position=projectionMatrix*viewMatrix*vec4(wp,1.);}`;
 const waterF=commonGL+`
 uniform sampler2D reflected;
+uniform mat4 savedVP;
 uniform vec2 resolution;
 varying vec3 wp;
 float keel(vec2 d){return exp(-dot(d,d));}
@@ -51643,7 +51706,8 @@ void main(){
  vec3 toEye=cameraPosition-wp;float dist=length(toEye);vec3 V=normalize(toEye);
  float t=timer;
  vec2 a=wp.xz;
- vec2 fr=gl_FragCoord.xy/resolution;
+ vec4 projected=savedVP*vec4(wp,1.);
+ vec2 uv=projected.xy/max(.0001,projected.w)*.5+.5;
  float deep=1.-smoothstep(-23.,.2,a.y);
  vec2 first=texture(noiseMap,a*vec2(.037,.072)+vec2(.013,.018)*t).rg-.5;
  vec2 second=texture(noiseMap,(a.yx+first*.228)*vec2(.088,.142)-vec2(.008,.039)*t).bg-.5;
@@ -51653,7 +51717,7 @@ void main(){
  wave*=1.+deep*.59;
  vec3 n=normalize(vec3(wave.x,1.,wave.y));
  vec2 amp=vec2(.182,.536)*(1.-smoothstep(9.,330.,dist)*.713);
- vec2 coords=vec2(fr.x,1.-fr.y)+wave*amp;
+ vec2 coords=uv+wave*amp;
  vec3 reflectedColor=texture(reflected,clamp(coords,vec2(.002),vec2(.998))).rgb;
  float daylight=keyLight(wp,vec3(.0,1.,.0));
  float nearWall=(1.-smoothstep(.0,2.35,6.-abs(a.x)))*smoothstep(-1.2,.75,a.y);
@@ -51662,7 +51726,7 @@ void main(){
  vec3 body=mix(vec3(.037,.229,.237),vec3(.051,.252,.313),deep)+daylight*vec3(.022,.132,.128);
  body*=.976+.246*first.x+.158*second.y-.336*nearWall;
  body*=1.-.84*contact;
- vec3 tint=reflectedColor*vec3(.79,.95,.948);
+ vec3 tint=mix(reflectedColor*vec3(.79,.95,.948),body,smoothstep(.498,.54,max(abs(uv.x-.5),abs(uv.y-.5))));
  float shine=sat(dot(reflect(-V,n),SUN));
  vec3 result=mix(body,tint,clamp(fres+.139*(1.-deep)-.127*deep+wave.y,.14,.819));
  result+=daylight*vec3(1.,.907,.67)*(2.35*pow(shine,488.)+.19*pow(shine,52.));
@@ -51671,6 +51735,7 @@ void main(){
  result=mix(result,vec3(.57,.724,.764),smoothstep(86.,744.,dist)*.472);
  gl_FragColor=vec4(result+grain(gl_FragCoord.xy)*.006,1.);
 }`;
+let shadowBuffers=[],rebake=()=>{},invalidate=()=>{};
 function bakeMap(direction,size,span,dist,far){
  let camera=new T.OrthographicCamera(-span/2,span/2,span/2,-span/2,.1,far);
  let at=V(0,3,34);camera.position.copy(at).addScaledVector(direction,dist);
@@ -51681,33 +51746,51 @@ function bakeMap(direction,size,span,dist,far){
  const flat=new T.MeshBasicMaterial({colorWrite:false,side:T.DoubleSide});scene.overrideMaterial=flat;
  renderer.setRenderTarget(tex);renderer.render(scene,camera);renderer.setRenderTarget(null);
  scene.overrideMaterial=null;flat.dispose();
- return [tex.depthTexture,new T.Matrix4().multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse)]
+ shadowBuffers.push(tex);return [tex.depthTexture,new T.Matrix4().multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse)]
 }
-refine=()=>{
- let maps=buildMaps();sea.visible=false;faraway.visible=false;
+refine=async()=>{
+ await progress(41,'繪製石材、磚牆與屋瓦');
+ let maps=buildMaps();await progress(63,'計算日光與陰影');sea.visible=false;faraway.visible=false;
  boats.forEach(g=>g.position.y=-.842);
- let [sm,smat]=bakeMap(sun,min(renderer.capabilities.maxTextureSize,4096),163,142,280),[ao,amat]=bakeMap(V(0,1,0),2048,170,65,95);
+ function lightMaps(){
+ shadowBuffers.forEach(t=>t.dispose());shadowBuffers=[];
+ let size=min(renderer.capabilities.maxTextureSize,[1024,2048,4096][tier]);
+ return [...bakeMap(sun,size,163,142,280),...bakeMap(V(0,1,0),size/2,170,65,95)]
+ }
+ let [sm,smat,ao,amat]=lightMaps();await progress(78,'準備運河倒影');
  faraway.visible=true;
  let mirror=new T.PerspectiveCamera(),rt=new T.WebGLRenderTarget(960,540,{type:T.UnsignedByteType,minFilter:T.LinearFilter,magFilter:T.LinearFilter});
- let shared={noiseMap:{value:maps.noise},sunMap:{value:sm},skyMap:{value:ao},sunMatrix:{value:smat},skyMatrix:{value:amat},SUN:{value:sun},timer:{value:0},quality:{value:1},mirror:{value:0},tileMap:{value:maps.tiles},brickMap:{value:maps.bricks},signMap:{value:maps.plaque},reflected:{value:rt.texture},resolution:{value:new T.Vector2()}};
+ let shared={savedVP:{value:new T.Matrix4()},noiseMap:{value:maps.noise},sunMap:{value:sm},skyMap:{value:ao},sunMatrix:{value:smat},skyMatrix:{value:amat},SUN:{value:sun},timer:{value:0},quality:{value:1},mirror:{value:0},tileMap:{value:maps.tiles},brickMap:{value:maps.bricks},signMap:{value:maps.plaque},reflected:{value:rt.texture},resolution:{value:new T.Vector2()}};
  let shader=new T.ShaderMaterial({uniforms:shared,vertexShader:solidVertex,fragmentShader:solidFS,side:T.DoubleSide});
  scene.traverse(o=>{if(o.material===masonry)o.material=shader});
  let sky=new T.Mesh(new T.BoxGeometry(1,1,1),new T.ShaderMaterial({uniforms:shared,vertexShader:skyV,fragmentShader:skyF,side:T.BackSide,depthWrite:false}));
  sky.frustumCulled=false;sky.renderOrder=9;scene.add(sky);sea.material=new T.ShaderMaterial({uniforms:shared,vertexShader:waterV,fragmentShader:waterF});
  sea.renderOrder=4;
- updateSize=()=>{let wh=renderer.getDrawingBufferSize(shared.resolution.value),f=min(high?.66:.48,(high?1248:752)/max(wh.x,wh.y));
- rt.setSize(max(16,floor(wh.x*f)),max(16,floor(wh.y*f)));
- shared.quality.value=high?1.:0.};
+ rebake=()=>{
+ sea.visible=faraway.visible=sky.visible=false;
+ for(const [mesh] of detail)mesh.visible=true;
+ let [a,b,c,d]=lightMaps();
+ shared.sunMap.value=a;shared.sunMatrix.value=b;shared.skyMap.value=c;shared.skyMatrix.value=d;
+ sea.visible=faraway.visible=sky.visible=true
+ };
  let present=filmPass(shared);
+ updateSize=()=>{let wh=renderer.getDrawingBufferSize(shared.resolution.value),f=min([.31,.43,.66][tier],[360,640,1248][tier]/max(wh.x,wh.y));
+ rt.setSize(max(16,floor(wh.x*f)),max(16,floor(wh.y*f)));
+ if(!high)present.release();
+ shared.quality.value=tier-1;invalidate()};
  let last=-20,oldZoom=0,ox=0,oz=0,oy=0,op=0;
+ invalidate=()=>{last=-Infinity};
  renderWorld=()=>{
  shared.timer.value=time;
  let moving=abs(px-ox)+abs(pz-oz)+abs(yaw-oy)+abs(pitch-op)+abs(camera.fov-oldZoom)>.000001;
- if((moving||time-last>(high?.068:.131))&&(abs(px)<23||pz<12||pz>64||abs(px)>70||camera.position.y>2.42||time-last>.21)){
+ let now=performance.now();
+ let coast=abs(px)<23||pz<12||pz>64||abs(px)>70||camera.position.y>2.42;
+ let hz=coast?(moving?[10,18,30]:[4,7,14])[tier]:[2,3,5][tier];
+ if(now-last>=1000/hz){
  mirror.projectionMatrix.copy(camera.projectionMatrix);mirror.projectionMatrixInverse.copy(camera.projectionMatrixInverse);
  mirror.position.copy(camera.position);mirror.position.y=-1.68-camera.position.y;mirror.rotation.set(-pitch,-yaw,0,'YXZ');mirror.updateMatrixWorld();
  shared.mirror.value=1;sea.visible=false;renderer.setRenderTarget(rt);renderer.render(scene,mirror);renderer.setRenderTarget(null);shared.mirror.value=0;
- last=time;ox=px;oz=pz;oy=yaw;op=pitch;oldZoom=camera.fov}
+ shared.savedVP.value.multiplyMatrices(mirror.projectionMatrix,mirror.matrixWorldInverse);last=now;ox=px;oz=pz;oy=yaw;op=pitch;oldZoom=camera.fov}
  sea.visible=true;present()
  }
 }
@@ -51725,7 +51808,7 @@ function jump(i){
  if(!views[i])return;
  setPose(views[i]);observing=i===5;
  if(observing)baseFov=62;
- if(!playing)start()
+ if(!playing){first=false;start()}
 }
 function soundField(force=false){
  if(!audible||!playing||!ctx||(!force&&time<nextSound))return;
@@ -51778,21 +51861,47 @@ function placeUI(){
 
 
 function resize(){
- let cap=high?2560:1600,ratio=min(devicePixelRatio||1,cap/max(innerWidth,innerHeight),sqrt((high?3690000:1440000)/(innerWidth*innerHeight)));
+ let cap=[1152,1600,2560][tier],ratio=scale*min(devicePixelRatio||1,cap/max(innerWidth,innerHeight),sqrt([746496,1440000,3686400][tier]/(innerWidth*innerHeight)));
  renderer.setSize(Math.round(innerWidth*ratio),Math.round(innerHeight*ratio),false);
  camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();updateSize()
 }
-function setPose(v){resetV();
+function setPose(v){resetV();invalidate();resetMeter();
  [px,pz,eye,yaw,pitch,baseFov]=v;eye+=height(px,pz);
  camera.fov=baseFov;camera.updateProjectionMatrix();phase=0;key={};zoom=false;observing=false;positionCam(0)}
 function positionCam(bob){camera.position.set(px,eye+bob,pz);camera.rotation.set(pitch,-yaw,0,'YXZ');camera.updateMatrixWorld()}
-function quality(v){high=v;$('mid').classList.toggle('on',!v);$('high').classList.toggle('on',v);resize()}
-function showHud(){$('hud').hidden=hidden||!playing;$('menu').hidden=playing;$('menu').classList.toggle('paused',!first);$('locations').hidden=playing||first;if(hidden||!playing)$('notice').hidden=true}
+const modes=['auto','low','mid','high'],levels=['低','中','高'];
+const initialTier=matchMedia('(pointer:coarse)').matches||navigator.maxTouchPoints>1||navigator.hardwareConcurrency<=4||navigator.deviceMemory<=4||renderer.capabilities.maxTextureSize<4096?1:2;
+let mode='auto',tier=initialTier,scale=1,showFPS=false,fps=0,stamp=0,count=0,slow=0;
+high=tier===2;
+function resetMeter(){stamp=0;slow=count=fps=0}
+function grade(){
+ $('auto').textContent=mode==='auto'?'自動 · '+levels[tier]:'自動';
+ let el=$('grade');el.hidden=hidden||!playing;
+ el.textContent=(mode==='auto'?'自動 · ':'')+levels[tier]+'畫質'+(scale<1?' '+Math.round(100*scale)+'%':'')+(showFPS?'　'+(fps?fps.toFixed(1):'…')+' FPS':'');
+}
+function quality(v,level=v==='auto'?initialTier:modes.indexOf(v)-1,res=1){
+ let change=tier!==level;mode=v;tier=level;scale=res;high=tier===2;
+ for(let m of modes){$(m).classList.toggle('on',mode===m);$(m).setAttribute('aria-pressed',mode===m)}
+ if(change)rebake();resize();resetMeter();grade()
+}
+function toggleFPS(){showFPS=!showFPS;$('fpsBtn').classList.toggle('on',showFPS);$('fpsBtn').setAttribute('aria-pressed',showFPS);grade()}
+function meter(now){
+ if(!stamp){stamp=now;return}
+ count++;if(now-stamp<1250)return;
+ fps=count*1000/(now-stamp);stamp=now;count=0;grade();
+ if(mode!=='auto')return;
+ slow=fps<(tier===2?34:27)?slow+1:0;
+ if(slow>=2||fps<15){
+ if(tier>0)quality('auto',tier-1);
+ else if(scale>.62)quality('auto',0,max(.62,scale-.19))
+ }
+}
+function showHud(){grade();$('hud').hidden=hidden||!playing;$('menu').hidden=playing;$('menu').classList.toggle('paused',!first);$('locations').hidden=playing||first;if(hidden||!playing)$('notice').hidden=true}
 function unlock(){resetV();locked=false;drag=false;zoom=false;key={};if(document.pointerLockElement)document.exitPointerLock?.()}
 function pause(){if(!playing)return;playing=false;unlock();showHud();$('action').textContent='繼續漫步';ambience()}
 function request(){try{let p=canvas.requestPointerLock?.();p?.catch(()=>{})}catch(e){}}
 let first=true;
-function start(){nextFrame=0;if(first){setPose(walkStart);first=false}playing=true;showHud();canvas.focus({preventScroll:true});if(!vTouch)request();ambience()}
+function start(){resetMeter();nextFrame=0;if(first){setPose(walkStart);first=false}playing=true;showHud();canvas.focus({preventScroll:true});if(!vTouch)request();ambience()}
 function syncV(){
  $('liveV').classList.toggle('on',audible);$('liveV').setAttribute('aria-pressed',String(audible));
  $('sound').setAttribute('aria-pressed',String(audible));$('sound').classList.toggle('on',audible);
@@ -51825,16 +51934,18 @@ function bind(){
  canvas.onpointerup=canvas.onpointercancel=canvas.onlostpointercapture=e=>{if(e.pointerId===vRight)vRight=null}
  window.addEventListener('resize',resetV);window.addEventListener('blur',resetV)
 
- $('start').onclick=start;for(let b of document.querySelectorAll('[data-view]'))b.onclick=()=>jump(+b.dataset.view);$('mid').onclick=()=>quality(false);$('high').onclick=()=>quality(true);$('sound').onclick=setSound;
+ $('start').onclick=start;for(let b of document.querySelectorAll('[data-view]'))b.onclick=()=>jump(+b.dataset.view);for(let id of modes)$(id).onclick=()=>quality(id);
+ $('fpsBtn').onclick=toggleFPS;
+ $('zoomV').onclick=()=>{observing=!observing};$('sound').onclick=setSound;
  window.addEventListener('resize',resize);
  document.addEventListener('pointerlockchange',()=>{let was=locked;locked=document.pointerLockElement===canvas;if(was&&!locked&&playing)pause()});
  document.addEventListener('keydown',e=>{
   let k=e.code;if(e.ctrlKey||e.metaKey||e.altKey||/^F[0-9]+$/.test(k))return;
-  if(!playing){if(k==='KeyR'&&!first){jump(1)}else if(!first&&/^Digit[1-5]$/.test(k)){jump(+k.at(-1))}return}
+  if(!playing){if(k==='KeyR'&&!first){jump(1)}else if(/^(?:Digit|Numpad)[1-5]$/.test(k)){jump(+k.at(-1))}return}
   e.preventDefault();key[k]=true;if(e.repeat)return;
   if(k==='Escape')pause();if(k==='KeyR')setPose(walkStart);
-  if(/^Digit[1-5]$/.test(k))jump(+k.at(-1));if(k==='KeyZ')observing=false;
-  if(k==='KeyH'){hidden=!hidden;showHud()}if(k==='KeyM'){setSound();notify(audible?'環境聲已開啟':'已靜音')}if(k==='KeyQ'){quality(!high);notify(high?'高畫質':'中畫質')}
+  if(/^(?:Digit|Numpad)[1-5]$/.test(k))jump(+k.at(-1));if(k==='KeyZ')observing=false;
+  if(k==='KeyH'){hidden=!hidden;showHud()}if(k==='KeyM'){setSound();notify(audible?'環境聲已開啟':'已靜音')}if(k==='KeyQ')quality(modes[(modes.indexOf(mode)+1)%4]);if(k==='KeyF')toggleFPS()
  });
  document.addEventListener('keyup',e=>{key[e.code]=false});
  document.addEventListener('pointerlockerror',()=>{locked=false});
@@ -51852,28 +51963,59 @@ function tick(dt){
  let step=Math.hypot(px-x,pz-z);phase+=step*4.9;
  eye=mix(eye,1.7+height(px,pz),1-Math.exp(-dt*19));
  positionCam(sin(phase)*min(1,step/max(.0001,dt))*.012);
- if(f||s)observing=false;let goal=(zoom||observing||n('KeyZ'))?16:baseFov;if(abs(camera.fov-goal)>.002){camera.fov=mix(camera.fov,goal,1-Math.exp(-dt*12));camera.updateProjectionMatrix()}
+ if(f||s)observing=false;
+ if(vTouch&&$('zoomV').classList.contains('on')!==observing){
+ $('zoomV').classList.toggle('on',observing);$('zoomV').setAttribute('aria-pressed',observing);$('zoomV').textContent=observing?'還原':'放大'}
+ let goal=(zoom||observing||n('KeyZ'))?16:baseFov;if(abs(camera.fov-goal)>.002){camera.fov=mix(camera.fov,goal,1-Math.exp(-dt*12));camera.updateProjectionMatrix()}
  soundField();if(hidden)return;placeUI();
- let s1=observing?'遠眺安康聖母聖殿':locationName(),s2=locked?(observing?'移動恢復視野　H 隱藏':'1–5 觀景點　Z 放大　H 隱藏　Esc 選單'):'按住左鍵轉頭　Esc 選單';
+ let s1=observing&&abs(px-views[5][0])<.01&&abs(pz-views[5][1])<.01?'遠眺安康聖母聖殿':locationName(),s2=locked?(observing?'移動恢復視野　H 隱藏':'1–5 觀景點　Z 放大　Q 畫質　F 幀率　H 隱藏　Esc 選單'):'按住左鍵轉頭　Esc 選單';
  if($('place').textContent!==s1)$('place').textContent=s1;if($('hint').textContent!==s2)$('hint').textContent=s2
 }
 function draw(){
- for(let [mesh,c,d] of detail)mesh.visible=camera.position.distanceToSquared(c)<d*d;
+ for(let [mesh,c,d] of detail)mesh.visible=camera.position.distanceToSquared(c)<d*d*(tier===0?.54:1);
  boats.forEach((g,i)=>{g.position.y=-.842+sin(time*1.17+i*2.2)*.024;g.rotation.z=sin(time*1.02+i)*.012;g.rotation.x=.018*sin(time*1.26+i)});
  renderWorld()
 }
 let prev=0,nextFrame=0;
 function frame(now){
+ if(!$('fail').hidden)return;
  const interval=playing?1000/72:1000/24;
  if(!document.hidden&&now+.75>=nextFrame){
  let dt=clamp((now-prev)/1000,0,.08);
  nextFrame=now-max(0,min(now-nextFrame,interval*.75))+interval;
- prev=now;time+=dt;if(playing)tick(dt);draw()
+ prev=now;time+=dt;if(playing){tick(dt);meter(now)}draw()
  }
  requestAnimationFrame(frame)
 }
-layout();refine();resize();setPose(viewStart);bind();draw();document.body.dataset.ready='1';requestAnimationFrame(frame);
-
-
+const nextPaint=()=>new Promise(resolve=>requestAnimationFrame(resolve));
+async function progress(n,label){
+ idleSince=performance.now();
+ $('stepText').textContent=label;$('pct').textContent=n+'%';$('fill').style.width=n+'%';
+ await nextPaint();
+ if(!$('fail').hidden)throw Error('初始化中止')
+}
+async function boot(){
+ await progress(10,'建立朱代卡島街巷與石橋');await nextPaint();
+ layout();await refine();quality('auto');setPose(viewStart);
+ await progress(91,'渲染第一幅河岸景色');draw();
+ const fence=gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE,0);
+ if(!fence)throw Error('無法確認首幀狀態');
+ gl.flush();
+ try{
+ await progress(97,'確認畫面已就緒');
+ for(;;){
+ let result=gl.clientWaitSync(fence,0,0);
+ if(result===gl.WAIT_FAILED||gl.isContextLost()||!$('fail').hidden)throw Error('首幀繪製失敗');
+ if(result!==gl.TIMEOUT_EXPIRED)break;
+ await nextPaint()
+ }
+ }finally{gl.deleteSync(fence)}
+ await progress(100,'齊泰萊河岸');
+ bind();if(camera.aspect!==innerWidth/innerHeight){resize();draw()}
+ document.body.dataset.ready='1';$('loading').classList.add('done');
+ $('loading').addEventListener('transitionend',()=>$('loading').hidden=true,{once:true});
+ requestAnimationFrame(frame)
+}
+boot().catch(e=>venFail(e.message));
 })();
 </script></body></html>
