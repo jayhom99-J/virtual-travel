@@ -428,6 +428,34 @@ header{position:sticky;top:0;height:var(--bar);z-index:8}
  .hero[data-city=pincio] #plate{padding-top:58px;padding-bottom:calc(3.4em + 30px - 35px)}
  
 }
+
+.kyoto-station{object-position:67% 0%}
+.amanohashidate{object-position:58% 60%}
+@media(min-width:651px),(orientation:landscape) and (max-height:510px){
+ .hero:is([data-city=barcelona],[data-city=menton],[data-city=kanazawa],[data-city=wakura],[data-city=amanohashidate],[data-city=kyoto-station]) .heroText{top:20%;bottom:auto;color:var(--ink);text-shadow:0 1px 6px #fff9}
+ .hero:is([data-city=barcelona],[data-city=menton],[data-city=kanazawa],[data-city=wakura],[data-city=amanohashidate],[data-city=kyoto-station]) #art:after{background:radial-gradient(ellipse 32% 25% at 96% 97%,#082644df 10%,#082644ac 53%,transparent 100%)}
+ .hero:is([data-city=barcelona],[data-city=menton],[data-city=kanazawa],[data-city=wakura],[data-city=amanohashidate],[data-city=kyoto-station]) #city{font-size:3.8vw}
+ .hero:is([data-city=barcelona],[data-city=menton],[data-city=kanazawa],[data-city=wakura],[data-city=amanohashidate],[data-city=kyoto-station]) #zh{font-size:clamp(15px,1.3vw,25px)}
+ .hero:is([data-city=barcelona],[data-city=menton],[data-city=kanazawa],[data-city=wakura],[data-city=amanohashidate],[data-city=kyoto-station]) #caption{font-size:clamp(14px,1vw,19px);margin:5px 0}
+ .hero:is([data-city=barcelona],[data-city=menton],[data-city=kanazawa],[data-city=wakura],[data-city=amanohashidate],[data-city=kyoto-station]) .enter{color:inherit;border:0;padding:0;min-height:44px;gap:12px;font-size:14px}
+ .hero:is([data-city=barcelona],[data-city=menton],[data-city=kanazawa],[data-city=wakura],[data-city=amanohashidate],[data-city=kyoto-station]) .enter span{border-bottom:1px solid}
+ .hero:is([data-city=barcelona],[data-city=menton]) .heroText{left:57%;top:22%}
+ .hero[data-city=wakura] .heroText{left:23%}
+ .hero[data-city=kanazawa] .heroText{top:17%}
+ .hero[data-city=kyoto-station] .heroText{top:36%}
+ .hero[data-city=kyoto-station] #city{font-size:3.4vw}
+ .hero:is([data-city=barcelona],[data-city=menton],[data-city=amanohashidate],[data-city=kyoto-station]) #caption{display:none}
+}
+@media(max-width:650px) and (orientation:portrait){
+ .hero:is([data-city=barcelona],[data-city=menton],[data-city=amanohashidate],[data-city=kyoto-station]) #caption{display:none} .hero:is([data-city=barcelona],[data-city=menton],[data-city=amanohashidate],[data-city=kyoto-station]) #plate{padding-top:58px;padding-bottom:calc(3.4em + 30px - 35px)}
+ .hero:is([data-city=amanohashidate],[data-city=kyoto-station],[data-city=wakura]) #city{font-size:8vw}
+ .barcelona{object-position:29% 50%}
+}
+@media(orientation:landscape) and (max-height:510px){
+ .hero:is([data-city=barcelona],[data-city=menton],[data-city=kanazawa],[data-city=wakura],[data-city=amanohashidate],[data-city=kyoto-station]) #caption{display:none}
+ .hero:is([data-city=barcelona],[data-city=menton],[data-city=kanazawa],[data-city=wakura],[data-city=amanohashidate],[data-city=kyoto-station]) #city{font-size:4vw}
+ .hero:is([data-city=barcelona],[data-city=menton],[data-city=kanazawa],[data-city=wakura],[data-city=amanohashidate],[data-city=kyoto-station]) .heroText{top:23%}
+}
 </style>
 </head>
 <body id="top">
@@ -446,7 +474,7 @@ header{position:sticky;top:0;height:var(--bar);z-index:8}
 <nav id="drawer" aria-label="主選單" hidden></nav>
 </header>
 <main>
-<section class="hero" aria-label="七景旅行水彩" aria-roledescription="輪播">
+<section class="hero" aria-label="九景旅行水彩" aria-roledescription="輪播">
 <div id="art"><img class="painting firenze shown" width="2048" height="1152" fetchpriority="high" src="assets/atlas/atlas-firenze.webp" alt="佛羅倫斯的老橋、阿諾河與百花大教堂，AI 輔助旅行插畫"></div>
 <div class="heroText" id="plate">
 <h1><em id="city" lang="it">Firenze</em><span id="zh">佛羅倫斯</span></h1>
@@ -456,7 +484,7 @@ header{position:sticky;top:0;height:var(--bar);z-index:8}
 <div class="folio"><span class="credit">AI 輔助旅行插畫</span>
 <div class="controls"><button id="play" aria-label="暫停輪播"><svg viewBox="0 0 20 20"><path id="playGlyph" d="M6 3v14M14 3v14"/></svg></button>
 <button id="prev" aria-label="上一景"><svg><use href="#arrow"/></svg></button>
-<span id="current">01</span><i></i>07
+<span id="current">01</span><i></i>09
 <button id="next" aria-label="下一景"><svg><use href="#arrow"/></svg></button>
 </div></div>
 </section>
@@ -553,7 +581,9 @@ const views=[
  ['menton','Menton','fr','芒通','檸檬枝下，橘色老城沿著山坡走向海邊。','看旅行插畫',works.find(w=>w.url.includes('1rII1iLfugtViry3NNFRKc2ltTyp4yt7v'))?.url||'#collections'],
  ['pincio','Roma · Pincio','it','羅馬蘋丘','黃昏的羅馬，街頭藝人唱著〈L-O-V-E〉，留下難忘的旅行記憶。','看收藏系列','#collections'],
  ['kanazawa','Kanazawa','ja-Latn','金澤車站','鼓門與玻璃穹頂，傳統木構與現代建築的相遇。','看收藏系列','#collections'],
- ['wakura','Wakura Onsen','ja-Latn','和倉溫泉','曾經造訪的七尾灣，溫泉水氣與海灣夕陽交織的寧靜。','看收藏系列','#collections']
+ ['wakura','Wakura Onsen','ja-Latn','和倉溫泉','曾經造訪的七尾灣，溫泉水氣與海灣夕陽交織的寧靜。','看收藏系列','#collections'],
+ ['amanohashidate','Amanohashidate','ja-Latn','天橋立','藍色海灣間，松林沿著白沙洲蜿蜒。','看收藏系列','#collections'],
+ ['kyoto-station','Kyoto Station','ja-Latn','京都車站','暮色中亮起暖燈的玻璃站體與京都塔。','看收藏系列','#collections']
 ];
 const hero=document.querySelector('.hero'),art=$('art'),paintings=[art.firstElementChild];
 const gentle=matchMedia('(prefers-reduced-motion: reduce)');
@@ -730,6 +760,5 @@ $('clear').onclick=()=>{q.value='';render();q.focus()};$('reset').onclick=()=>br
 render();
 
 </script>
- <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "cb81c2e99f0f4009bd608b0269e33a71"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
