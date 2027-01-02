@@ -456,6 +456,42 @@ header{position:sticky;top:0;height:var(--bar);z-index:8}
  .hero:is([data-city=barcelona],[data-city=menton],[data-city=kanazawa],[data-city=wakura],[data-city=amanohashidate],[data-city=kyoto-station]) #city{font-size:4vw}
  .hero:is([data-city=barcelona],[data-city=menton],[data-city=kanazawa],[data-city=wakura],[data-city=amanohashidate],[data-city=kyoto-station]) .heroText{top:23%}
 }
+ /* Atlas – Firenze / Nice banner typography */
+@media (min-width: 651px) and (min-height: 511px) {
+  .hero:is(:not([data-city]),[data-city=firenze],[data-city=nice]) .heroText {
+    top: max(15%, 84px);
+    bottom: auto;
+    color: var(--ink);
+    text-shadow: 0 1px 6px #fff9;
+  }
+  .hero:is(:not([data-city]),[data-city=firenze]) .heroText { left: 24%; }
+  .hero[data-city=nice] .heroText { left: var(--pad); }
+  .hero:is(:not([data-city]),[data-city=firenze],[data-city=nice]) #city {
+    font-size: clamp(36px, 3.8vw, 86px);
+  }
+  .hero:is(:not([data-city]),[data-city=firenze],[data-city=nice]) #zh {
+    font-size: clamp(15px, 1.3vw, 25px);
+  }
+  .hero:is(:not([data-city]),[data-city=firenze],[data-city=nice]) #caption {
+    font-size: clamp(14px, 1vw, 19px);
+    margin: 5px 0;
+  }
+  .hero:is(:not([data-city]),[data-city=firenze],[data-city=nice]) .enter {
+    color: inherit;
+    border: 0;
+    padding: 0;
+    min-height: 44px;
+    gap: 12px;
+    font-size: 14px;
+  }
+  .hero:is(:not([data-city]),[data-city=firenze],[data-city=nice]) .enter span {
+    border-bottom: 1px solid currentColor;
+  }
+  .hero:is(:not([data-city]),[data-city=firenze],[data-city=nice]) #art:after {
+    background: radial-gradient(ellipse 32% 25% at 96% 97%,
+      #082644df 10%, #082644ac 53%, transparent 100%);
+  }
+}
 </style>
 </head>
 <body id="top">
@@ -760,5 +796,6 @@ $('clear').onclick=()=>{q.value='';render();q.focus()};$('reset').onclick=()=>br
 render();
 
 </script>
+ <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "cb81c2e99f0f4009bd608b0269e33a71"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
