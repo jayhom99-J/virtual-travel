@@ -634,7 +634,7 @@ function loadPainting(i){
 function schedule(){
  clearTimeout(timer);
  if(!paused&&visible&&!hover&&!document.hidden&&!hero.contains(document.activeElement)&&$('drawer').hidden)
-  timer=setTimeout(()=>show((view+1)%views.length),9000)
+  timer=setTimeout(()=>show((view+1)%views.length),5000)
 }
 function pause(value){
  paused=value;$('play').setAttribute('aria-label',value?'播放輪播':'暫停輪播');
