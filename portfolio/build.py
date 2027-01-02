@@ -97,6 +97,24 @@ def build(dest):
         rel=f.relative_to(ROOT)
         if any(x.startswith(".") for x in rel.parts):continue
         target=dest/rel;target.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(f,target)
+            # Add Cloudflare Web Analytics to published work pages
+    beacon = re.search(
+        r'<script\b[^>]*src\s*=\s*["\']https://static\.cloudflareinsights\.com/beacon\.min\.js["\'][^>]*>\s*</script\s*>',
+        html, re.I
+    )
+    if beacon:
+        snippet = ('\n' + beacon.group(0) + '\n').encode('utf-8')
+        pages = list(dest.glob('*.html')) + list((dest / 'works').rglob('*.html'))
+        for page in pages:
+            if page == dest / 'index.html':
+                continue
+            raw = page.read_bytes()
+            if b'static.cloudflareinsights.com/beacon.min.js' in raw:
+                continue
+            matches = list(re.finditer(rb'</body\s*>', raw, re.I))
+            if matches:
+                pos = matches[-1].start()
+                page.write_bytes(raw[:pos] + snippet + raw[pos:])
     print(f"Generated {len(rows)} entries at {dest}")
     return rows
 if __name__=="__main__":
